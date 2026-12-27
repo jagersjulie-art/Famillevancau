@@ -2657,6 +2657,27 @@
     color:var(--green)
 }
 
+.envelope-quick-add {
+    width:100%;
+    margin-top:11px
+}
+
+.envelope-amount-form {
+    margin:10px 0;
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fbfaf6
+}
+
+.envelope-amount-form .finance-form-grid {
+    grid-template-columns:repeat(2, minmax(0, 1fr))
+}
+
+.envelope-amount-form .form-actions {
+    margin-top:9px
+}
+
 .envelope-form {
     margin:12px 0;
     padding:10px 0;
@@ -5102,6 +5123,8 @@
                 }
             });
             var financeView = 'dashboard',
+                carryEnvelopePromptOpen = false,
+                envelopeAmountFormOpen = '',
                 editingTx = '',
                 financeCategoryFilter = '',
                 financeAccountFilter = 'Tous les comptes',
@@ -5255,7 +5278,7 @@
                 var tabs = [['dashboard', 'Tableau de bord'], ['transactions', 'Transactions'], ['budget', 'Budget mensuel'], ['envelopes', 'Enveloppes'], ['categories', 'Catégories']];
                 var html = '<div class="finance-nav" role="tablist">' + tabs.map(function(x) {
                     return '<button type="button" role="tab" aria-selected="' + (financeView === x[0]) + '" class="finance-subtab ' + (financeView === x[0] ? 'active' : '') + '" data-fview="' + x[0] + '">' + x[1] + '</button>';
-                }).join('') + '</div><div class="finance-period"><button class="btn" data-faction="prev">‹ Mois précédent</button><strong>' + months[financeMonth] + ' ' + activeYear() + '</strong><button class="btn" data-faction="next">Mois suivant ›</button><label class="finance-mode-note">Année <select id="financeYear"><option value="test" ' + (mode === 'test' ? 'selected' : '') + '>2026 · Test</option><option value="final" ' + (mode === 'final' ? 'selected' : '') + '>2027 · Définitif</option></select></label></div>';
+                }).join('') + '</div><div class="finance-period"><button class="btn" data-faction="prev">‹ Mois précédent</button><strong>' + months[financeMonth] + ' ' + activeYear() + '</strong><button class="btn" data-faction="next">Mois suivant ›</button><label class="finance-mode-note">Année <select id="financeYear">' + Object.keys(modes).map(function(k) { return '<option value="' + k + '" ' + (mode === k ? 'selected' : '') + '>' + financeEsc(modes[k].label) + '</option>'; }).join('') + '</select></label></div>';
                 if (financeView === 'dashboard')
                     html += renderFinanceDashboard(mk, d);
                 else if (financeView === 'transactions')
@@ -5428,6 +5451,40 @@
             function envelopeTransactionAllocated(envelope) {
                 return envelopeTransactionTotals(envelope).allocations;
             }
+            function carryOverEnvelopeData(envelopes, includeBalances, targetYear, balanceFor, makeId, reservedIds) {
+                var usedIds = Object.create(null);
+                (reservedIds || []).concat((envelopes || []).map(function(e) { return e.id; })).forEach(function(id) {
+                    if (id) usedIds[id] = true;
+                });
+                function uniqueId() {
+                    var id;
+                    do { id = makeId(); } while (usedIds[id]);
+                    usedIds[id] = true;
+                    return id;
+                }
+                return (envelopes || []).map(function(envelope) {
+                    var entries = [];
+                    if (includeBalances) {
+                        var balance = Math.round((Number(balanceFor(envelope)) || 0) * 100) / 100;
+                        if (balance !== 0) entries.push({
+                            id: uniqueId(), date: String(targetYear) + '-01-01',
+                            inflow: balance > 0 ? balance : 0,
+                            outflow: balance < 0 ? Math.abs(balance) : 0,
+                            note: 'Solde initial reporté depuis ' + (targetYear - 1)
+                        });
+                    }
+                    return { id: uniqueId(), name: envelope.name, transferred: false, entries: entries };
+                });
+            }
+            function createEnvelopeInflowEntry(date, amount, note) {
+                return {
+                    id: uid(),
+                    date: date,
+                    inflow: Math.round(amount * 100) / 100,
+                    outflow: 0,
+                    note: String(note || '').slice(0, 120)
+                };
+            }
             function renderFinanceEnvelopes() {
                 var envs = data.envelopes || [],
                     sum = envs.reduce(function(n, e) {
@@ -5436,7 +5493,7 @@
                             return s + (Number(x.inflow) || 0) - (Number(x.outflow) || 0);
                         }, 0) + linked.allocations - linked.spent;
                     }, 0);
-                return '<section class="card finance-card envelope-total"><h3>Solde cumulé des enveloppes</h3><strong>' + money(sum) + '</strong><p class="hint">Les enveloppes suivent des affectations internes et ne constituent pas des dépenses supplémentaires. Les transactions dont le libellé correspond exactement à une enveloppe (sans tenir compte des espaces externes ni de la casse) y sont liées : les dépenses fixes alimentent l’enveloppe, les autres transactions liées en sont déduites.</p></section><section class="envelope-grid">' + envs.map(function(e) {
+                return '<section class="card finance-card envelope-total"><h3>Solde cumulé des enveloppes</h3><strong>' + money(sum) + '</strong><p class="hint">Les enveloppes suivent des affectations internes et ne constituent pas des dépenses supplémentaires. Les transactions dont le libellé correspond exactement à une enveloppe (sans tenir compte des espaces externes ni de la casse) y sont liées : les dépenses fixes alimentent l’enveloppe, les autres transactions liées en sont déduites.</p><div class="toolbar finance-envelope-carry"><button type="button" class="btn" data-faction="carry-envelopes">Reporter les enveloppes vers la nouvelle année</button>' + (carryEnvelopePromptOpen ? '<div class="hint" role="group" aria-label="Choix du report"><span>Pour ' + (activeYear() + 1) + ' : </span><button type="button" class="btn small" data-faction="carry-envelopes-reset">Repartir à zéro</button> <button type="button" class="btn small" data-faction="carry-envelopes-balance">Reporter les soldes actuels</button> <button type="button" class="btn small" data-faction="carry-envelopes-cancel">Annuler</button></div>' : '') + '</div></section><section class="envelope-grid">' + envs.map(function(e) {
                     var ins = e.entries.reduce(function(n, x) {
                             return n + (Number(x.inflow) || 0);
                         }, 0),
@@ -5447,7 +5504,7 @@
                         linkedSpent = linked.spent,
                         linkedAllocations = linked.allocations,
                         outs = manualOuts + linkedSpent;
-                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées manuelles <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Allocations liées <b>+' + money(linkedAllocations) + '</b></span><span>Dépenses liées <b>−' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins + linkedAllocations - outs) + '</strong></div><form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
+                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées manuelles <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Allocations liées <b>+' + money(linkedAllocations) + '</b></span><span>Dépenses liées <b>−' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins + linkedAllocations - outs) + '</strong></div><button type="button" class="btn primary envelope-quick-add" data-faction="toggle-envelope-amount" data-env="' + financeEsc(e.id) + '" aria-expanded="' + (envelopeAmountFormOpen === e.id) + '">＋ Ajouter un montant</button>' + (envelopeAmountFormOpen === e.id ? '<form class="envelope-amount-form" data-envelope="' + financeEsc(e.id) + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(today) + '"></div><div class="field"><label>Montant (€)</label><input type="number" name="amount" min="0.01" step="0.01" required placeholder="0,00"></div><div class="field finance-wide"><label>Note (facultatif)</label><input name="note" maxlength="120" placeholder="Ex. Solde déjà épargné"></div></div><div class="form-actions"><button class="btn primary" type="submit">Ajouter à cette enveloppe</button><button class="btn" type="button" data-faction="close-envelope-amount">Annuler</button></div></form>' : '') + '<form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
                         return b.date.localeCompare(a.date);
                     }).map(function(x) {
                         return '<div class="envelope-entry"><span>' + x.date + ' · ' + financeEsc(x.note || 'Mouvement') + '</span><b>' + (x.inflow ? '+' : '−') + money(x.inflow || x.outflow) + '</b><button class="btn small" data-faction="edit-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Modifier</button> <button class="btn small danger" data-faction="delete-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Supprimer</button></div>';
@@ -5552,6 +5609,78 @@
                 }
             }
             function financeAction(action, target) {
+                if (action === 'toggle-envelope-amount') {
+                    envelopeAmountFormOpen = envelopeAmountFormOpen === target.dataset.env ? '' : target.dataset.env;
+                    renderFinance();
+                    if (envelopeAmountFormOpen) {
+                        var amountForm = Array.prototype.slice.call(document.querySelectorAll('.envelope-amount-form')).find(function(form) {
+                            return form.dataset.envelope === envelopeAmountFormOpen;
+                        });
+                        if (amountForm) {
+                            amountForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            var amountField = amountForm.querySelector('[name="amount"]');
+                            if (amountField) amountField.focus({ preventScroll: true });
+                        }
+                    }
+                    return;
+                }
+                if (action === 'close-envelope-amount') {
+                    envelopeAmountFormOpen = '';
+                    renderFinance();
+                    return;
+                }
+                if (action === 'carry-envelopes') {
+                    var targetYear = activeYear() + 1,
+                        targetMode = Object.keys(modes).find(function(k) { return modes[k].year === targetYear; });
+                    if (!targetMode) {
+                        setToast('Le report sera disponible lorsque le mode ' + targetYear + ' sera ajouté à l’application.');
+                        return;
+                    }
+                    carryEnvelopePromptOpen = true;
+                    renderFinance();
+                    return;
+                }
+                if (action === 'carry-envelopes-cancel') {
+                    carryEnvelopePromptOpen = false;
+                    renderFinance();
+                    return;
+                }
+                if (action === 'carry-envelopes-reset' || action === 'carry-envelopes-balance') {
+                    var nextYear = activeYear() + 1,
+                        nextMode = Object.keys(modes).find(function(k) { return modes[k].year === nextYear; });
+                    carryEnvelopePromptOpen = false;
+                    if (!nextMode) {
+                        renderFinance();
+                        setToast('Le report sera disponible lorsque le mode ' + nextYear + ' sera ajouté à l’application.');
+                        return;
+                    }
+                    var targetKey = 'maison-commune-' + nextMode + '-v1',
+                        targetRaw = storageGet(targetKey),
+                        targetData;
+                    try { targetData = targetRaw ? normalize(JSON.parse(targetRaw)) : fresh(); }
+                    catch (_) { targetData = fresh(); }
+                    if (Array.isArray(targetData.envelopes) && targetData.envelopes.length && !confirm('Les enveloppes de ' + nextYear + ' existent déjà. Les remplacer ?')) {
+                        renderFinance();
+                        return;
+                    }
+                    var copyBalances = action === 'carry-envelopes-balance',
+                        reservedIds = [];
+                    (data.envelopes || []).concat(targetData.envelopes || []).forEach(function(envelope) {
+                        reservedIds.push(envelope.id);
+                        (envelope.entries || []).forEach(function(entry) { reservedIds.push(entry.id); });
+                    });
+                    targetData.envelopes = carryOverEnvelopeData(data.envelopes || [], copyBalances, nextYear, function(envelope) {
+                        var linked = envelopeTransactionTotals(envelope);
+                        return envelope.entries.reduce(function(total, entry) {
+                            return total + (Number(entry.inflow) || 0) - (Number(entry.outflow) || 0);
+                        }, 0) + linked.allocations - linked.spent;
+                    }, uid, reservedIds);
+                    storageSet(targetKey, JSON.stringify(targetData));
+                    syncPush();
+                    renderFinance();
+                    setToast('Enveloppes reportées vers ' + nextYear + (copyBalances ? ' avec les soldes actuels.' : ' avec des soldes remis à zéro.'));
+                    return;
+                }
                 if (action === 'add-tx') {
                     editingTx = '';
                     financeView = 'transactions';
@@ -5803,6 +5932,23 @@
                     return;
                 }
                 var f = e.target;
+                if (f.classList.contains('envelope-amount-form')) {
+                    var amountData = new FormData(f),
+                        amountEnv = data.envelopes.find(function(x) { return x.id === f.dataset.envelope; }),
+                        amountDate = String(amountData.get('date') || ''),
+                        rawAmount = String(amountData.get('amount') || '').trim(),
+                        amount = rawAmount === '' ? NaN : Number(rawAmount);
+                    if (!amountEnv || !validISODate(amountDate) || !Number.isFinite(amount) || amount <= 0) {
+                        alert('Saisissez une date réelle et un montant strictement positif.');
+                        return;
+                    }
+                    amountEnv.entries.push(createEnvelopeInflowEntry(amountDate, amount, amountData.get('note')));
+                    envelopeAmountFormOpen = '';
+                    save();
+                    renderFinance();
+                    setToast('Montant ajouté à l’enveloppe.');
+                    return;
+                }
                 if (f.classList.contains('envelope-form')) {
                     e.preventDefault();
                     var env = data.envelopes.find(function(x) {
