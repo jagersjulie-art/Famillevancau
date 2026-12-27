@@ -5405,32 +5405,49 @@
                     return envelopeMatchKey(envelope.name) === key;
                 }) || null;
             }
+            function envelopeTransactionTotals(envelope) {
+                var totals = { allocations: 0, spent: 0 };
+                if (!envelopeMatchKey(envelope && envelope.name)) return totals;
+                data.transactions.forEach(function(t) {
+                    if (envelopeForTransaction(t) !== envelope) return;
+                    var amount = Number(t.amount) || 0;
+                    // The current form stores fixed expenses as type "depense" and category "Dépenses fixes".
+                    // Older "fixe" transactions are migrated to this same representation by financeEnsure().
+                    if (t.type === 'depense' && t.category === 'Dépenses fixes')
+                        totals.allocations += amount;
+                    else
+                        totals.spent += amount;
+                });
+                totals.allocations = Math.round(totals.allocations * 100) / 100;
+                totals.spent = Math.round(totals.spent * 100) / 100;
+                return totals;
+            }
             function envelopeTransactionSpent(envelope) {
-                if (!envelopeMatchKey(envelope && envelope.name)) return 0;
-                return Math.round(data.transactions.filter(function(t) {
-                    return envelopeForTransaction(t) === envelope;
-                }).reduce(function(total, t) {
-                    return total + (Number(t.amount) || 0);
-                }, 0) * 100) / 100;
+                return envelopeTransactionTotals(envelope).spent;
+            }
+            function envelopeTransactionAllocated(envelope) {
+                return envelopeTransactionTotals(envelope).allocations;
             }
             function renderFinanceEnvelopes() {
                 var envs = data.envelopes || [],
                     sum = envs.reduce(function(n, e) {
-                        var linkedSpent = envelopeTransactionSpent(e);
+                        var linked = envelopeTransactionTotals(e);
                         return n + e.entries.reduce(function(s, x) {
                             return s + (Number(x.inflow) || 0) - (Number(x.outflow) || 0);
-                        }, 0) - linkedSpent;
+                        }, 0) + linked.allocations - linked.spent;
                     }, 0);
-                return '<section class="card finance-card envelope-total"><h3>Solde cumulé des enveloppes</h3><strong>' + money(sum) + '</strong><p class="hint">Les enveloppes suivent des affectations internes et ne constituent pas des dépenses supplémentaires. Les transactions dont le libellé correspond au nom d’une enveloppe sont déduites automatiquement.</p></section><section class="envelope-grid">' + envs.map(function(e) {
+                return '<section class="card finance-card envelope-total"><h3>Solde cumulé des enveloppes</h3><strong>' + money(sum) + '</strong><p class="hint">Les enveloppes suivent des affectations internes et ne constituent pas des dépenses supplémentaires. Les transactions dont le libellé correspond exactement à une enveloppe (sans tenir compte des espaces externes ni de la casse) y sont liées : les dépenses fixes alimentent l’enveloppe, les autres transactions liées en sont déduites.</p></section><section class="envelope-grid">' + envs.map(function(e) {
                     var ins = e.entries.reduce(function(n, x) {
                             return n + (Number(x.inflow) || 0);
                         }, 0),
                         manualOuts = e.entries.reduce(function(n, x) {
                             return n + (Number(x.outflow) || 0);
                         }, 0),
-                        linkedSpent = envelopeTransactionSpent(e),
+                        linked = envelopeTransactionTotals(e),
+                        linkedSpent = linked.spent,
+                        linkedAllocations = linked.allocations,
                         outs = manualOuts + linkedSpent;
-                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Dépenses liées <b>' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins - outs) + '</strong></div><form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
+                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées manuelles <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Allocations liées <b>+' + money(linkedAllocations) + '</b></span><span>Dépenses liées <b>−' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins + linkedAllocations - outs) + '</strong></div><form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
                         return b.date.localeCompare(a.date);
                     }).map(function(x) {
                         return '<div class="envelope-entry"><span>' + x.date + ' · ' + financeEsc(x.note || 'Mouvement') + '</span><b>' + (x.inflow ? '+' : '−') + money(x.inflow || x.outflow) + '</b><button class="btn small" data-faction="edit-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Modifier</button> <button class="btn small danger" data-faction="delete-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Supprimer</button></div>';
