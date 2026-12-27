@@ -2867,7 +2867,34 @@
 @media print{#pane-olivia,#pane-olivia .olv-app{background:#fff!important;margin:0!important;padding:0!important}#pane-olivia .olv-app,#pane-olivia .olv-modal-backdrop{display:none!important}#pane-olivia .olv-print-view{display:block!important}#pane-olivia .olv-print-actions{display:none!important}#pane-olivia .olv-print-sheet{width:100%;max-width:none;padding:8mm 10mm;margin:0}#pane-olivia .olv-print-art{height:215mm;max-height:215mm}#pane-olivia .olv-print-sheet h1{font-size:27pt}#pane-olivia .olv-print-sheet p{font-size:11pt}}#pane-olivia /* ===== Mode elfe ===== */
 #pane-olivia .olv-app.olv-elf{background:radial-gradient(ellipse at 9% 1%,#eaf5de 0,transparent 32%),radial-gradient(ellipse at 99% 19%,#fdf3dc 0,transparent 31%),#f4faf0}#pane-olivia .olv-app.olv-elf .olv-brand-mark{background:#e2f0da;box-shadow:inset 0 -3px 0 rgba(122,155,63,.12)}#pane-olivia .olv-app.olv-elf .olv-star-pill{background:#eef7e6;border-color:#d8e8c8}#pane-olivia .olv-app.olv-elf .olv-star-pill b{color:#7a9b3f}#pane-olivia .olv-app.olv-elf .olv-tabs{background:#e7f0e0}#pane-olivia .olv-app.olv-elf .olv-progress-card{border-color:#e4efda}#pane-olivia .olv-app.olv-elf .olv-progress-card:after{background:#e8f4dd}#pane-olivia .olv-app.olv-elf .olv-path-fill{background:linear-gradient(90deg,#9dc86e,#e7c45c)}#pane-olivia .olv-app.olv-elf .olv-slot{background:#f3f8ec;border-color:#dfe9d2;color:#a8bb8c}#pane-olivia .olv-app.olv-elf .olv-slot.olv-filled{background:#bcd98a;border-color:#a9cd6f;box-shadow:0 3px 9px #a9cd6f55}#pane-olivia .olv-app.olv-elf .olv-slot.olv-final{background:#f0f6ea;border-color:#d8e6cc}#pane-olivia .olv-app.olv-elf .olv-mission{border-color:#e6efdd}#pane-olivia .olv-app.olv-elf .olv-mission.olv-done{background:#fbfdf8;border-color:#e2eed6}#pane-olivia .olv-app.olv-elf .olv-check.olv-checked{background:#9cc979;border-color:#9cc979}#pane-olivia .olv-app.olv-elf .olv-mission-icon{background:#eef5e4}#pane-olivia .olv-app.olv-elf .olv-text-btn{color:#6f9345}#pane-olivia .olv-app.olv-elf .olv-add-btn{background:#f4faf0;border-color:#bcd9a2;color:#5f8537}#pane-olivia .olv-app.olv-elf .olv-eyebrow{color:#8ba06c}#pane-olivia .olv-app.olv-elf .olv-unicorn-art{background:linear-gradient(155deg,#f7fbf2,#eef7ec)}#pane-olivia .olv-app.olv-elf .olv-collection-bubble{background:#e4f1da}#pane-olivia .olv-app.olv-elf .olv-collection-intro{border-color:#e4efda}#pane-olivia .olv-app.olv-elf .olv-unicorn-card{border-color:#e6efdd}#pane-olivia .olv-app.olv-elf .olv-color-btn{background:#e9f2e0;color:#4f6b3a}#pane-olivia .olv-app.olv-elf .olv-icon-btn{background:#e9f2e0}#pane-olivia .olv-app.olv-elf .olv-primary-btn{background:#7fa05a;box-shadow:0 5px 12px #7fa05a33}#pane-olivia .olv-app.olv-elf .olv-icon-choice.olv-selected{border-color:#8fb463;background:#eff6e6;box-shadow:inset 0 0 0 1px #8fb463}#pane-olivia .olv-app.olv-elf .olv-field input:focus{border-color:#9cc979;box-shadow:0 0 0 3px #e2efcf}
 
-</style>
+
+    .shopping-intro { align-items:center }
+    .shopping-count { flex:none; border-radius:999px; background:#e5eee5; color:var(--green); padding:9px 14px; font-weight:800 }
+    .shopping-layout { display:grid; grid-template-columns:1.05fr .95fr; gap:16px; align-items:start }
+    .shopping-active-list, .shopping-catalog-list { display:grid; gap:12px }
+    .shopping-group { display:grid; gap:6px }
+    .shopping-group h4 { margin:9px 0 1px; padding-bottom:6px; border-bottom:1px solid var(--line); color:var(--green); font-size:.83rem; text-transform:uppercase; letter-spacing:.07em }
+    .shopping-item { display:flex; align-items:center; gap:12px; min-height:54px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fffefa; color:var(--ink); text-align:left; width:100%; font:inherit; font-weight:650; cursor:pointer; transition:background .16s, transform .16s, border-color .16s }
+    .shopping-item:hover { background:#f3f5ee; border-color:#b9c9b9; transform:translateY(-1px) }
+    .shopping-item:active { transform:scale(.99) }
+    .shopping-check { flex:none; display:grid; place-items:center; width:26px; height:26px; border:2px solid #a9b8aa; border-radius:8px; color:white; font-size:.9rem }
+    .shopping-empty { padding:19px; border:1px dashed #cbd3c7; border-radius:12px; color:var(--muted); text-align:center; background:#fbfaf6 }
+    .shopping-form { margin-top:18px; padding-top:15px; border-top:1px solid var(--line) }
+    .shopping-form h4 { margin:0 0 11px; font-size:.95rem }
+    .shopping-form-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:end }
+    .shopping-form-fields .btn { min-height:46px; grid-column:1/-1 }
+    .shopping-form input { width:100%; min-height:46px; border:1px solid #d9ddd4; background:white; border-radius:10px; padding:10px 12px; color:var(--ink); font:inherit }
+    .shopping-form .field { gap:5px }
+    .shopping-form .field span { font-size:.82rem; font-weight:750; color:#596960 }
+    .shopping-catalog-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    .shopping-catalog-list .shopping-item { min-height:49px; padding:9px 10px; font-size:.88rem }
+    .shopping-catalog-list .shopping-check { width:23px; height:23px; border-radius:7px }
+    .shopping-item.is-added .shopping-check { background:var(--green); border-color:var(--green) }
+    .shopping-catalog-form { margin-top:20px }
+    @media (max-width:760px) { .shopping-layout { grid-template-columns:1fr } .shopping-catalog-list { grid-template-columns:1fr 1fr } }
+    @media (max-width:440px) { .shopping-form-fields { grid-template-columns:1fr } .shopping-form-fields .btn { grid-column:auto; width:100% } .shopping-catalog-list { grid-template-columns:1fr } .shopping-intro { align-items:flex-start } }
+
+    </style>
 </head>
 <body>
     <div id="errorBanner" class="error-banner" role="alert"></div>
@@ -2912,6 +2939,7 @@
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
         </nav>
         <main>
@@ -3101,6 +3129,31 @@
                     </article>
                 </div>
             </section>
+        <section id="pane-shopping" class="pane" role="tabpanel">
+            <div class="section-head shopping-intro">
+                <div><p class="eyebrow">À glisser dans le panier</p><h2>🛒 Liste de courses</h2><p>Ajoutez vos essentiels au fil des idées, puis cochez-les en magasin.</p></div>
+                <div id="shoppingCount" class="shopping-count" aria-live="polite"></div>
+            </div>
+            <div class="shopping-layout">
+                <section class="card card-pad shopping-active-card" aria-labelledby="shoppingActiveTitle">
+                    <div class="card-title"><h3 id="shoppingActiveTitle">Pour cette course</h3><span>Classée par rayon</span></div>
+                    <div id="shoppingActiveList" class="shopping-active-list"></div>
+                    <form id="shoppingQuickForm" class="shopping-form">
+                        <h4>Ajouter à la volée</h4>
+                        <div class="shopping-form-fields"><label class="field"><span>Produit</span><input name="product" maxlength="80" required placeholder="Ex. pain complet"></label><label class="field"><span>Catégorie</span><input name="category" list="shoppingCategories" maxlength="40" placeholder="Autre"></label><button class="btn primary" type="submit">＋ Ajouter</button></div>
+                    </form>
+                </section>
+                <section class="card card-pad shopping-catalog-card" aria-labelledby="shoppingCatalogTitle">
+                    <div class="card-title"><div><h3 id="shoppingCatalogTitle">Mes incontournables</h3><p class="hint">Touchez un produit pour l’ajouter ou le retirer de la liste.</p></div></div>
+                    <div id="shoppingCatalogList" class="shopping-catalog-list"></div>
+                    <form id="shoppingCatalogForm" class="shopping-form shopping-catalog-form">
+                        <h4>Créer un produit récurrent</h4>
+                        <div class="shopping-form-fields"><label class="field"><span>Produit</span><input name="product" maxlength="80" required placeholder="Ex. lait demi-écrémé"></label><label class="field"><span>Catégorie</span><input name="category" list="shoppingCategories" maxlength="40" placeholder="Autre"></label><button class="btn" type="submit">＋ Enregistrer</button></div>
+                    </form>
+                    <datalist id="shoppingCategories"></datalist>
+                </section>
+            </div>
+        </section>
         <section id="pane-olivia" class="pane" role="tabpanel" aria-label="Mes Étoiles Magiques"><div class="olv-app-shell">
 <main class="olv-app" id="olv-app">
   <div class="olv-topline" id="olv-topline">un petit pas, une grande magie</div>
@@ -3258,7 +3311,8 @@
                     categories: [],
                     envelopes: [],
                     budgetTemplates: {},
-                    monthlyBudgets: {}
+                    monthlyBudgets: {},
+                    shopping: { catalog: [], active: [] }
                 };
             }
             function key() {
@@ -3371,7 +3425,11 @@
                         };
                     }) : [],
                     budgetTemplates: x.budgetTemplates && typeof x.budgetTemplates === 'object' ? x.budgetTemplates : {},
-                    monthlyBudgets: x.monthlyBudgets && typeof x.monthlyBudgets === 'object' ? x.monthlyBudgets : {}
+                    monthlyBudgets: x.monthlyBudgets && typeof x.monthlyBudgets === 'object' ? x.monthlyBudgets : {},
+                    shopping: {
+                        catalog: x.shopping && Array.isArray(x.shopping.catalog) ? x.shopping.catalog.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40) }; }) : [],
+                        active: x.shopping && Array.isArray(x.shopping.active) ? x.shopping.active.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40), catalogId:typeof p.catalogId === 'string' ? p.catalogId : '' }; }) : []
+                    }
                 };
             }
             var familyMembers = ['Papa', 'Maman', 'Achille', 'Olivia'];
@@ -3726,6 +3784,7 @@
                 renderFinance();
                 renderSavings();
                 renderSettings();
+                renderShopping();
             }
             function showTab(name) {
                 document.querySelectorAll('.tab').forEach(function(t) {
@@ -3737,6 +3796,52 @@
                     p.classList.toggle('active', p.id === 'pane-' + name);
                 });
             }
+            var shoppingDefaultCategories = ['Fruits & Légumes', 'Viande/Poisson', 'Crémerie', 'Épicerie', 'Boissons', 'Hygiène', 'Autre'];
+            function shoppingEnsure() {
+                if (!data.shopping || typeof data.shopping !== 'object') data.shopping = { catalog: [], active: [] };
+                if (!Array.isArray(data.shopping.catalog)) data.shopping.catalog = [];
+                if (!Array.isArray(data.shopping.active)) data.shopping.active = [];
+            }
+            function shoppingCategoryCompare(a, b) {
+                var ai = shoppingDefaultCategories.indexOf(a), bi = shoppingDefaultCategories.indexOf(b);
+                if (ai < 0) ai = shoppingDefaultCategories.length;
+                if (bi < 0) bi = shoppingDefaultCategories.length;
+                return ai - bi || a.localeCompare(b, 'fr');
+            }
+            function renderShopping() {
+                shoppingEnsure();
+                var activeHost = $('shoppingActiveList'), catalogHost = $('shoppingCatalogList'), cats = $('shoppingCategories');
+                if (!activeHost || !catalogHost) return;
+                activeHost.textContent = ''; catalogHost.textContent = '';
+                var customCats = [];
+                data.shopping.catalog.concat(data.shopping.active).forEach(function(p) { var c = String(p.category || 'Autre').trim() || 'Autre'; if (customCats.indexOf(c) < 0) customCats.push(c); });
+                var allCats = shoppingDefaultCategories.concat(customCats.filter(function(c) { return shoppingDefaultCategories.indexOf(c) < 0; }));
+                cats.textContent = '';
+                allCats.forEach(function(c) { var opt = node('option'); opt.value = c; cats.appendChild(opt); });
+                $('shoppingCount').textContent = data.shopping.active.length + (data.shopping.active.length > 1 ? ' articles' : ' article');
+                if (!data.shopping.active.length) activeHost.appendChild(node('div', 'shopping-empty', 'La liste est vide. Ajoutez un produit ci-dessous ou choisissez vos incontournables.'));
+                var groups = {};
+                data.shopping.active.slice().sort(function(a,b) { return shoppingCategoryCompare(a.category || 'Autre', b.category || 'Autre') || a.name.localeCompare(b.name, 'fr'); }).forEach(function(p) { var c = p.category || 'Autre'; (groups[c] || (groups[c] = [])).push(p); });
+                Object.keys(groups).sort(shoppingCategoryCompare).forEach(function(c) {
+                    var group = node('section', 'shopping-group'); group.appendChild(node('h4', '', c));
+                    groups[c].forEach(function(p) { var b = node('button', 'shopping-item', ''); b.type='button'; b.dataset.action='shopping-check'; b.dataset.id=p.id; b.setAttribute('aria-label','Cocher et retirer '+p.name); b.appendChild(node('span','shopping-check','✓')); b.appendChild(node('span','',p.name)); group.appendChild(b); });
+                    activeHost.appendChild(group);
+                });
+                if (!data.shopping.catalog.length) catalogHost.appendChild(node('div','shopping-empty','Votre catalogue est vide. Créez vos produits récurrents ci-dessous.'));
+                data.shopping.catalog.slice().sort(function(a,b) { return shoppingCategoryCompare(a.category || 'Autre', b.category || 'Autre') || a.name.localeCompare(b.name, 'fr'); }).forEach(function(p) {
+                    var added = data.shopping.active.some(function(x) { return x.catalogId === p.id; });
+                    var b = node('button','shopping-item'+(added?' is-added':''),''); b.type='button'; b.dataset.action='shopping-toggle'; b.dataset.id=p.id; b.setAttribute('aria-pressed',String(added)); b.setAttribute('aria-label',(added?'Retirer ':'Ajouter ')+p.name+(added?' de la liste':''));
+                    b.appendChild(node('span','shopping-check',added?'✓':'＋')); b.appendChild(node('span','',p.name)); catalogHost.appendChild(b);
+                });
+            }
+            function shoppingAdd(name, category, catalogId) {
+                shoppingEnsure(); var clean = String(name || '').trim(); if (!clean) return false;
+                var normalized = clean.toLocaleLowerCase('fr');
+                if (data.shopping.active.some(function(p) { return p.name.toLocaleLowerCase('fr') === normalized; })) { setToast(clean + ' est déjà dans la liste.'); return false; }
+                data.shopping.active.push({ id:uid(), name:clean.slice(0,80), category:(String(category || '').trim() || 'Autre').slice(0,40), catalogId:catalogId || '' });
+                save(); renderShopping(); return true;
+            }
+            function shoppingFormCategory(form) { return (form.querySelector('[name=category]').value || '').trim() || 'Autre'; }
             function renderOverview() {
                 var host = $('overviewContent');
                 host.textContent = '';
@@ -4588,6 +4693,19 @@
                 reader.readAsText(file);
             }
             function handleAction(action, target) {
+                if (action === 'shopping-check') {
+                    shoppingEnsure(); data.shopping.active = data.shopping.active.filter(function(p) { return p.id !== target.dataset.id; });
+                    save(); renderShopping(); setToast('Produit coché et retiré de la liste.'); return;
+                }
+                if (action === 'shopping-toggle') {
+                    shoppingEnsure(); var product = data.shopping.catalog.filter(function(p) { return p.id === target.dataset.id; })[0];
+                    if (!product) return;
+                    var existing = data.shopping.active.some(function(p) { return p.catalogId === product.id; });
+                    if (existing) data.shopping.active = data.shopping.active.filter(function(p) { return p.catalogId !== product.id; });
+                    else shoppingAdd(product.name, product.category, product.id);
+                    if (existing) { save(); renderShopping(); }
+                    return;
+                }
                 if (action === 'sync-now') { syncNow(); return; }
                 if (action === 'storage-status') {
                     showStorageStatus();
@@ -4911,6 +5029,17 @@
                 }
             });
             document.addEventListener('submit', function(e) {
+                if (e.target.id === 'shoppingQuickForm') {
+                    e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
+                    if (shoppingAdd(quickName, shoppingFormCategory(e.target), '')) { e.target.reset(); }
+                    return;
+                }
+                if (e.target.id === 'shoppingCatalogForm') {
+                    e.preventDefault(); shoppingEnsure(); var catalogName=e.target.querySelector('[name=product]').value.trim(), catalogCategory=shoppingFormCategory(e.target);
+                    if (!catalogName) return;
+                    if (data.shopping.catalog.some(function(p) { return p.name.toLocaleLowerCase('fr') === catalogName.toLocaleLowerCase('fr'); })) { setToast('Ce produit existe déjà dans vos incontournables.'); return; }
+                    data.shopping.catalog.push({id:uid(),name:catalogName.slice(0,80),category:catalogCategory.slice(0,40)}); save(); renderShopping(); e.target.reset(); setToast('Produit récurrent enregistré.'); return;
+                }
                 if (e.target.classList.contains('inline-meal')) {
                     e.preventDefault();
                     var date = e.target.dataset.date,
