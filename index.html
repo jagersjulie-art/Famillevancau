@@ -2887,7 +2887,9 @@
     .shopping-form .field { gap:5px }
     .shopping-form .field span { font-size:.82rem; font-weight:750; color:#596960 }
     .shopping-catalog-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
-    .shopping-catalog-list .shopping-item { min-height:49px; padding:9px 10px; font-size:.88rem }
+    .shopping-catalog-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:stretch }
+    .shopping-catalog-row .shopping-item { min-height:49px; padding:9px 10px; font-size:.88rem }
+    .shopping-catalog-edit { align-self:center; min-height:40px; padding:7px 10px; font-size:.8rem }
     .shopping-catalog-list .shopping-check { width:23px; height:23px; border-radius:7px }
     .shopping-item.is-added .shopping-check { background:var(--green); border-color:var(--green) }
     .shopping-catalog-form { margin-top:20px }
@@ -3064,6 +3066,11 @@
       #pane-olivia .olv-app { min-height:0;padding:22px 26px 30px;border-radius:22px;box-shadow:var(--shadow); }
     }
 
+
+    /* Espace famille : cartes éditoriales, navigation incluse dans le système existant. */
+    .family-current,.family-section{margin:0 0 16px}.family-current{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.family-current label{font-weight:700}.family-current select{min-width:180px}.family-current .hint{flex-basis:100%}.family-profiles,.family-list{display:grid;gap:10px}.family-profile,.family-item{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffefa}.family-profile{display:flex;align-items:center;gap:12px}.family-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}.family-item-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.family-item p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.family-meta{font-size:.86rem;color:var(--muted)}.family-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.family-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.family-form .field{display:grid;gap:5px}.family-form .field input,.family-form .field select,.family-form textarea,.family-current select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink)}.family-form .field:first-of-type:has(textarea),.family-form .field:has(textarea){grid-column:1/-1}.family-form input[type=color]{height:43px;padding:4px}.family-form button{align-self:end}.family-children{border:1px solid var(--line);border-radius:12px;padding:8px 11px}.family-checks{display:flex;gap:8px;flex-wrap:wrap}.family-check{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:999px;background:var(--paper)}.family-empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.family-history{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--green2);font-size:.86rem;color:var(--muted)}.family-done strong{text-decoration:line-through;color:var(--muted)}.family-status{font-size:.78rem;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--green2);white-space:nowrap}
+    @media(max-width:650px){.family-form{grid-template-columns:1fr}.family-form .field:has(textarea){grid-column:auto}.family-current{align-items:stretch;flex-direction:column;gap:7px}.family-current select{width:100%}.family-item-head{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -3109,6 +3116,7 @@
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="family" aria-controls="pane-family">Famille</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
         </nav>
@@ -3299,6 +3307,23 @@
                     </article>
                 </div>
             </section>
+        <section id="pane-family" class="pane" role="tabpanel" aria-labelledby="familyTitle">
+            <div class="section-head"><div><p class="eyebrow">Coordination du quotidien</p><h2 id="familyTitle">Espace famille</h2><p>Profils, tableau partagé, trajets et tâches — enregistrés sur cet appareil.</p></div></div>
+            <div class="family-current card card-pad"><label for="familyCurrent">Profil actif</label><select id="familyCurrent" aria-label="Choisir le profil actif"></select><span class="hint">Les notes sont modifiables par le profil qui les a créées. Cette règle locale n’est pas une sécurité de compte.</span></div>
+            <section class="family-section card card-pad" aria-labelledby="familyProfilesTitle"><div class="card-title"><div><h3 id="familyProfilesTitle">Profils familiaux</h3><p class="hint">Un nom et une couleur pour chacun.</p></div></div><div id="familyProfiles" class="family-profiles"></div>
+              <form id="familyProfileForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Nom</span><input name="name" maxlength="40" required placeholder="Nom du profil"></label><label class="field"><span>Type de profil</span><select name="role"><option value="adult">Adulte</option><option value="child">Enfant</option></select></label><label class="field"><span>Couleur</span><input name="color" type="color" value="#568779" aria-label="Couleur du profil"></label><button class="btn primary" type="submit">＋ Ajouter un profil</button><button class="btn" type="button" data-family-action="cancel-profile" hidden>Annuler</button></form>
+            </section>
+            <section class="family-section card card-pad" aria-labelledby="familyNotesTitle"><div class="card-title"><div><h3 id="familyNotesTitle">Tableau partagé</h3><p class="hint">Petits mots visibles par toute la famille.</p></div></div><div id="familyNotes" class="family-list" aria-live="polite"></div>
+              <form id="familyNoteForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" required rows="3" placeholder="Laisser un mot à la famille…"></textarea></label><button class="btn primary" type="submit">Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></form>
+            </section>
+            <section class="family-section card card-pad" aria-labelledby="familyHandoffsTitle"><div class="card-title"><div><h3 id="familyHandoffsTitle">Passages & trajets</h3><p class="hint">Qui accompagne les enfants, quand et où.</p></div></div><div id="familyHandoffs" class="family-list" aria-live="polite"></div>
+              <form id="familyHandoffForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Adulte responsable</span><select name="adult" required></select></label><fieldset class="family-children"><legend>Enfants concernés</legend><div id="familyChildChoices" class="family-checks"></div></fieldset><label class="field"><span>Type de trajet</span><select name="type" required><option value="depot">Déposer</option><option value="reprise">Récupérer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Date</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu</span><input name="place" maxlength="120" required placeholder="Lieu du rendez-vous"></label><button class="btn primary" type="submit">Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></form>
+            </section>
+            <section class="family-section card card-pad" aria-labelledby="familyTasksTitle"><div class="card-title"><div><h3 id="familyTasksTitle">Tâches partagées</h3><p class="hint">À répartir, suivre puis cocher.</p></div></div><div id="familyTasks" class="family-list" aria-live="polite"></div>
+              <form id="familyTaskForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Titre</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles (facultatif)"></textarea></label><fieldset class="family-children"><legend>Personnes assignées</legend><div id="familyAssigneeChoices" class="family-checks"></div></fieldset><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><button class="btn primary" type="submit">Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></form>
+            </section>
+            <p id="familyStorageStatus" class="hint" role="status" aria-live="polite">Données enregistrées localement.</p>
+        </section>
         <section id="pane-shopping" class="pane" role="tabpanel">
             <div class="section-head shopping-intro">
                 <div><p class="eyebrow">À glisser dans le panier</p><h2>🛒 Liste de courses</h2><p>Ajoutez vos essentiels au fil des idées, puis cochez-les en magasin.</p></div>
@@ -3317,8 +3342,9 @@
                     <div class="card-title"><div><h3 id="shoppingCatalogTitle">Mes incontournables</h3><p class="hint">Touchez un produit pour l’ajouter ou le retirer de la liste.</p></div></div>
                     <div id="shoppingCatalogList" class="shopping-catalog-list"></div>
                     <form id="shoppingCatalogForm" class="shopping-form shopping-catalog-form">
-                        <h4>Créer un produit récurrent</h4>
-                        <div class="shopping-form-fields"><label class="field"><span>Produit</span><input name="product" maxlength="80" required placeholder="Ex. lait demi-écrémé"></label><label class="field"><span>Catégorie</span><input name="category" list="shoppingCategories" maxlength="40" placeholder="Autre"></label><button class="btn" type="submit">＋ Enregistrer</button></div>
+                        <h4 id="shoppingCatalogFormTitle">Créer un produit récurrent</h4>
+                        <input type="hidden" name="id">
+                        <div class="shopping-form-fields"><label class="field"><span>Produit</span><input name="product" maxlength="80" required placeholder="Ex. lait demi-écrémé"></label><label class="field"><span>Catégorie</span><input name="category" list="shoppingCategories" maxlength="40" placeholder="Autre"></label><button class="btn" type="submit">＋ Enregistrer</button><button class="btn" type="button" data-action="shopping-cancel-edit" hidden>Annuler</button></div>
                     </form>
                     <datalist id="shoppingCategories"></datalist>
                 </section>
@@ -3482,7 +3508,8 @@
                     envelopes: [],
                     budgetTemplates: {},
                     monthlyBudgets: {},
-                    shopping: { catalog: [], active: [] }
+                    shopping: { catalog: [], active: [] },
+                    familyProfiles: [], familyCurrentId: "", familyNotes: [], familyHandoffs: [], familyTasks: []
                 };
             }
             function key() {
@@ -3599,10 +3626,14 @@
                     shopping: {
                         catalog: x.shopping && Array.isArray(x.shopping.catalog) ? x.shopping.catalog.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40) }; }) : [],
                         active: x.shopping && Array.isArray(x.shopping.active) ? x.shopping.active.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40), catalogId:typeof p.catalogId === 'string' ? p.catalogId : '' }; }) : []
-                    }
+                    },
+                    familyProfiles: Array.isArray(x.familyProfiles) ? x.familyProfiles.filter(function(p){return p&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.trim();}).map(function(p){return {id:p.id,name:p.name.trim().slice(0,40),role:p.role==='child'?'child':'adult',color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'#568779'};}) : [],
+                    familyCurrentId: typeof x.familyCurrentId==='string'?x.familyCurrentId:'',
+                    familyNotes: Array.isArray(x.familyNotes)?x.familyNotes.filter(function(n){return n&&typeof n.id==='string'&&typeof n.text==='string';}).map(function(n){return {id:n.id,text:n.text.slice(0,500),authorId:String(n.authorId||''),createdAt:String(n.createdAt||''),updatedAt:String(n.updatedAt||'')};}):[],
+                    familyHandoffs: Array.isArray(x.familyHandoffs)?x.familyHandoffs.filter(function(h){return h&&typeof h.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date);}).map(function(h){return {id:h.id,adultId:String(h.adultId||''),children:Array.isArray(h.children)?h.children.map(String):[],type:String(h.type||'trajet'),date:h.date,time:String(h.time||''),place:String(h.place||'').slice(0,120),history:Array.isArray(h.history)?h.history.filter(function(z){return z&&typeof z==='object';}).slice(-30):[]};}):[],
+                    familyTasks: Array.isArray(x.familyTasks)?x.familyTasks.filter(function(t){return t&&typeof t.id==='string'&&typeof t.title==='string';}).map(function(t){return {id:t.id,title:t.title.slice(0,100),description:String(t.description||'').slice(0,500),assignees:Array.isArray(t.assignees)?t.assignees.map(String):[],due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',status:t.status==='done'?'done':'open',createdAt:String(t.createdAt||'')};}):[]
                 };
             }
-            var familyMembers = ['Papa', 'Maman', 'Achille', 'Olivia'];
             function normalizeMembers(value) {
                 var values;
                 if (Array.isArray(value))
@@ -3944,6 +3975,32 @@
                     return e.date === ds && validDateInYear(e.date);
                 });
             }
+            function familyEsc(v){return escapeHTML(String(v==null?'':v));}
+            function familyColor(p){return /^#[0-9a-f]{6}$/i.test(p&&p.color||'')?p.color:'#568779';}
+            function familyProfile(id){return data.familyProfiles.find(function(p){return p.id===id;});}
+            function familyLabel(id){var p=familyProfile(id);return p?p.name:'Profil supprimé';}
+            function familyChecks(hostId, selected){var host=$(hostId);if(!host)return;var children=hostId==='familyChildChoices';host.innerHTML=data.familyProfiles.filter(function(p){return children?p.role==='child':true;}).map(function(p){return '<label class="family-check"><input type="checkbox" value="'+familyEsc(p.id)+'" '+(selected.indexOf(p.id)>=0?'checked':'')+'> '+familyEsc(p.name)+'</label>';}).join('')||'<span class="hint">'+(children?'Ajoutez un profil enfant.':'Ajoutez d’abord un profil.')+'</span>';}
+            function familyOptions(select, selected){if(!select)return;var profiles=select.id==='familyCurrent'?data.familyProfiles:data.familyProfiles.filter(function(p){return p.role==='adult';});select.innerHTML=(profiles.length?profiles.map(function(p){return '<option value="'+familyEsc(p.id)+'" '+(selected===p.id?'selected':'')+'>'+familyEsc(p.name)+'</option>';}).join(''):'<option value="">Ajoutez un profil adulte</option>');}
+            function familyEmpty(message){return '<div class="family-empty">'+message+'</div>';}
+            function familyRenderItemActions(kind,id,editable){return '<div class="family-actions">'+(editable?'<button class="btn" type="button" data-family-action="edit-'+kind+'" data-id="'+familyEsc(id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-'+kind+'" data-id="'+familyEsc(id)+'">Supprimer</button>':'')+'</div>';}
+            function renderFamily(){
+                if(!familyProfile(data.familyCurrentId))data.familyCurrentId=data.familyProfiles[0]?data.familyProfiles[0].id:'';
+                var current=$('familyCurrent');familyOptions(current,data.familyCurrentId);if(current)current.value=data.familyCurrentId;
+                familyOptions($('familyHandoffForm').elements.adult,data.familyCurrentId);
+                familyChecks('familyChildChoices',[]);familyChecks('familyAssigneeChoices',[]);
+                $('familyProfiles').innerHTML=data.familyProfiles.map(function(p){var initials=p.name.trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toLocaleUpperCase('fr');}).join('');return '<article class="family-profile"><span class="family-avatar" style="background:'+familyColor(p)+'">'+familyEsc(initials)+'</span><strong>'+familyEsc(p.name)+'</strong><span class="family-meta">'+(p.id===data.familyCurrentId?'Profil actif':'')+'</span><button class="btn" type="button" data-family-action="edit-profile" data-id="'+familyEsc(p.id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-profile" data-id="'+familyEsc(p.id)+'">Supprimer</button></article>';}).join('');
+                $('familyNotes').innerHTML=data.familyNotes.length?data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);}).map(function(n){var owner=n.authorId===data.familyCurrentId;return '<article class="family-item"><div class="family-item-head"><strong>'+familyEsc(familyLabel(n.authorId))+'</strong><span class="family-meta">'+familyEsc(n.updatedAt?'Modifiée le '+new Date(n.updatedAt).toLocaleString('fr-FR'):'Publiée le '+new Date(n.createdAt).toLocaleString('fr-FR'))+'</span></div><p>'+familyEsc(n.text)+'</p>'+familyRenderItemActions('note',n.id,owner)+'</article>';}).join(''):familyEmpty('Aucune note pour l’instant. Le tableau attend son premier petit mot.');
+                var typeLabels={depot:'Déposer',reprise:'Récupérer',trajet:'Accompagner / trajet',autre:'Autre'};
+                $('familyHandoffs').innerHTML=data.familyHandoffs.length?data.familyHandoffs.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);}).map(function(h){var hist=(h.history||[]).map(function(z){return '<div>'+familyEsc(new Date(z.at||'').toLocaleString('fr-FR'))+' · '+familyEsc(z.message||'Responsabilité mise à jour')+'</div>';}).join('');return '<article class="family-item"><div class="family-item-head"><strong>'+familyEsc(typeLabels[h.type]||'Trajet')+' · '+familyEsc(h.date)+' à '+familyEsc(h.time)+'</strong><span class="family-status">'+familyEsc(familyLabel(h.adultId))+' responsable</span></div><p>'+familyEsc(h.children.map(familyLabel).join(', ')||'Aucun enfant sélectionné')+' — '+familyEsc(h.place)+'</p>'+(hist?'<div class="family-history"><strong>Historique des changements</strong>'+hist+'</div>':'')+familyRenderItemActions('handoff',h.id,true)+'</article>';}).join(''):familyEmpty('Aucun passage prévu.');
+                $('familyTasks').innerHTML=data.familyTasks.length?data.familyTasks.slice().sort(function(a,b){return (a.status===b.status? a.due.localeCompare(b.due):a.status==='done'?1:-1);}).map(function(t){return '<article class="family-item '+(t.status==='done'?'family-done':'')+'"><div class="family-item-head"><strong>'+familyEsc(t.title)+'</strong><span class="family-status">'+(t.status==='done'?'Terminée':'À faire')+'</span></div>'+(t.description?'<p>'+familyEsc(t.description)+'</p>':'')+'<div class="family-meta">Assignée à '+familyEsc(t.assignees.map(familyLabel).join(', ')||'personne')+' · Échéance '+familyEsc(t.due)+' · Créée le '+familyEsc(t.createdAt?new Date(t.createdAt).toLocaleDateString('fr-FR'):'—')+'</div><div class="family-actions"><button class="btn" type="button" data-family-action="toggle-task" data-id="'+familyEsc(t.id)+'">'+(t.status==='done'?'Rouvrir':'Terminer')+'</button><button class="btn" type="button" data-family-action="edit-task" data-id="'+familyEsc(t.id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-task" data-id="'+familyEsc(t.id)+'">Supprimer</button></div></article>';}).join(''):familyEmpty('Rien à faire pour le moment. Ajoutez une tâche pour vous répartir le quotidien.');
+            }
+            function familyFormReset(id,title,button){var f=$(id);f.reset();f.elements.id.value='';var b=f.querySelector('button[type=submit]');if(b)b.textContent=title;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=true;if(id==='familyHandoffForm'){familyOptions(f.elements.adult,data.familyCurrentId);f.elements.date.value=iso(currentRef());f.elements.type.value='trajet';familyChecks('familyChildChoices',[]);}if(id==='familyTaskForm'){f.elements.due.value=iso(currentRef());familyChecks('familyAssigneeChoices',[]);}}
+            function familyEditForm(kind,id){var item=(kind==='note'?data.familyNotes:kind==='handoff'?data.familyHandoffs:data.familyTasks).find(function(x){return x.id===id;});if(!item)return;var f=$(kind==='note'?'familyNoteForm':kind==='handoff'?'familyHandoffForm':'familyTaskForm');f.elements.id.value=id;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=false;var submit=f.querySelector('button[type=submit]');submit.textContent='Enregistrer les modifications';if(kind==='note')f.elements.text.value=item.text;else if(kind==='task'){f.elements.title.value=item.title;f.elements.description.value=item.description;f.elements.due.value=item.due;familyChecks('familyAssigneeChoices',item.assignees);}else{familyOptions(f.elements.adult,item.adultId);f.elements.type.value=item.type;f.elements.date.value=item.date;f.elements.time.value=item.time;f.elements.place.value=item.place;familyChecks('familyChildChoices',item.children);}f.scrollIntoView({behavior:'smooth',block:'center'});}
+            function familySubmit(e){var f=e.target,fd=new FormData(f),id=String(fd.get('id')||''),now=new Date().toISOString();if(f.id==='familyProfileForm'){var name=String(fd.get('name')||'').trim();if(!name)return;if(data.familyProfiles.some(function(p){return p.name.toLocaleLowerCase('fr')===name.toLocaleLowerCase('fr')&&p.id!==id;})){alert('Ce nom de profil existe déjà.');return;}if(id){var p=familyProfile(id);if(p){p.name=name;p.role=String(fd.get('role'))==='child'?'child':'adult';p.color=String(fd.get('color')||'#568779');}}else{var created={id:uid(),name:name,role:String(fd.get('role'))==='child'?'child':'adult',color:String(fd.get('color')||'#568779')};data.familyProfiles.push(created);data.familyCurrentId=created.id;}save();renderFamily();familyFormReset('familyProfileForm','＋ Ajouter un profil');return true;}
+                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text)return;var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){if(n.authorId!==data.familyCurrentId){alert('Seul le profil auteur peut modifier cette note.');return true;}n.text=text;n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:data.familyCurrentId,createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
+                if(f.id==='familyHandoffForm'){var children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(!children.length){alert('Sélectionnez au moins un enfant concerné.');return true;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=String(fd.get('adult')||''),date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyProfile(adultId)||!validISODate(date)||!time||!place){alert('Vérifiez le responsable, la date, l’heure et le lieu.');return true;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
+                if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){alert('Saisissez un titre et une date d’échéance valide.');return true;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
+            function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-profile'){familyFormReset('familyProfileForm','＋ Ajouter un profil');return;}if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='edit-profile'){var p=familyProfile(id),f=$('familyProfileForm');if(p){f.elements.id.value=p.id;f.elements.name.value=p.name;f.elements.role.value=p.role||'adult';f.elements.color.value=familyColor(p);f.querySelector('button[type=submit]').textContent='Enregistrer le profil';f.querySelector('[data-family-action="cancel-profile"]').hidden=false;}return;}if(action==='delete-profile'){var profile=familyProfile(id);if(!profile)return;if(data.familyProfiles.length<=1){alert('Conservez au moins un profil familial.');return;}if(data.familyNotes.some(function(n){return n.authorId===id;})||data.familyHandoffs.some(function(h){return h.adultId===id||h.children.indexOf(id)>=0;})||data.familyTasks.some(function(t){return t.assignees.indexOf(id)>=0;})){alert('Ce profil est encore utilisé dans des notes, trajets ou tâches. Modifiez ou supprimez-les avant de retirer le profil.');return;}if(confirm('Supprimer le profil « '+profile.name+' » ?')){data.familyProfiles=data.familyProfiles.filter(function(p){return p.id!==id;});if(data.familyCurrentId===id)data.familyCurrentId=data.familyProfiles[0].id;save();renderFamily();}return;}if(action==='edit-note'&&0)return;if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&n.authorId===data.familyCurrentId&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();}return;}}
             function renderAll() {
                 setupMode();
                 $('todayStamp').textContent = shortDate(currentRef()) + ' · ' + activeYear();
@@ -3955,6 +4012,7 @@
                 renderSavings();
                 renderSettings();
                 renderShopping();
+                renderFamily();
             }
             function showTab(name) {
                 document.querySelectorAll('.tab').forEach(function(t) {
@@ -4000,8 +4058,11 @@
                 if (!data.shopping.catalog.length) catalogHost.appendChild(node('div','shopping-empty','Votre catalogue est vide. Créez vos produits récurrents ci-dessous.'));
                 data.shopping.catalog.slice().sort(function(a,b) { return shoppingCategoryCompare(a.category || 'Autre', b.category || 'Autre') || a.name.localeCompare(b.name, 'fr'); }).forEach(function(p) {
                     var added = data.shopping.active.some(function(x) { return x.catalogId === p.id; });
+                    var row = node('div','shopping-catalog-row');
                     var b = node('button','shopping-item'+(added?' is-added':''),''); b.type='button'; b.dataset.action='shopping-toggle'; b.dataset.id=p.id; b.setAttribute('aria-pressed',String(added)); b.setAttribute('aria-label',(added?'Retirer ':'Ajouter ')+p.name+(added?' de la liste':''));
-                    b.appendChild(node('span','shopping-check',added?'✓':'＋')); b.appendChild(node('span','',p.name)); catalogHost.appendChild(b);
+                    b.appendChild(node('span','shopping-check',added?'✓':'＋')); b.appendChild(node('span','',p.name)); row.appendChild(b);
+                    var edit = node('button','btn shopping-catalog-edit','Modifier'); edit.type='button'; edit.dataset.action='shopping-edit'; edit.dataset.id=p.id; edit.setAttribute('aria-label','Modifier '+p.name); row.appendChild(edit);
+                    catalogHost.appendChild(row);
                 });
             }
             function shoppingAdd(name, category, catalogId) {
@@ -4913,6 +4974,27 @@
                 reader.readAsText(file);
             }
             function handleAction(action, target) {
+                if (action === 'shopping-edit') {
+                    shoppingEnsure(); var productToEdit = data.shopping.catalog.filter(function(p) { return p.id === target.dataset.id; })[0];
+                    if (!productToEdit) return;
+                    var catalogForm = $('shoppingCatalogForm');
+                    catalogForm.elements.id.value = productToEdit.id;
+                    catalogForm.elements.product.value = productToEdit.name;
+                    catalogForm.elements.category.value = productToEdit.category || '';
+                    catalogForm.querySelector('button[type=submit]').textContent = 'Enregistrer les modifications';
+                    catalogForm.querySelector('[data-action="shopping-cancel-edit"]').hidden = false;
+                    $('shoppingCatalogFormTitle').textContent = 'Modifier un produit récurrent';
+                    catalogForm.scrollIntoView({behavior:'smooth',block:'center'});
+                    catalogForm.elements.product.focus();
+                    return;
+                }
+                if (action === 'shopping-cancel-edit') {
+                    var cancelCatalogForm = $('shoppingCatalogForm'); cancelCatalogForm.reset(); cancelCatalogForm.elements.id.value = '';
+                    cancelCatalogForm.querySelector('button[type=submit]').textContent = '＋ Enregistrer';
+                    cancelCatalogForm.querySelector('[data-action="shopping-cancel-edit"]').hidden = true;
+                    $('shoppingCatalogFormTitle').textContent = 'Créer un produit récurrent';
+                    return;
+                }
                 if (action === 'shopping-check') {
                     shoppingEnsure(); data.shopping.active = data.shopping.active.filter(function(p) { return p.id !== target.dataset.id; });
                     save(); renderShopping(); setToast('Produit coché et retiré de la liste.'); return;
@@ -5227,6 +5309,8 @@
                 }
             });
             document.addEventListener('click', function(e) {
+                var familyButton=e.target.closest('[data-family-action]');
+                if(familyButton){familyAction(familyButton.dataset.familyAction,familyButton);return;}
                 var financeActionTarget = e.target.closest('[data-faction]');
                 if (financeActionTarget) {
                     financeAction(financeActionTarget.dataset.faction, financeActionTarget);
@@ -5254,16 +5338,28 @@
                 }
             });
             document.addEventListener('submit', function(e) {
+                if(/^family(Profile|Note|Handoff|Task)Form$/.test(e.target.id)){e.preventDefault();familySubmit(e);return;}
                 if (e.target.id === 'shoppingQuickForm') {
                     e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
                     if (shoppingAdd(quickName, shoppingFormCategory(e.target), '')) { e.target.reset(); }
                     return;
                 }
                 if (e.target.id === 'shoppingCatalogForm') {
-                    e.preventDefault(); shoppingEnsure(); var catalogName=e.target.querySelector('[name=product]').value.trim(), catalogCategory=shoppingFormCategory(e.target);
+                    e.preventDefault(); shoppingEnsure(); var catalogForm=e.target, catalogId=String(catalogForm.elements.id.value||''), catalogName=catalogForm.querySelector('[name=product]').value.trim(), catalogCategory=shoppingFormCategory(catalogForm);
                     if (!catalogName) return;
-                    if (data.shopping.catalog.some(function(p) { return p.name.toLocaleLowerCase('fr') === catalogName.toLocaleLowerCase('fr'); })) { setToast('Ce produit existe déjà dans vos incontournables.'); return; }
-                    data.shopping.catalog.push({id:uid(),name:catalogName.slice(0,80),category:catalogCategory.slice(0,40)}); save(); renderShopping(); e.target.reset(); setToast('Produit récurrent enregistré.'); return;
+                    if (data.shopping.catalog.some(function(p) { return p.id !== catalogId && p.name.toLocaleLowerCase('fr') === catalogName.toLocaleLowerCase('fr'); })) { setToast('Ce produit existe déjà dans vos incontournables.'); return; }
+                    if (catalogId) {
+                        var editedProduct = data.shopping.catalog.filter(function(p) { return p.id === catalogId; })[0];
+                        if (!editedProduct) { setToast('Ce produit récurrent n’existe plus.'); handleAction('shopping-cancel-edit', null); return; }
+                        editedProduct.name = catalogName.slice(0,80); editedProduct.category = catalogCategory.slice(0,40);
+                        data.shopping.active.forEach(function(item) { if (item.catalogId === catalogId) { item.name = editedProduct.name; item.category = editedProduct.category; } });
+                        save(); renderShopping(); catalogForm.reset(); catalogForm.elements.id.value = '';
+                        catalogForm.querySelector('button[type=submit]').textContent = '＋ Enregistrer';
+                        catalogForm.querySelector('[data-action="shopping-cancel-edit"]').hidden = true;
+                        $('shoppingCatalogFormTitle').textContent = 'Créer un produit récurrent';
+                        setToast('Produit récurrent modifié.'); return;
+                    }
+                    data.shopping.catalog.push({id:uid(),name:catalogName.slice(0,80),category:catalogCategory.slice(0,40)}); save(); renderShopping(); catalogForm.reset(); setToast('Produit récurrent enregistré.'); return;
                 }
                 if (e.target.classList.contains('inline-meal')) {
                     e.preventDefault();
@@ -6179,6 +6275,7 @@
             }
 
             document.addEventListener('change', function(e) {
+                if(e.target.id==='familyCurrent'){data.familyCurrentId=e.target.value;save();renderFamily();return;}
                 if (e.target.id === 'financeYear') {
                     setMode(e.target.value);
                     return;
@@ -6442,6 +6539,7 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
 
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
