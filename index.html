@@ -3117,7 +3117,6 @@
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="family" aria-controls="pane-family">Famille</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
         </nav>
@@ -3308,20 +3307,6 @@
                     </article>
                 </div>
             </section>
-        <section id="pane-family" class="pane" role="tabpanel" aria-labelledby="familyTitle">
-            <div class="section-head"><div><p class="eyebrow">Coordination du quotidien</p><h2 id="familyTitle">Espace famille</h2><p>Personnes fixes, tableau partagé, trajets et tâches — enregistrés sur cet appareil.</p></div></div>
-            <section class="family-current card card-pad" aria-labelledby="familyPeopleTitle"><div><h3 id="familyPeopleTitle">Qui utilise l’espace famille ?</h3><p class="hint">Choisissez la personne qui écrit les notes. Les personnes sont fixes.</p></div><div id="familyPeopleChoices" class="family-people-choices" role="radiogroup" aria-labelledby="familyPeopleTitle"></div></section>
-            <section class="family-section card card-pad" aria-labelledby="familyNotesTitle"><div class="card-title"><div><h3 id="familyNotesTitle">Tableau partagé</h3><p class="hint">Petits mots visibles par toute la famille.</p></div></div><div id="familyNotes" class="family-list" aria-live="polite"></div>
-              <form id="familyNoteForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" required rows="3" placeholder="Laisser un mot à la famille…"></textarea></label><button class="btn primary" type="submit">Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></form>
-            </section>
-            <section class="family-section card card-pad" aria-labelledby="familyHandoffsTitle"><div class="card-title"><div><h3 id="familyHandoffsTitle">Passages & trajets</h3><p class="hint">Qui accompagne les enfants, quand et où.</p></div></div><div id="familyHandoffs" class="family-list" aria-live="polite"></div>
-              <form id="familyHandoffForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Adulte responsable</span><select name="adult" required></select></label><fieldset class="family-children"><legend>Enfants concernés</legend><div id="familyChildChoices" class="family-checks"></div></fieldset><label class="field"><span>Type de trajet</span><select name="type" required><option value="depot">Déposer</option><option value="reprise">Récupérer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Date</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu</span><input name="place" maxlength="120" required placeholder="Lieu du rendez-vous"></label><button class="btn primary" type="submit">Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></form>
-            </section>
-            <section class="family-section card card-pad" aria-labelledby="familyTasksTitle"><div class="card-title"><div><h3 id="familyTasksTitle">Tâches partagées</h3><p class="hint">À répartir, suivre puis cocher.</p></div></div><div id="familyTasks" class="family-list" aria-live="polite"></div>
-              <form id="familyTaskForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Titre</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles (facultatif)"></textarea></label><fieldset class="family-children"><legend>Personnes assignées</legend><div id="familyAssigneeChoices" class="family-checks"></div></fieldset><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><button class="btn primary" type="submit">Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></form>
-            </section>
-            <p id="familyStorageStatus" class="hint" role="status" aria-live="polite">Données enregistrées localement.</p>
-        </section>
         <section id="pane-shopping" class="pane" role="tabpanel">
             <div class="section-head shopping-intro">
                 <div><p class="eyebrow">À glisser dans le panier</p><h2>🛒 Liste de courses</h2><p>Ajoutez vos essentiels au fil des idées, puis cochez-les en magasin.</p></div>
@@ -4022,7 +4007,6 @@
                 renderSavings();
                 renderSettings();
                 renderShopping();
-                renderFamily();
             }
             function showTab(name) {
                 document.querySelectorAll('.tab').forEach(function(t) {
