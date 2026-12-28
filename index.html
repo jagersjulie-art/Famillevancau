@@ -4180,11 +4180,11 @@
             }
             function appendFamilyOverview(host){
                 var taskCard=node('article','card card-pad overview-family-card'), taskHead=node('div','card-title');
-                taskHead.appendChild(node('h3','','Tâches à faire'));
+                taskHead.appendChild(node('h3','','Tâches'));
                 var taskList=node('div','family-overview-list'), openTasks=data.familyTasks.filter(function(t){return t.status!=='done';}).slice().sort(function(a,b){return a.due.localeCompare(b.due);});
-                if(openTasks.length)openTasks.forEach(function(t){var row=node('div','family-overview-row');row.appendChild(node('strong','',t.title));row.appendChild(node('span','family-meta','Pour '+(t.assignees.map(familyLabel).join(', ')||'personne')+' · avant le '+(t.due||'—')));if(t.description)row.appendChild(node('p','',t.description));taskList.appendChild(row);});else taskList.appendChild(node('p','family-empty','Aucune tâche à faire.'));
+                if(openTasks.length)openTasks.forEach(function(t){var row=node('div','family-overview-row');row.appendChild(node('strong','',t.title));row.appendChild(node('span','family-meta','Pour '+(t.assignees.map(familyLabel).join(', ')||'personne')+' · avant le '+(validISODate(t.due)?shortDate(parseDate(t.due)):(t.due||'—'))));if(t.description)row.appendChild(node('p','',t.description));taskList.appendChild(row);});else taskList.appendChild(node('p','family-empty','Aucune tâche à faire.'));
                 taskCard.appendChild(taskHead);taskCard.appendChild(taskList);host.appendChild(taskCard);
-                var noteCard=node('article','card card-pad overview-family-card'), noteHead=node('div','card-title');noteHead.appendChild(node('h3','','Notes de la famille'));
+                var noteCard=node('article','card card-pad overview-family-card'), noteHead=node('div','card-title');noteHead.appendChild(node('h3','','Notes'));
                 var noteList=node('div','family-overview-list'), notes=data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);});
                 if(notes.length)notes.forEach(function(n){var row=node('div','family-overview-row');row.appendChild(node('strong','',familyLabel(n.authorId)));row.appendChild(node('p','',n.text));row.appendChild(node('span','family-meta',new Date(n.updatedAt||n.createdAt).toLocaleString('fr-FR')));noteList.appendChild(row);});else noteList.appendChild(node('p','family-empty','Aucune note pour l’instant.'));
                 noteCard.appendChild(noteHead);noteCard.appendChild(noteList);host.appendChild(noteCard);
