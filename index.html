@@ -3204,6 +3204,16 @@
                                     <option value="yearly">Chaque année</option>
                                 </select>
                             </div>
+                            <div class="field">
+                                <label for="eventPerson">Personne</label>
+                                <select id="eventPerson" aria-label="Personne associée au rendez-vous">
+                                    <option value="">Aucune personne précise</option>
+                                    <option value="papa">Papa</option>
+                                    <option value="maman">Maman</option>
+                                    <option value="olivia">Olivia</option>
+                                    <option value="achille">Achille</option>
+                                </select>
+                            </div>
                             <fieldset class="field wide member-field">
                                 <legend>Membre(s) concerné(s)</legend>
                                 <div id="eventMembers" class="member-checks" role="group" aria-label="Membres concernés"></div>
@@ -3566,6 +3576,7 @@
                     var copy = Object.assign({}, e);
                     copy.time = copy.time || copy.start || '';
                     copy.members = normalizeMembers(e.members !== undefined ? e.members : e.people !== undefined ? e.people : e.person);
+                    copy.personId = familyPeople.some(function(person){return person.id===e.personId;}) ? e.personId : '';
                     copy.notes = copy.notes !== undefined ? copy.notes : (copy.note || '');
                     return copy;
                 });
@@ -3659,6 +3670,7 @@
             // Participants sélectionnables parmi les quatre personnes fixes.
             function familyMemberNames() { return familyPeople.map(function(person){return person.name;}); }
             function memberLabel(e) {
+                if (e && e.personId && familyProfile(e.personId)) return familyLabel(e.personId);
                 var names = eventMembers(e);
                 return names.length ? names.join(', ') : 'Famille';
             }
@@ -4188,22 +4200,29 @@
                 budget.appendChild(metr);
                 wrap.appendChild(budget);
             }
+            function overviewFixedOptions(filter){return familyPeople.filter(filter||function(){return true;}).map(function(person){return '<option value="'+familyEsc(person.id)+'">'+familyEsc(person.name)+'</option>';}).join('');}
             function appendFamilyOverview(host){
                 var stack=node('div','overview-family-stack');
                 host.appendChild(stack);
                 var taskCard=node('article','card card-pad overview-family-card'), taskHead=node('div','card-title');
                 taskHead.appendChild(node('h3','','Tâches'));
-                var taskList=node('div','family-overview-list'), openTasks=data.familyTasks.filter(function(t){return t.status!=='done';}).slice().sort(function(a,b){return a.due.localeCompare(b.due);});
-                if(openTasks.length)openTasks.forEach(function(t){var row=node('div','family-overview-row');row.appendChild(node('strong','',t.title));row.appendChild(node('span','family-meta','Pour '+(t.assignees.map(familyLabel).join(', ')||'personne')+' · avant le '+(validISODate(t.due)?shortDate(parseDate(t.due)):(t.due||'—'))));if(t.description)row.appendChild(node('p','',t.description));taskList.appendChild(row);});else taskList.appendChild(node('p','family-empty','Aucune tâche à faire.'));
-                taskCard.appendChild(taskHead);taskCard.appendChild(taskList);stack.appendChild(taskCard);
+                var taskList=node('div','family-overview-list'), openTasks=data.familyTasks.slice().sort(function(a,b){return (a.status==='done')-(b.status==='done')||a.due.localeCompare(b.due);});
+                if(openTasks.length)openTasks.forEach(function(t){var row=node('div','family-overview-row');row.appendChild(node('strong','',t.title));row.appendChild(node('span','family-meta','Pour '+(t.assignees.map(familyLabel).join(', ')||'personne')+' · avant le '+(validISODate(t.due)?shortDate(parseDate(t.due)):(t.due||'—'))));if(t.description)row.appendChild(node('p','',t.description));var actions=node('div','family-actions'),done=node('button','btn small',t.status==='done'?'Rouvrir':'Terminer'),del=node('button','btn danger small','Supprimer');done.type=del.type='button';done.dataset.overviewFamilyAction='toggle-task';done.dataset.id=t.id;del.dataset.overviewFamilyAction='delete-task';del.dataset.id=t.id;actions.appendChild(done);actions.appendChild(del);row.appendChild(actions);taskList.appendChild(row);});else taskList.appendChild(node('p','family-empty','Aucune tâche à faire.'));
+                taskCard.appendChild(taskHead);taskCard.appendChild(taskList);
+                taskCard.insertAdjacentHTML('beforeend','<form id="overviewTaskForm" class="family-form"><label class="field"><span>Tâche</span><input name="title" maxlength=100 required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Personne assignée</span><select name="assignee" required>'+overviewFixedOptions()+'</select></label><label class="field"><span>Description (facultatif)</span><textarea name="description" maxlength=500 rows=2 placeholder="Détails utiles…"></textarea></label><label class="field"><span>À faire avant le</span><input name="due" type="date" value="'+iso(currentRef())+'" required></label><button class="btn primary" type="submit">＋ Ajouter la tâche</button></form>');
+                stack.appendChild(taskCard);
                 var noteCard=node('article','card card-pad overview-family-card'), noteHead=node('div','card-title');noteHead.appendChild(node('h3','','Notes'));
                 var noteList=node('div','family-overview-list'), notes=data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);});
-                if(notes.length)notes.forEach(function(n){var row=node('div','family-overview-row');row.appendChild(node('strong','',familyLabel(n.authorId)));row.appendChild(node('p','',n.text));row.appendChild(node('span','family-meta',new Date(n.updatedAt||n.createdAt).toLocaleString('fr-FR')));noteList.appendChild(row);});else noteList.appendChild(node('p','family-empty','Aucune note pour l’instant.'));
-                noteCard.appendChild(noteHead);noteCard.appendChild(noteList);stack.appendChild(noteCard);
+                if(notes.length)notes.forEach(function(n){var row=node('div','family-overview-row');row.appendChild(node('strong','',familyLabel(n.authorId)));row.appendChild(node('p','',n.text));row.appendChild(node('span','family-meta',new Date(n.updatedAt||n.createdAt).toLocaleString('fr-FR')));var del=node('button','btn danger small','Supprimer');del.type='button';del.dataset.overviewFamilyAction='delete-note';del.dataset.id=n.id;row.appendChild(del);noteList.appendChild(row);});else noteList.appendChild(node('p','family-empty','Aucune note pour l’instant.'));
+                noteCard.appendChild(noteHead);noteCard.appendChild(noteList);
+                noteCard.insertAdjacentHTML('beforeend','<form id="overviewNoteForm" class="family-form"><label class="field"><span>Votre note</span><textarea name="text" maxlength=500 rows=3 required placeholder="Laisser un mot à la famille…"></textarea></label><label class="field"><span>Auteur</span><select name="author" required>'+overviewFixedOptions()+'</select></label><button class="btn primary" type="submit">＋ Publier la note</button></form>');
+                stack.appendChild(noteCard);
                 var pickupCard=node('article','card card-pad overview-family-card overview-pickups'), pickupHead=node('div','card-title');pickupHead.appendChild(node('h3','','Qui va chercher qui et quand ?'));
                 var pickupList=node('div','family-overview-list'), pickups=data.familyHandoffs.filter(function(h){return h.type==='reprise';}).slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);});
-                if(pickups.length)pickups.forEach(function(h){var row=node('div','family-overview-row pickup-row'), d=parseDate(h.date), when=(d?shortDate(d):h.date)+(h.time?' · '+h.time:'');row.appendChild(node('strong','',familyLabel(h.adultId)+' va chercher '+(h.children.map(familyLabel).join(', ')||'—')));row.appendChild(node('span','family-meta',when+(h.place?' · '+h.place:'')));pickupList.appendChild(row);});else pickupList.appendChild(node('p','family-empty','Aucun ramassage planifié. Ajoutez un trajet de type « Récupérer » dans l’espace famille.'));
-                pickupCard.appendChild(pickupHead);pickupCard.appendChild(pickupList);stack.appendChild(pickupCard);
+                if(pickups.length)pickups.forEach(function(h){var row=node('div','family-overview-row pickup-row'), d=parseDate(h.date), when=(d?shortDate(d):h.date)+(h.time?' · '+h.time:'');row.appendChild(node('strong','',familyLabel(h.adultId)+' va chercher '+(h.children.map(familyLabel).join(', ')||'—')));row.appendChild(node('span','family-meta',when+(h.place?' · '+h.place:'')));var del=node('button','btn danger small','Supprimer');del.type='button';del.dataset.overviewFamilyAction='delete-handoff';del.dataset.id=h.id;row.appendChild(del);pickupList.appendChild(row);});else pickupList.appendChild(node('p','family-empty','Aucun ramassage planifié.'));
+                pickupCard.appendChild(pickupHead);pickupCard.appendChild(pickupList);
+                pickupCard.insertAdjacentHTML('beforeend','<form id="overviewHandoffForm" class="family-form"><label class="field"><span>Qui va chercher ?</span><select name="adult" required>'+overviewFixedOptions(function(person){return person.role==='adult';})+'</select></label><label class="field"><span>Quel enfant ?</span><select name="child" required>'+overviewFixedOptions(function(person){return person.role==='child';})+'</select></label><label class="field"><span>Jour</span><input name="date" type="date" value="'+iso(currentRef())+'" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><button class="btn primary" type="submit">＋ Ajouter le ramassage</button></form>');
+                stack.appendChild(pickupCard);
             }
             function eventsForDate(date) {
                 return data.events.filter(function(e) {
@@ -4515,7 +4534,7 @@
                         chip.dataset.id = ev.id;
                         chip.setAttribute('aria-label', 'Modifier ' + ev.title + (ev.time ? ' à ' + ev.time : '') + ', ' + shortDate(d));
                         chip.appendChild(node('span', 'calendar-chip-dot'));
-                        chip.appendChild(node('span', 'calendar-chip-title', eventLabel(ev)));
+                        chip.appendChild(node('span', 'calendar-chip-title', eventLabel(ev) + (ev.personId && familyProfile(ev.personId) ? ' · ' + familyLabel(ev.personId) : '')));
                         if (ev.time) {
                             var time = node('time', '', ev.time);
                             time.setAttribute('datetime', ev.time);
@@ -4876,7 +4895,7 @@
                 }
                 return out;
             }
-            function makeEventRecord(id, date, time, title, notes, selected) {
+            function makeEventRecord(id, date, time, title, notes, selected, personId) {
                 var existing = id ? data.events.find(function(x) {
                         return x.id === id;
                     }) : null,
@@ -4891,6 +4910,7 @@
                         time: time,
                         title: title,
                         members: members,
+                        personId: familyPeople.some(function(person){return person.id===personId;}) ? personId : '',
                         notes: notes
                     });
                 delete event.person;
@@ -4903,6 +4923,7 @@
                 $('eventDeleteButton').hidden = true;
                 $('eventDeleteButton').dataset.id = '';
                 $('eventFormTitle').textContent = 'Ajouter un rendez-vous';
+                $('eventPerson').value = '';
                 setMemberChecks([]);
                 var d = currentRef();
                 $('eventDate').value = iso(d);
@@ -4917,6 +4938,7 @@
                 $('eventDate').value = e.date;
                 $('eventTime').value = e.time || '';
                 $('eventTitle').value = e.title;
+                $('eventPerson').value = familyPeople.some(function(person){return person.id===e.personId;}) ? e.personId : '';
                 $('eventRecurrence').value = e.recurrence || '';
                 $('eventRecurrence').disabled = !!e.seriesId;
                 $('eventDeleteButton').hidden = false;
@@ -5337,6 +5359,8 @@
                 }
             });
             document.addEventListener('click', function(e) {
+                var overviewFamilyButton=e.target.closest('[data-overview-family-action]');
+                if(overviewFamilyButton){var action=overviewFamilyButton.dataset.overviewFamilyAction,id=overviewFamilyButton.dataset.id;if(action==='toggle-task'){var task=data.familyTasks.find(function(item){return item.id===id;});if(task)task.status=task.status==='done'?'open':'done';}else if(action==='delete-task')data.familyTasks=data.familyTasks.filter(function(item){return item.id!==id;});else if(action==='delete-note')data.familyNotes=data.familyNotes.filter(function(item){return item.id!==id;});else if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(item){return item.id!==id;});save();renderOverview();return;}
                 var familyButton=e.target.closest('[data-family-action]');
                 if(familyButton){familyAction(familyButton.dataset.familyAction,familyButton);return;}
                 var financeActionTarget = e.target.closest('[data-faction]');
@@ -5366,6 +5390,13 @@
                 }
             });
             document.addEventListener('submit', function(e) {
+                if (e.target.id === 'overviewTaskForm' || e.target.id === 'overviewNoteForm' || e.target.id === 'overviewHandoffForm') {
+                    e.preventDefault(); var form=e.target, fd=new FormData(form), now=new Date().toISOString();
+                    if(form.id==='overviewTaskForm'){data.familyTasks.push({id:uid(),title:String(fd.get('title')||'').trim().slice(0,100),description:String(fd.get('description')||'').trim().slice(0,500),assignees:[String(fd.get('assignee')||'papa')],due:String(fd.get('due')||''),status:'open',createdAt:now});}
+                    else if(form.id==='overviewNoteForm'){data.familyNotes.push({id:uid(),text:String(fd.get('text')||'').trim().slice(0,500),authorId:familyPeople.some(function(person){return person.id===fd.get('author');})?String(fd.get('author')):'papa',createdAt:now,updatedAt:''});}
+                    else {data.familyHandoffs.push({id:uid(),adultId:String(fd.get('adult')||'papa'),children:[String(fd.get('child')||'olivia')],type:'reprise',date:String(fd.get('date')||''),time:String(fd.get('time')||''),place:'',history:[]});}
+                    save(); renderOverview(); setToast('Élément ajouté.'); return;
+                }
                 if(/^family(Note|Handoff|Task)Form$/.test(e.target.id)){e.preventDefault();familySubmit(e);return;}
                 if (e.target.id === 'shoppingQuickForm') {
                     e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
@@ -5456,7 +5487,7 @@
                         checked = Array.prototype.slice.call(document.querySelectorAll('#eventMembers input[name=eventMember]:checked')).map(function(input) {
                             return input.value;
                         }),
-                        event = makeEventRecord(id, date, $('eventTime').value, title, $('eventNotes').value.trim(), checked),
+                        event = makeEventRecord(id, date, $('eventTime').value, title, $('eventNotes').value.trim(), checked, $('eventPerson').value),
                         recurrence = $('eventRecurrence').value;
                     if (id) {
                         data.events = data.events.map(function(x) {
