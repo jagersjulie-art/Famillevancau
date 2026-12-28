@@ -3656,6 +3656,14 @@
             function eventMembers(e) {
                 return normalizeMembers(e && e.members !== undefined ? e.members : e && e.people !== undefined ? e.people : e && e.person);
             }
+            // Calendar participants come from editable family profiles, not a removed hard-coded list.
+            function familyMemberNames() {
+                return data && Array.isArray(data.familyProfiles) ? data.familyProfiles.filter(function(profile) {
+                    return profile && typeof profile.name === 'string';
+                }).map(function(profile) {
+                    return profile.name;
+                }) : [];
+            }
             function memberLabel(e) {
                 var names = eventMembers(e);
                 return names.length ? names.join(', ') : 'Famille';
@@ -3984,6 +3992,7 @@
             function familyEmpty(message){return '<div class="family-empty">'+message+'</div>';}
             function familyRenderItemActions(kind,id,editable){return '<div class="family-actions">'+(editable?'<button class="btn" type="button" data-family-action="edit-'+kind+'" data-id="'+familyEsc(id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-'+kind+'" data-id="'+familyEsc(id)+'">Supprimer</button>':'')+'</div>';}
             function renderFamily(){
+                buildMemberChoices();
                 if(!familyProfile(data.familyCurrentId))data.familyCurrentId=data.familyProfiles[0]?data.familyProfiles[0].id:'';
                 var current=$('familyCurrent');familyOptions(current,data.familyCurrentId);if(current)current.value=data.familyCurrentId;
                 familyOptions($('familyHandoffForm').elements.adult,data.familyCurrentId);
@@ -4796,8 +4805,12 @@
             }
             function buildMemberChoices() {
                 var host = $('eventMembers');
+                if (!host) return;
+                var previouslySelected = Array.prototype.map.call(host.querySelectorAll('input[name=eventMember]:checked'), function(input) {
+                    return input.value;
+                });
                 host.textContent = '';
-                familyMembers.forEach(function(name) {
+                familyMemberNames().forEach(function(name) {
                     var label = node('label', 'member-choice'),
                         input = document.createElement('input');
                     input.type = 'checkbox';
@@ -4807,6 +4820,7 @@
                     label.appendChild(node('span', '', name));
                     host.appendChild(label);
                 });
+                setMemberChecks(previouslySelected);
             }
             function setMemberChecks(names) {
                 var selected = normalizeMembers(names);
@@ -4814,7 +4828,7 @@
                     input.checked = selected.indexOf(input.value) >= 0;
                 });
                 var extras = selected.filter(function(name) {
-                    return familyMembers.indexOf(name) < 0;
+                    return familyMemberNames().indexOf(name) < 0;
                 });
                 var hint = $('memberLegacyHint');
                 hint.hidden = !extras.length;
@@ -4855,7 +4869,7 @@
                     }) : null,
                     checked = normalizeMembers(selected),
                     legacy = existing ? eventMembers(existing).filter(function(name) {
-                        return familyMembers.indexOf(name) < 0;
+                        return familyMemberNames().indexOf(name) < 0;
                     }) : [],
                     members = normalizeMembers(checked.concat(legacy)),
                     event = Object.assign({}, existing || {}, {
@@ -6459,7 +6473,6 @@
             calendarMonthDate = new Date(activeYear(), agendaMonth, 1, 12);
             financeMonth = currentMonthIndex();
             $('eventDate').value = iso(currentRef());
-            buildMemberChoices();
             fillMonthSelect($('agendaMonth'), true);
             $('agendaMonth').value = 'all';
             agendaMonth = -1;
