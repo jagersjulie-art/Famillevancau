@@ -1288,12 +1288,13 @@
         }
     }
 
-    .shell {
-        padding:17px 15px 45px
-    }
+    @media (max-width: 780px) {
+        .shell {
+            padding:17px 15px 45px
+        }
 
-    .hero {
-        padding: 26px 0 19px;
+        .hero {
+            padding: 26px 0 19px;
         align-items: flex-start;
         flex-direction: column;
         gap:10px
@@ -3088,6 +3089,218 @@
     .overview-family-column .is-complete strong { text-decoration: line-through; color: var(--muted); }
     .overview-family-empty { color: var(--muted); }
     @media(max-width:760px) { .overview-family-grid { grid-template-columns: 1fr; } }
+
+/* Maison commune — peau peppy, navigation latérale et confort responsive */
+:root{--ink:#242447;--muted:#656781;--paper:#f5f4ff;--card:#fff;--line:#e7e5f2;--green:#5444d6;--green2:#e9e6ff;--orange:#ef6f58;--orange-pale:#fff0e9;--red:#c53a57;--gold:#ffc84a;--shadow:0 12px 34px rgba(56,44,120,.09);--sans:Inter,-apple-system,BlinkMacSystemFont,"Avenir Next","Helvetica Neue",sans-serif}
+body{background:radial-gradient(ellipse at 77% 0%,#fff0db 0,transparent 28%),radial-gradient(ellipse at 12% 34%,#e9e7ff 0,transparent 35%),#f7f6ff;color:var(--ink)}
+.shell{width:100%;max-width:none;margin:0;padding:22px clamp(16px,3vw,46px) 50px;display:grid;grid-template-columns:226px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(22px,3vw,46px);align-items:start}
+.topline{grid-column:2;grid-row:1;padding:2px 0 0}.hero{grid-column:2;grid-row:2;padding:28px 0 22px}.tabs{grid-column:1;grid-row:1/4;position:sticky;top:18px;z-index:10;align-self:start;display:flex;flex-direction:column;gap:6px;overflow:visible;padding:15px 11px;border:1px solid #eae7fb;border-radius:24px;background:rgba(255,255,255,.84);box-shadow:0 16px 40px rgba(56,44,120,.10);backdrop-filter:blur(12px);margin-top:57px}
+.tabs:before{content:"✦  NOTRE MAISON";font-size:.68rem;letter-spacing:.13em;font-weight:900;color:#8b88aa;padding:7px 12px 12px}.tab{flex:none;text-align:left;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:10px 12px;border-radius:14px;color:#62627e;font-size:.9rem;transition:background .2s,color .2s,transform .2s,box-shadow .2s}.tab:before{width:24px;height:24px;display:grid;place-items:center;border-radius:9px;background:#f0effb;font-size:14px;content:"•"}.tab[data-tab="overview"]:before{content:"⌂";color:#5348d9;background:#eeebff}.tab[data-tab="meals"]:before{content:"✿";color:#d27719;background:#fff1d9}.tab[data-tab="agenda"]:before{content:"▦";color:#168c83;background:#def7f0}.tab[data-tab="finance"]:before{content:"↗";color:#cc4d72;background:#ffe8ef}.tab[data-tab="savings"]:before{content:"◈";color:#a17800;background:#fff4c9}.tab[data-tab="family"]:before{content:"♥";color:#dc5966;background:#ffebed}.tab[data-tab="shopping"]:before{content:"🛒";background:#e7f5dc}.tab[data-tab="olivia"]:before{content:"⭐";background:#fff0d6}.tab[data-tab="settings"]:before{content:"⚙";color:#5077c9;background:#e8f0ff}.tab:hover{background:#f4f2ff;color:var(--ink);transform:translateX(3px)}.tab.active{background:linear-gradient(115deg,#5a4bd9,#8060e9);color:white;box-shadow:0 8px 18px #5749d640}.tab.active:before{background:#ffffff28;color:white}
+main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-column:2}.brand{color:#5244d4}.brand-mark{background:linear-gradient(145deg,#7163ef,#ee6994);border-radius:11px;box-shadow:0 5px 12px #7163ef35}.mode-pill{border-color:#e6e2f5;background:#fff;box-shadow:0 4px 12px #39315b0d}.mode-dot{background:#ef6f58}.hero h1{color:#26244a}.hero .eyebrow,.section-head .eyebrow{color:#e15f70}.date-stamp{color:#5348d9}.card{border-color:#e8e5f3;border-radius:22px;box-shadow:0 10px 30px rgba(56,44,120,.075);transition:transform .22s ease,box-shadow .22s ease}.card:hover{box-shadow:0 15px 34px rgba(56,44,120,.11)}.btn{border-radius:13px;transition:transform .18s,box-shadow .18s,filter .18s}.btn:hover{transform:translateY(-1px);filter:saturate(1.13);box-shadow:0 7px 16px rgba(51,43,102,.12)}.btn.primary{background:linear-gradient(120deg,#5545d8,#845ce9);border-color:transparent;color:white}.btn.danger,.btn.danger:hover{color:#a82a43}.family-section{border-top:4px solid #8170ed}.family-section:nth-of-type(2){border-top-color:#ef7b9e}.family-section:nth-of-type(3){border-top-color:#36b7a0}.family-section:nth-of-type(4){border-top-color:#ffaf50}.family-item{border-radius:17px;box-shadow:0 5px 16px #34305e08}.family-status{background:#e9e6ff;color:#5144c4}.field input,.field select,.field textarea,.family-form input,.family-form select,.family-form textarea{border-radius:12px!important;border-color:#dedbed!important}.family-check{background:#f0effb}.family-check:has(input:checked){background:#e4e0ff;color:#4337b8}.finance-card,.settings-card,.meal-library-panel,.family-roster{border-radius:22px}.toast{border-radius:16px;box-shadow:0 10px 28px #35285830}
+.expense-chart-card{margin:17px 0 19px;padding:clamp(18px,3vw,28px);background:linear-gradient(135deg,#fff 0%,#fcfaff 60%,#fff7f2 100%);overflow:hidden}.expense-chart-heading{display:flex;justify-content:space-between;align-items:flex-start}.expense-chart-heading h3{font:700 1.35rem var(--sans);margin:2px 0 3px}.expense-kicker{font-size:.68rem;letter-spacing:.15em;font-weight:900;color:#e26776}.expense-spark{width:42px;height:42px;border-radius:15px;background:#fff0d6;color:#e69c22;display:grid;place-items:center;font-size:22px}.expense-chart-content{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.3fr);gap:25px;align-items:center;margin-top:10px}.expense-donut{display:block;width:min(100%,240px);margin:auto;overflow:visible}.expense-donut path,.expense-donut circle{transition:stroke-width .2s,opacity .2s}.expense-total-label{font:700 10px var(--sans);fill:#8887a1}.expense-total-value{font:800 13px var(--sans);fill:#272547}.expense-legend{list-style:none;padding:0;margin:0;display:grid;gap:9px}.expense-legend li{display:grid;grid-template-columns:12px minmax(75px,1fr) auto 42px;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:#fff;box-shadow:0 3px 11px #30295908;font-size:.86rem}.expense-legend li i{width:11px;height:11px;border-radius:4px;background:var(--swatch)}.expense-legend li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.expense-legend li b{font-variant-numeric:tabular-nums}.expense-legend li small{text-align:right;color:var(--muted)}.expense-chart-empty{padding:25px 12px 12px;display:grid;justify-items:center;text-align:center;gap:6px;color:var(--muted)}.expense-chart-empty>span{font-size:28px}.expense-chart-empty strong{color:var(--ink)}.expense-chart-empty p{margin:0;font-size:.9rem}
+@media(max-width:850px){.shell{grid-template-columns:190px minmax(0,1fr);column-gap:20px}.tab{font-size:.82rem;padding:9px}.hero h1{font-size:clamp(2rem,5vw,3rem)}}
+@media(max-width:650px){.shell{display:block;padding:12px 14px 36px}.topline{padding:5px 2px}.hero{padding:20px 0 16px;align-items:flex-start}.hero h1{font-size:2.45rem}.date-stamp{font-size:.95rem}.tabs{position:sticky;top:0;z-index:20;margin:0 -2px 8px;padding:7px;border-radius:16px;display:flex;flex-direction:row;gap:5px;overflow-x:auto;scrollbar-width:none;box-shadow:0 7px 19px #39305a16}.tabs::-webkit-scrollbar{display:none}.tabs:before{display:none}.tab{width:auto;min-width:49px;min-height:44px;flex:none;justify-content:center;padding:8px 10px;font-size:0;gap:0}.tab:before{width:27px;height:27px;font-size:16px}.tab.active{font-size:.76rem;gap:7px}.tab.active:before{width:22px;height:22px;font-size:14px}.pane{padding-top:15px}.footer{padding-bottom:14px}.expense-chart-content{grid-template-columns:1fr;gap:6px}.expense-donut{width:190px}.expense-legend{gap:6px}.section-head{align-items:flex-start}.card-pad{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+
+/* Cartes colorées et repères visuels — styles uniquement, sans impact sur les données ou interactions. */
+:root {
+  --box-note: #fff3e9;
+  --box-note-line: #e9ae8f;
+  --box-trip: #e8f5f1;
+  --box-trip-line: #88c7b5;
+  --box-task: #f0edff;
+  --box-task-line: #ada1ed;
+  --box-shopping: #fff5dc;
+  --box-shopping-line: #e6c36b;
+  --box-blue: #eaf3ff;
+  --box-blue-line: #93b7e8;
+}
+
+/* Tableau famille : une teinte dédiée pour les mots, trajets et tâches. */
+#pane-family > .family-section:nth-of-type(1) {
+  background: linear-gradient(145deg, #fffaf5, var(--box-note));
+  border: 1px solid var(--box-note-line);
+  border-top: 5px solid #db8d69;
+  box-shadow: 0 9px 24px rgba(145, 83, 56, .08);
+}
+#pane-family > .family-section:nth-of-type(2) {
+  background: linear-gradient(145deg, #f8fffc, var(--box-trip));
+  border: 1px solid var(--box-trip-line);
+  border-top: 5px solid #58a990;
+  box-shadow: 0 9px 24px rgba(54, 132, 109, .08);
+}
+#pane-family > .family-section:nth-of-type(3) {
+  background: linear-gradient(145deg, #fbfaff, var(--box-task));
+  border: 1px solid var(--box-task-line);
+  border-top: 5px solid #8474d8;
+  box-shadow: 0 9px 24px rgba(92, 76, 166, .08);
+}
+#pane-family .family-section .card-title { margin-bottom: 12px; }
+#pane-family .family-section:nth-of-type(1) .family-item {
+  background: #fffdfa; border-color: #efd4c6; border-left: 4px solid #dc9875;
+}
+#pane-family .family-section:nth-of-type(2) .family-item {
+  background: #fbfffd; border-color: #c5e4da; border-left: 4px solid #70b8a3;
+}
+#pane-family .family-section:nth-of-type(3) .family-item {
+  background: #fff; border-color: #d8d2f3; border-left: 4px solid #9c8ce4;
+}
+#pane-family .family-section:nth-of-type(3) .family-item.family-done {
+  background: #f3f5f1; border-left-color: #91a99a;
+}
+#pane-family .family-section .family-form {
+  padding: 16px; border: 1px solid rgba(93, 89, 116, .12); border-radius: 15px;
+  background: rgba(255,255,255,.68);
+}
+#pane-family .family-status { border: 1px solid rgba(83, 106, 91, .13); }
+#pane-family .family-history {
+  border-radius: 0 10px 10px 0; background: #f2faf7; padding: 10px 12px;
+}
+.family-roster { background: linear-gradient(120deg, #f7f2ff, #fff); }
+
+/* Courses : rayons en sous-cartes, produits en cartes tactiles et contrastées. */
+#pane-shopping .shopping-active-card {
+  background: linear-gradient(155deg, #fffdf7 0%, #fff7e6 100%);
+  border-top: 5px solid #e1b94f;
+}
+#pane-shopping .shopping-catalog-card {
+  background: linear-gradient(155deg, #f9fcff 0%, #edf5ff 100%);
+  border-top: 5px solid #84aee2;
+}
+#pane-shopping .shopping-group {
+  padding: 9px; border: 1px solid var(--box-shopping-line); border-radius: 15px;
+  background: #fff9e9;
+}
+#pane-shopping .shopping-group:nth-child(3n + 2) {
+  border-color: #a7d5c8; background: #eff9f5;
+}
+#pane-shopping .shopping-group:nth-child(3n) {
+  border-color: #b6c9ec; background: #f0f5ff;
+}
+#pane-shopping .shopping-group h4 { margin-top: 0; padding: 2px 3px 7px; }
+#pane-shopping .shopping-group .shopping-item {
+  background: rgba(255,255,255,.88); border-color: rgba(145, 130, 91, .23);
+  box-shadow: 0 2px 6px rgba(53, 58, 83, .035);
+}
+#pane-shopping .shopping-group:nth-child(3n + 2) .shopping-item { border-color: #c3e2d8; }
+#pane-shopping .shopping-group:nth-child(3n) .shopping-item { border-color: #c8d6ee; }
+#pane-shopping .shopping-catalog-row {
+  padding: 5px; border: 1px solid #cbd9ef; border-radius: 14px; background: #fff;
+}
+#pane-shopping .shopping-catalog-row .shopping-item { border-color: transparent; }
+#pane-shopping .shopping-item:focus-visible { outline-offset: 3px; }
+#pane-shopping .shopping-form {
+  padding: 15px; border: 1px solid rgba(119, 133, 157, .2); border-radius: 15px;
+  background: rgba(255,255,255,.72);
+}
+#pane-shopping .shopping-count { border: 1px solid #b9dacb; }
+
+/* Petites cartes cohérentes pour repas, rendez-vous et blocs du tableau de bord. */
+#pane-meals .meal-day {
+  border: 1px solid #c8dfcb; border-left: 5px solid #86b38d;
+  background: linear-gradient(110deg, #f2faf1, #fff);
+  box-shadow: 0 4px 12px rgba(53, 100, 64, .055);
+}
+#pane-meals .meal-day:nth-child(3n + 2) {
+  border-color: #ead3bd; border-left-color: #d9a276;
+  background: linear-gradient(110deg, #fff5ea, #fff);
+}
+#pane-meals .meal-day:nth-child(3n) {
+  border-color: #cbd7ef; border-left-color: #8ca8d8;
+  background: linear-gradient(110deg, #f1f5ff, #fff);
+}
+#pane-agenda .calendar-chip {
+  border: 1px solid #ead2c5; background: #fff4ed;
+  box-shadow: 0 2px 7px rgba(98, 69, 55, .07);
+}
+#pane-agenda .calendar-chip:nth-child(3n + 2) { border-color: #c7e0d7; background: #eef9f4; }
+#pane-agenda .calendar-chip:nth-child(3n) { border-color: #c8d5ef; background: #eff4ff; }
+#pane-agenda .agenda-table tbody tr:nth-child(odd) { background: #fffaf4; }
+#pane-agenda .agenda-table tbody tr:nth-child(even) { background: #f3f8ff; }
+#pane-agenda .agenda-table tbody tr:hover { background: #f2f7ee; }
+#pane-agenda .agenda-title-cell .agenda-note {
+  display: inline-block; margin-top: 5px; padding: 4px 8px; border-radius: 8px;
+  background: #fff1e5; color: #76513d;
+}
+#pane-overview .mini-day {
+  border: 1px solid #d7d3f2; background: #f7f5ff;
+  box-shadow: 0 3px 10px rgba(69, 55, 129, .05);
+}
+#pane-overview .mini-day:nth-child(3n + 2) { border-color: #c6e2d8; background: #f0faf5; }
+#pane-overview .mini-day:nth-child(3n) { border-color: #efd6c6; background: #fff6ef; }
+#pane-overview .overview-event {
+  padding: 5px 7px; border: 1px solid #f0d4c2; border-radius: 8px; background: #fff7f0;
+}
+#pane-overview .overview-family-column:nth-child(1) { border: 1px solid #ddc6b6; background: #fff4eb; }
+#pane-overview .overview-family-column:nth-child(2) { border: 1px solid #c3dfd3; background: #eef9f4; }
+#pane-overview .overview-family-column:nth-child(3) { border: 1px solid #ccc5ef; background: #f3f0ff; }
+#pane-overview .today-plan-block {
+  border-width: 1px 1px 1px 5px; border-color: #e6c3a4; border-left-color: #d79865;
+  background: #fff5ea;
+}
+#pane-overview .today-plan-block:nth-child(2) { border-color: #b8d8ce; border-left-color: #6eaf9a; background: #eff9f5; }
+#pane-overview .today-plan-block:nth-child(3) { border-color: #c8d2ec; border-left-color: #849dce; background: #f1f5ff; }
+#pane-overview .upcoming-item {
+  padding: 9px 10px; border: 1px solid #cbdced; border-radius: 10px; background: #f2f7ff;
+}
+#pane-overview .upcoming-item:nth-child(even) { border-color: #ead6c6; background: #fff7ef; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #pane-family .family-item, #pane-shopping .shopping-item, #pane-meals .meal-day {
+    transition: box-shadow .16s ease, border-color .16s ease, transform .16s ease;
+  }
+  #pane-family .family-item:hover, #pane-shopping .shopping-item:hover, #pane-meals .meal-day:hover {
+    box-shadow: 0 7px 18px rgba(46, 52, 71, .09);
+  }
+}
+
+
+/* Navigation latérale — chaque rubrique possède sa propre teinte, avec des états accessibles. */
+.tabs .tab[data-tab="overview"] { --tab-bg:#b8aaff; --tab-hover:#a995ff; --tab-active:#5143c8; --tab-icon:#5143c8; }
+.tabs .tab[data-tab="meals"] { --tab-bg:#ffbd73; --tab-hover:#ffae54; --tab-active:#a64b08; --tab-icon:#a64b08; }
+.tabs .tab[data-tab="agenda"] { --tab-bg:#76d8bf; --tab-hover:#5bcfae; --tab-active:#08776d; --tab-icon:#08776d; }
+.tabs .tab[data-tab="finance"] { --tab-bg:#ff9eb6; --tab-hover:#ff829f; --tab-active:#a52f50; --tab-icon:#a52f50; }
+.tabs .tab[data-tab="savings"] { --tab-bg:#ffd247; --tab-hover:#ffcb2f; --tab-active:#806000; --tab-icon:#806000; }
+.tabs .tab[data-tab="family"] { --tab-bg:#ffad94; --tab-hover:#ff977a; --tab-active:#a43c30; --tab-icon:#a43c30; }
+.tabs .tab[data-tab="shopping"] { --tab-bg:#a9d47c; --tab-hover:#96c965; --tab-active:#466d2d; --tab-icon:#466d2d; }
+.tabs .tab[data-tab="olivia"] { --tab-bg:#d69ce8; --tab-hover:#cd85e3; --tab-active:#773d8d; --tab-icon:#773d8d; }
+.tabs .tab[data-tab="settings"] { --tab-bg:#9fc3ef; --tab-hover:#87b3eb; --tab-active:#315887; --tab-icon:#315887; }
+.tabs .tab {
+  background:var(--tab-bg);
+  color:#292844;
+  border:1px solid rgba(58,53,91,.08);
+  font-weight:750;
+}
+.tabs .tab:before {
+  background:rgba(255,255,255,.72);
+  color:var(--tab-icon);
+}
+.tabs .tab:hover {
+  background:var(--tab-hover);
+  color:#211f3d;
+  border-color:rgba(58,53,91,.18);
+  transform:translateX(3px);
+  box-shadow:0 4px 11px rgba(45,39,83,.09);
+}
+.tabs .tab:focus-visible {
+  outline:3px solid #292448;
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+.tabs .tab.active,
+.tabs .tab.active:hover,
+.tabs .tab.active:focus-visible {
+  background:var(--tab-active);
+  color:#fff;
+  border-color:var(--tab-active);
+  box-shadow:0 7px 16px rgba(45,39,83,.22);
+}
+.tabs .tab.active:before { background:rgba(255,255,255,.2); color:#fff; }
+.tabs .tab.active:focus-visible { outline-color:#292448; }
+
 </style>
 </head>
 <body>
@@ -3134,8 +3347,8 @@
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="family" aria-controls="pane-family">Famille</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">Liste de courses</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">Olivia</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
         </nav>
         <main>
@@ -3147,6 +3360,7 @@
                     </div>
                 </div>
                 <div id="overviewContent"></div>
+                <div id="overviewExpenseChart"></div>
             </section>
             <section id="pane-meals" class="pane" role="tabpanel">
                 <div class="section-head">
@@ -4030,10 +4244,10 @@
             function familyFormReset(id,title,button){var f=$(id);f.reset();f.elements.id.value='';var b=f.querySelector('button[type=submit]');if(b)b.textContent=title;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=true;if(id==='familyNoteForm'){familyOptions(f.elements.authorId,'papa');}if(id==='familyHandoffForm'){f.elements.date.value=iso(currentRef());f.elements.type.value='trajet';familyChecks('familyAdultChoices',[]);familyChecks('familyChildChoices',[]);}if(id==='familyTaskForm'){f.elements.due.value=iso(currentRef());familyChecks('familyAssigneeChoices',[]);}}
             function familyEditForm(kind,id){var item=(kind==='note'?data.familyNotes:kind==='handoff'?data.familyHandoffs:data.familyTasks).find(function(x){return x.id===id;});if(!item)return;var f=$(kind==='note'?'familyNoteForm':kind==='handoff'?'familyHandoffForm':'familyTaskForm');f.elements.id.value=id;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=false;var submit=f.querySelector('button[type=submit]');submit.textContent='Enregistrer les modifications';if(kind==='note'){f.elements.text.value=item.text;familyOptions(f.elements.authorId,item.authorId||'papa');}else if(kind==='task'){f.elements.title.value=item.title;f.elements.description.value=item.description;f.elements.due.value=item.due;familyChecks('familyAssigneeChoices',item.assignees);}else{familyChecks('familyAdultChoices',[item.adultId]);f.elements.type.value=item.type;f.elements.date.value=item.date;f.elements.time.value=item.time;f.elements.place.value=item.place;familyChecks('familyChildChoices',item.children);}f.scrollIntoView({behavior:'smooth',block:'center'});}
             function familySubmit(e){var f=e.target,fd=new FormData(f),id=String(fd.get('id')||''),now=new Date().toISOString();
-                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text){setToast('Écrivez une note avant de la publier.');return false;}var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){n.text=text;n.authorId=familyFixedId(fd.get('authorId'));n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:familyFixedId(fd.get('authorId')),createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
-                if(f.id==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){setToast('Cochez exactement un adulte responsable.');return false;}if(!children.length){setToast('Cochez au moins une personne récupérée.');return false;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){setToast('Vérifiez le responsable, la date, l’heure et le lieu.');return false;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
-                if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){setToast('Saisissez un titre et une date d’échéance valide.');return false;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
-            function familySaveAttempt(form,source){if(!form||form.dataset.saveBusy==='1')return false;form.dataset.saveBusy='1';var ok=false;try{if(window.__diagLog)window.__diagLog('Clic/envoi du formulaire Famille',form.id+' · '+source);ok=familySubmit({target:form})===true;if(ok){renderOverview();setToast(form.id==='familyNoteForm'?'Note enregistrée.':form.id==='familyHandoffForm'?'Trajet enregistré.':'Tâche enregistrée.');if(window.__diagLog)window.__diagLog('Enregistrement Famille réussi',form.id);}else if(window.__diagLog)window.__diagLog('Enregistrement Famille non effectué',form.id+' · vérification des champs');}catch(err){if(window.__diagLog)window.__diagLog('Erreur lors de l’enregistrement Famille',err&&err.message||'erreur inconnue');console.error('Enregistrement Famille impossible',err);setToast('Enregistrement impossible. Vérifiez les champs et réessayez.');}finally{form.dataset.saveBusy='0';}return ok;}
+                if(f.getAttribute('id')==='familyNoteForm'){var text=String(fd.get('text')||'').trim(),authorId=familyFixedId(fd.get('authorId'));if(!text){setToast('Écrivez une note avant de la publier.');return false;}if(!familyPerson(authorId)){setToast('Choisissez la personne qui écrit la note.');return false;}var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(id&&!n){setToast('Cette note n’existe plus. Actualisez la page puis réessayez.');return false;}if(n){n.text=text;n.authorId=authorId;n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:authorId,createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
+                if(f.getAttribute('id')==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){setToast('Cochez exactement un adulte responsable.');return false;}if(!children.length){setToast('Cochez au moins une personne récupérée.');return false;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){setToast('Vérifiez le responsable, la date, l’heure et le lieu.');return false;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
+                if(f.getAttribute('id')==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){setToast('Saisissez un titre et une date d’échéance valide.');return false;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
+            function familySaveAttempt(form,source){if(!form||form.dataset.saveBusy==='1')return false;form.dataset.saveBusy='1';var ok=false;try{if(window.__diagLog)window.__diagLog('Clic/envoi du formulaire Famille',form.getAttribute('id')+' · '+source);ok=familySubmit({target:form})===true;if(ok){renderOverview();setToast(form.getAttribute('id')==='familyNoteForm'?'Note enregistrée.':form.getAttribute('id')==='familyHandoffForm'?'Trajet enregistré.':'Tâche enregistrée.');if(window.__diagLog)window.__diagLog('Enregistrement Famille réussi',form.getAttribute('id'));}else if(window.__diagLog)window.__diagLog('Enregistrement Famille non effectué',form.getAttribute('id')+' · vérification des champs');}catch(err){if(window.__diagLog)window.__diagLog('Erreur lors de l’enregistrement Famille',err&&err.message||'erreur inconnue');console.error('Enregistrement Famille impossible',err);setToast('Enregistrement impossible. Vérifiez les champs et réessayez.');}finally{form.dataset.saveBusy='0';}return ok;}
             function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();renderOverview();}return;}}
             function renderAll() {
                 setupMode();
@@ -5365,11 +5579,7 @@
                 if(!button)return;
                 var form=button.form||button.closest('form');
                 if(!form)return;
-                if(/^family(Note|Handoff|Task)Form$/.test(form.id)){
-                    e.preventDefault();
-                    if(window.__diagLog)window.__diagLog('Clic sur Enregistrer',form.id+' · '+(button.textContent||button.value||'bouton').trim());
-                    familySaveAttempt(form,'clic');
-                }else if(form.id==='financeTxForm'){
+                if(form.id==='financeTxForm'){
                     e.preventDefault();
                     if(window.__diagLog)window.__diagLog('Clic sur Enregistrer','financeTxForm · '+(button.textContent||button.value||'bouton').trim());
                     submitFinanceTransaction({preventDefault:function(){}},form,'clic');
@@ -5422,11 +5632,6 @@
                 }
             });
             document.addEventListener('submit', function(e) {
-                if(e.target && /^family(Note|Handoff|Task)Form$/.test(e.target.id)){
-                    e.preventDefault();
-                    familySaveAttempt(e.target,'submit clavier/navigateur');
-                    return;
-                }
                 if (e.target.id === 'shoppingQuickForm') {
                     e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
                     if (shoppingAdd(quickName, shoppingFormCategory(e.target), '')) { e.target.reset(); }
@@ -5827,6 +6032,9 @@
                 else
                     html += renderFinanceCategories();
                 root.innerHTML = html;
+                var overviewExpenseChart = $('overviewExpenseChart');
+                if (overviewExpenseChart)
+                    overviewExpenseChart.innerHTML = renderFinanceExpenseChart(mk);
                 if (financeView === 'transactions') {
                     var txForm = $('financeTxForm');
                     if (txForm) txForm.addEventListener('submit', function(e) {
@@ -5855,6 +6063,32 @@
                 var status = document.getElementById('transactionSearchStatus');
                 if (status) status.textContent = query ? shown + (shown === 1 ? ' résultat' : ' résultats') : '';
             });
+            function renderFinanceExpenseChart(mk) {
+                var spentByCategory = {};
+                data.transactions.filter(function(t) { return t.month === mk && t.type === 'depense'; }).forEach(function(t) {
+                    var name = t.category || 'Autres';
+                    spentByCategory[name] = (spentByCategory[name] || 0) + (Number(t.amount) || 0);
+                });
+                var expenseEntries = Object.keys(spentByCategory).map(function(name) { return {name:name, amount:spentByCategory[name]}; }).filter(function(x) { return x.amount > 0; });
+                var totalSpent = expenseEntries.reduce(function(n, x) { return n + x.amount; }, 0);
+                var chartColors = ['#005A9C','#C24700','#007A5E','#8C3D82','#8A5A00','#235789','#B23A48','#4B6B2A'];
+                var expenseSvg = '', expenseLegend = '';
+                if (totalSpent > 0) {
+                    var angle = -Math.PI / 2, radius = 82, cx = 100, cy = 100;
+                    expenseSvg = '<svg class="expense-donut" viewBox="0 0 200 200" role="img" aria-label="Graphique en anneau : ' + financeEsc(money(totalSpent)) + ' de dépenses réparties par catégorie. Les montants et parts sont aussi indiqués dans la légende.">';
+                    expenseEntries.forEach(function(entry, i) {
+                        var portion = entry.amount / totalSpent, end = angle + portion * Math.PI * 2, x1 = cx + radius * Math.cos(angle), y1 = cy + radius * Math.sin(angle), x2 = cx + radius * Math.cos(end), y2 = cy + radius * Math.sin(end);
+                        var path;
+                        if (portion >= .999999) path = '<circle cx="100" cy="100" r="82" fill="none" stroke="' + chartColors[i % chartColors.length] + '" stroke-width="28"/>';
+                        else path = '<path d="M ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' A 82 82 0 ' + (portion > .5 ? 1 : 0) + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + '" fill="none" stroke="' + chartColors[i % chartColors.length] + '" stroke-width="28" stroke-linecap="butt"/>';
+                        expenseSvg += path; angle = end;
+                        expenseLegend += '<li><i style="--swatch:' + chartColors[i % chartColors.length] + '"></i><span>' + financeEsc(entry.name) + '</span><b>' + money(entry.amount) + '</b><small>' + Math.round(portion * 100) + ' %</small></li>';
+                    });
+                    expenseSvg += '<text x="100" y="94" text-anchor="middle" class="expense-total-label">Ce mois</text><text x="100" y="116" text-anchor="middle" class="expense-total-value">' + financeEsc(money(totalSpent)) + '</text></svg>';
+                }
+                var expenseChart = '<section class="card finance-card expense-chart-card" aria-labelledby="expenseChartTitle"><div class="expense-chart-heading"><div><span class="expense-kicker">EN UN CLIN D’ŒIL</span><h3 id="expenseChartTitle">Dépenses du mois</h3><p class="hint">Répartition des dépenses par catégorie · ' + financeEsc(months[financeMonth]) + ' ' + activeYear() + ' (hors économies)</p></div><span class="expense-spark" aria-hidden="true">✦</span></div>' + (totalSpent > 0 ? '<div class="expense-chart-content">' + expenseSvg + '<ul class="expense-legend">' + expenseLegend + '</ul></div>' : '<div class="expense-chart-empty"><span aria-hidden="true">🧾</span><strong>Pas encore de dépenses ce mois-ci</strong><p>Ajoutez une dépense : le graphique se mettra à jour tout seul.</p></div>') + '</section>';
+                return expenseChart;
+            }
             function renderFinanceDashboard(mk, d) {
                 var cats = financeCats(),
                     sum = '<div class="summary-cards finance-kpis">' + [['Revenus', d.income], ['Dépenses fixes', d.fixed], ['Dépenses variables', d.variable], ['Économies', d.savings], ['Reste', d.balance]].map(function(x) {
@@ -6562,6 +6796,16 @@
             fillMonthSelect($('agendaMonth'), true);
             $('agendaMonth').value = 'all';
             agendaMonth = -1;
+            // Attach family saves to their owning forms. Their `novalidate` attribute keeps
+            // custom validation and feedback in familySubmit, and this also covers Enter-key submits.
+            ['familyNoteForm', 'familyHandoffForm', 'familyTaskForm'].forEach(function(id) {
+                var familyForm = $(id);
+                familyForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    familySaveAttempt(familyForm, 'soumission du formulaire');
+                });
+            });
             // Required family dates must be populated before the first submit attempt;
             // otherwise native browser validation prevents the submit handler from running.
             $('familyHandoffForm').elements.date.value = iso(currentRef());
@@ -6642,6 +6886,8 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
 
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
