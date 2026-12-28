@@ -2983,16 +2983,9 @@
     .overview-today { border-top:4px solid #e8bd69;background:linear-gradient(125deg,#fffdfb 5%,#fff1f0 100%);padding:24px; }
     .overview-today h3 { font-size:1.65rem;color:#43394a; }
     .overview-today-date { color:#7f7581; }
-    .overview-family-stack { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0; }
-    .overview-family-stack .overview-family-card { grid-column:auto; }
-    .overview-family-stack .overview-pickups { grid-column:1/-1; }
-    @media (max-width:760px) {
-      .overview-family-stack { grid-template-columns:1fr; }
-      .overview-family-stack .overview-pickups { grid-column:auto; }
-    }
     /* L’accueil donne la priorité au programme du jour. Les raccourcis et les vues
        détaillées doublonnent la navigation et restent disponibles dans leurs onglets. */
-    .home-shortcuts { display:none !important; }
+    .home-shortcuts,.overview-grid { display:none !important; }
     .today-plan { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px; }
     .today-plan-block { background:rgba(255,255,255,.8);border:1px solid #f0e0e1;border-radius:16px;padding:15px; }
     .today-plan-block h4 { color:#568779; }
@@ -3075,9 +3068,26 @@
 
 
     /* Espace famille : cartes éditoriales, navigation incluse dans le système existant. */
-    .family-current,.family-section{margin:0 0 16px}.family-people-choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.family-person-choice{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fffefa;cursor:pointer;font-weight:700}.family-person-choice:has(input:checked){border-color:var(--person-color);box-shadow:0 0 0 2px color-mix(in srgb,var(--person-color) 18%,transparent)}.family-person-choice input{accent-color:var(--person-color)}.overview-family-card{grid-column:1/-1}.family-overview-list{display:grid;gap:8px}.family-overview-row{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fffefa;display:grid;gap:4px}.family-overview-row p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.pickup-row strong{color:var(--green)}.family-current{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.family-current label{font-weight:700}.family-current select{min-width:180px}.family-current .hint{flex-basis:100%}.family-profiles,.family-list{display:grid;gap:10px}.family-profile,.family-item{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffefa}.family-profile{display:flex;align-items:center;gap:12px}.family-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}.family-item-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.family-item p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.family-meta{font-size:.86rem;color:var(--muted)}.family-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.family-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.family-form .field{display:grid;gap:5px}.family-form .field input,.family-form .field select,.family-form textarea,.family-current select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink)}.family-form .field:first-of-type:has(textarea),.family-form .field:has(textarea){grid-column:1/-1}.family-form input[type=color]{height:43px;padding:4px}.family-form button{align-self:end}.family-children{border:1px solid var(--line);border-radius:12px;padding:8px 11px}.family-checks{display:flex;gap:8px;flex-wrap:wrap}.family-check{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:999px;background:var(--paper)}#familyAssigneeChoices .family-check{flex:none;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.family-empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.family-history{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--green2);font-size:.86rem;color:var(--muted)}.family-done strong{text-decoration:line-through;color:var(--muted)}.family-status{font-size:.78rem;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--green2);white-space:nowrap}
-    @media(max-width:650px){.family-form{grid-template-columns:1fr}.family-form .field:has(textarea){grid-column:auto}.family-current{align-items:stretch;flex-direction:column;gap:7px}.family-current select{width:100%}.family-item-head{flex-direction:column}}
+    .family-section{margin:0 0 16px}.family-list{display:grid;gap:10px}.family-item{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fffefa}.family-item-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.family-item p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.family-meta{font-size:.86rem;color:var(--muted)}.family-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.family-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.family-form .field{display:grid;gap:5px}.family-form .field input,.family-form .field select,.family-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink)}.family-form .field:first-of-type:has(textarea),.family-form .field:has(textarea){grid-column:1/-1}.family-form button{align-self:end}.family-children{border:1px solid var(--line);border-radius:12px;padding:8px 11px}.family-checks{display:flex;gap:8px;flex-wrap:wrap}.family-check{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:999px;background:var(--paper)}.family-empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.family-history{margin:10px 0 0;padding:9px 12px;border-left:3px solid var(--green2);font-size:.86rem;color:var(--muted)}.family-done strong{text-decoration:line-through;color:var(--muted)}.family-status{font-size:.78rem;font-weight:700;border-radius:999px;padding:4px 9px;background:var(--green2);white-space:nowrap}
+    @media(max-width:650px){.family-form{grid-template-columns:1fr}.family-form .field:has(textarea){grid-column:auto}.family-item-head{flex-direction:column}}
 
+
+    .family-roster { margin: 0 0 16px; }
+    .family-roster .family-checks { margin-top: 10px; }
+    .family-roster .family-check { font-weight: 750; padding: 7px 12px; }
+    .family-roster .hint { margin: 9px 0 0; }
+    .overview-family { margin: 16px 0; border-top: 4px solid var(--green); }
+    .overview-family .card-title { align-items: center; }
+    .overview-family .card-title h3 { font: 500 1.45rem var(--serif); margin: 0; }
+    .overview-family-grid { display: grid; grid-template-columns: 1.15fr .9fr 1.15fr; gap: 14px; }
+    .overview-family-column { min-width: 0; padding: 13px; border-radius: 13px; background: #f8f6ed; }
+    .overview-family-column h4 { margin: 0 0 8px; color: var(--green); }
+    .overview-family-column p { margin: 0; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+    .overview-family-column p:first-of-type { border-top: 0; }
+    .overview-family-note { display: block; color: var(--muted); white-space: pre-wrap; }
+    .overview-family-column .is-complete strong { text-decoration: line-through; color: var(--muted); }
+    .overview-family-empty { color: var(--muted); }
+    @media(max-width:760px) { .overview-family-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -3119,12 +3129,12 @@
         </header>
         <nav class="tabs" aria-label="Navigation principale" role="tablist">
             <button class="tab active" role="tab" aria-selected="true" data-tab="overview" aria-controls="pane-overview">Vue d'ensemble</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="organisation" aria-controls="pane-organisation">Organisation</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="meals" aria-controls="pane-meals">Repas</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="agenda" aria-controls="pane-agenda">Agenda</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="family" aria-controls="pane-family">Famille</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
         </nav>
@@ -3137,21 +3147,6 @@
                     </div>
                 </div>
                 <div id="overviewContent"></div>
-            </section>
-            <section id="pane-organisation" class="pane" role="tabpanel">
-                <div class="section-head"><div><p class="eyebrow">Préparer & répartir</p><h2>Organisation familiale</h2><p>Ajoutez et gérez tâches, notes et trajets. Les éléments terminés restent ici, prêts à être rouverts.</p></div></div>
-                <div class="family-current card card-pad"><strong>Qui utilise l’application ?</strong><div id="familyPeopleChoices" class="family-people-choices"></div></div>
-                <div class="overview-family-stack organisation-stack">
-                    <article class="card card-pad overview-family-card"><div class="card-title"><h3>Tâches</h3></div><div id="familyTasks" class="family-list"></div>
-                        <form id="familyTaskForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Tâche</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><label class="field"><span>Description (facultatif)</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles…"></textarea></label><div class="field"><span>Personne(s) assignée(s)</span><div id="familyAssigneeChoices" class="family-checks"></div></div><div class="family-form-actions"><button class="btn primary" type="submit">＋ Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></div></form>
-                    </article>
-                    <article class="card card-pad overview-family-card"><div class="card-title"><h3>Notes</h3></div><div id="familyNotes" class="family-list"></div>
-                        <form id="familyNoteForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" rows="3" required placeholder="Laisser un mot à la famille…"></textarea></label><div class="family-form-actions"><button class="btn primary" type="submit">＋ Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></div></form>
-                    </article>
-                    <article class="card card-pad overview-family-card overview-pickups"><div class="card-title"><h3>Qui va chercher qui ?</h3></div><div id="familyHandoffs" class="family-list"></div>
-                        <form id="familyHandoffForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Qui va chercher ?</span><select name="adult" required></select></label><label class="field"><span>Quel(s) enfant(s) ?</span><div id="familyChildChoices" class="family-checks"></div></label><label class="field"><span>Type</span><select name="type"><option value="reprise">Récupérer</option><option value="depot">Déposer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Jour</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu / détail</span><input name="place" maxlength="120" placeholder="École, activité…"></label><div class="family-form-actions"><button class="btn primary" type="submit">＋ Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></div></form>
-                    </article>
-                </div>
             </section>
             <section id="pane-meals" class="pane" role="tabpanel">
                 <div class="section-head">
@@ -3218,16 +3213,6 @@
                                     <option value="biweekly">Toutes les 2 semaines</option>
                                     <option value="monthly">Chaque mois</option>
                                     <option value="yearly">Chaque année</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="eventPerson">Personne</label>
-                                <select id="eventPerson" aria-label="Personne associée au rendez-vous">
-                                    <option value="">Aucune personne précise</option>
-                                    <option value="papa">Papa</option>
-                                    <option value="maman">Maman</option>
-                                    <option value="olivia">Olivia</option>
-                                    <option value="achille">Achille</option>
                                 </select>
                             </div>
                             <fieldset class="field wide member-field">
@@ -3340,6 +3325,20 @@
                     </article>
                 </div>
             </section>
+        <section id="pane-family" class="pane" role="tabpanel" aria-labelledby="familyTitle">
+            <div class="section-head"><div><p class="eyebrow">Coordination du quotidien</p><h2 id="familyTitle">Espace famille</h2><p>Tâches, notes partagées et organisation des trajets — enregistrées sur cet appareil.</p></div></div>
+            <aside class="family-roster card card-pad" aria-label="Personnes de la famille"><strong>Personnes</strong><div class="family-checks"><span class="family-check">Papa</span><span class="family-check">Maman</span><span class="family-check">Olivia</span><span class="family-check">Achille</span></div><p class="hint">La liste est fixe. Cochez les personnes concernées dans les tâches et les trajets.</p></aside>
+            <section class="family-section card card-pad" aria-labelledby="familyNotesTitle"><div class="card-title"><div><h3 id="familyNotesTitle">Tableau partagé</h3><p class="hint">Petits mots visibles par toute la famille.</p></div></div><div id="familyNotes" class="family-list" aria-live="polite"></div>
+              <form id="familyNoteForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Qui écrit ?</span><select name="authorId" required></select></label><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" required rows="3" placeholder="Laisser un mot à la famille…"></textarea></label><button class="btn primary" type="submit">Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></form>
+            </section>
+            <section class="family-section card card-pad" aria-labelledby="familyHandoffsTitle"><div class="card-title"><div><h3 id="familyHandoffsTitle">Passages & trajets</h3><p class="hint">Qui accompagne les enfants, quand et où.</p></div></div><div id="familyHandoffs" class="family-list" aria-live="polite"></div>
+              <form id="familyHandoffForm" class="family-form"><input type="hidden" name="id"><fieldset class="family-children"><legend>Adulte qui accompagne (une personne)</legend><div id="familyAdultChoices" class="family-checks"></div></fieldset><fieldset class="family-children"><legend>Qui est récupéré·e ?</legend><div id="familyChildChoices" class="family-checks"></div></fieldset><label class="field"><span>Type de trajet</span><select name="type" required><option value="depot">Déposer</option><option value="reprise">Récupérer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Date</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu</span><input name="place" maxlength="120" required placeholder="Lieu du rendez-vous"></label><button class="btn primary" type="submit">Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></form>
+            </section>
+            <section class="family-section card card-pad" aria-labelledby="familyTasksTitle"><div class="card-title"><div><h3 id="familyTasksTitle">Tâches partagées</h3><p class="hint">À répartir, suivre puis cocher.</p></div></div><div id="familyTasks" class="family-list" aria-live="polite"></div>
+              <form id="familyTaskForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Titre</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles (facultatif)"></textarea></label><fieldset class="family-children"><legend>Personnes assignées</legend><div id="familyAssigneeChoices" class="family-checks"></div></fieldset><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><button class="btn primary" type="submit">Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></form>
+            </section>
+            <p id="familyStorageStatus" class="hint" role="status" aria-live="polite">Données enregistrées localement.</p>
+        </section>
         <section id="pane-shopping" class="pane" role="tabpanel">
             <div class="section-head shopping-intro">
                 <div><p class="eyebrow">À glisser dans le panier</p><h2>🛒 Liste de courses</h2><p>Ajoutez vos essentiels au fil des idées, puis cochez-les en magasin.</p></div>
@@ -3487,7 +3486,12 @@
             var shortMonths = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
             var days = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
             var fixedCats = ['Loyer', 'Proximus', 'Électricité', 'SWDE', 'Taxes', 'Épargnes Enfants', 'Mazout', 'Assurance'];
-            var familyPeople = [{id:'papa',name:'Papa',role:'adult',color:'#568779'},{id:'maman',name:'Maman',role:'adult',color:'#c47b63'},{id:'olivia',name:'Olivia',role:'child',color:'#8d83b5'},{id:'achille',name:'Achille',role:'child',color:'#d29b45'}];
+            var FAMILY_PEOPLE = [
+                {id:'papa',name:'Papa',role:'adult',color:'#315f43'},
+                {id:'maman',name:'Maman',role:'adult',color:'#a94f2b'},
+                {id:'olivia',name:'Olivia',role:'child',color:'#b96f9d'},
+                {id:'achille',name:'Achille',role:'child',color:'#527da1'}
+            ];
             var modes = {
                 test: {
                     year: 2026,
@@ -3526,7 +3530,7 @@
                     budgetTemplates: {},
                     monthlyBudgets: {},
                     shopping: { catalog: [], active: [] },
-                    familyProfiles: familyPeople.map(function(p){return Object.assign({},p);}), familyCurrentId: "papa", familyNotes: [], familyHandoffs: [], familyTasks: []
+                    familyNotes: [], familyHandoffs: [], familyTasks: []
                 };
             }
             function key() {
@@ -3553,6 +3557,18 @@
                     return fresh();
                 var parsed = JSON.parse(raw);
                 return normalize(parsed);
+            }
+            function familyFixedId(value, legacyRoster) {
+                var raw=String(value==null?'':value), match=FAMILY_PEOPLE.find(function(p){return p.id===raw||p.name.toLocaleLowerCase('fr')===raw.toLocaleLowerCase('fr');});
+                if(match)return match.id;
+                var old=Array.isArray(legacyRoster)?legacyRoster.find(function(p){return p&&p.id===raw;}):null;
+                if(old&&typeof old.name==='string'){
+                    var legacyName=old.name.trim(), name=legacyName.toLocaleLowerCase('fr');
+                    match=FAMILY_PEOPLE.find(function(p){return p.name.toLocaleLowerCase('fr')===name;});
+                    if(match)return match.id;
+                    return legacyName || raw;
+                }
+                return raw;
             }
             function normalize(x) {
                 if (!x || typeof x !== 'object' || Array.isArray(x))
@@ -3592,19 +3608,9 @@
                     var copy = Object.assign({}, e);
                     copy.time = copy.time || copy.start || '';
                     copy.members = normalizeMembers(e.members !== undefined ? e.members : e.people !== undefined ? e.people : e.person);
-                    copy.personId = familyPeople.some(function(person){return person.id===e.personId;}) ? e.personId : '';
                     copy.notes = copy.notes !== undefined ? copy.notes : (copy.note || '');
                     return copy;
                 });
-                // Convertir les anciens profils modifiables en personnes fixes sans perdre les liens.
-                var oldProfiles = Array.isArray(x.familyProfiles) ? x.familyProfiles : [], personMap = {}, usedPeople = {};
-                oldProfiles.forEach(function(profile){
-                    if(!profile||typeof profile.id!=='string')return;
-                    var match=familyPeople.find(function(person){return String(profile.name||'').trim().toLocaleLowerCase('fr')===person.name.toLocaleLowerCase('fr');});
-                    if(!match){var role=profile.role==='child'?'child':'adult';match=familyPeople.find(function(person){return person.role===role&&!usedPeople[person.id];});}
-                    if(match){personMap[profile.id]=match.id;usedPeople[match.id]=true;}
-                });
-                function fixedPersonId(value){return familyPeople.some(function(person){return person.id===value;})?value:(personMap[value]||'papa');}
                 return {
                     meals: x.meals && typeof x.meals === 'object' ? x.meals : {},
                     mealDetails: x.mealDetails && typeof x.mealDetails === 'object' ? x.mealDetails : {},
@@ -3654,11 +3660,9 @@
                         catalog: x.shopping && Array.isArray(x.shopping.catalog) ? x.shopping.catalog.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40) }; }) : [],
                         active: x.shopping && Array.isArray(x.shopping.active) ? x.shopping.active.filter(function(p) { return p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.trim(); }).map(function(p) { return { id:p.id, name:p.name.slice(0,80), category:String(p.category || 'Autre').slice(0,40), catalogId:typeof p.catalogId === 'string' ? p.catalogId : '' }; }) : []
                     },
-                    familyProfiles: familyPeople.map(function(p){return Object.assign({},p);}),
-                    familyCurrentId: fixedPersonId(x.familyCurrentId||'papa'),
-                    familyNotes: Array.isArray(x.familyNotes)?x.familyNotes.filter(function(n){return n&&typeof n.id==='string'&&typeof n.text==='string';}).map(function(n){return {id:n.id,text:n.text.slice(0,500),authorId:fixedPersonId(String(n.authorId||'')),createdAt:String(n.createdAt||''),updatedAt:String(n.updatedAt||'')};}):[],
-                    familyHandoffs: Array.isArray(x.familyHandoffs)?x.familyHandoffs.filter(function(h){return h&&typeof h.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date);}).map(function(h){return {id:h.id,adultId:fixedPersonId(String(h.adultId||'')),children:Array.isArray(h.children)?h.children.map(function(id){return fixedPersonId(String(id));}):[],type:String(h.type||'trajet'),date:h.date,time:String(h.time||''),place:String(h.place||'').slice(0,120),done:h.done===true,history:Array.isArray(h.history)?h.history.filter(function(z){return z&&typeof z==='object';}).slice(-30):[]};}):[],
-                    familyTasks: Array.isArray(x.familyTasks)?x.familyTasks.filter(function(t){return t&&typeof t.id==='string'&&typeof t.title==='string';}).map(function(t){return {id:t.id,title:t.title.slice(0,100),description:String(t.description||'').slice(0,500),assignees:Array.isArray(t.assignees)?t.assignees.map(function(id){return fixedPersonId(String(id));}):[],due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',status:t.status==='done'?'done':'open',createdAt:String(t.createdAt||'')};}):[]
+                    familyNotes: Array.isArray(x.familyNotes)?x.familyNotes.filter(function(n){return n&&typeof n.id==='string'&&typeof n.text==='string';}).map(function(n){return {id:n.id,text:n.text.slice(0,500),authorId:familyFixedId(n.authorId,x.familyProfiles),createdAt:String(n.createdAt||''),updatedAt:String(n.updatedAt||'')};}):[],
+                    familyHandoffs: Array.isArray(x.familyHandoffs)?x.familyHandoffs.filter(function(h){return h&&typeof h.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date);}).map(function(h){return {id:h.id,adultId:familyFixedId(h.adultId,x.familyProfiles),children:Array.isArray(h.children)?h.children.map(function(id){return familyFixedId(id,x.familyProfiles);}).filter(Boolean):[],type:String(h.type||'trajet'),date:h.date,time:String(h.time||''),place:String(h.place||'').slice(0,120),history:Array.isArray(h.history)?h.history.filter(function(z){return z&&typeof z==='object';}).slice(-30):[]};}):[],
+                    familyTasks: Array.isArray(x.familyTasks)?x.familyTasks.filter(function(t){return t&&typeof t.id==='string'&&typeof t.title==='string';}).map(function(t){return {id:t.id,title:t.title.slice(0,100),description:String(t.description||'').slice(0,500),assignees:Array.isArray(t.assignees)?t.assignees.map(function(id){return familyFixedId(id,x.familyProfiles);}).filter(Boolean):[],due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',status:t.status==='done'?'done':'open',createdAt:String(t.createdAt||'')};}):[]
                 };
             }
             function normalizeMembers(value) {
@@ -3683,10 +3687,10 @@
             function eventMembers(e) {
                 return normalizeMembers(e && e.members !== undefined ? e.members : e && e.people !== undefined ? e.people : e && e.person);
             }
-            // Participants sélectionnables parmi les quatre personnes fixes.
-            function familyMemberNames() { return familyPeople.map(function(person){return person.name;}); }
+            // Calendar participants always use the fixed household roster.
+            function familyMemberNames() { return FAMILY_PEOPLE.map(function(person){return person.name;}); }
+            function familyOptions(select, selected) { if(!select)return; select.innerHTML=FAMILY_PEOPLE.map(function(person){return '<option value="'+familyEsc(person.id)+'">'+familyEsc(person.name)+'</option>';}).join(''); if(selected&& !FAMILY_PEOPLE.some(function(person){return person.id===selected;})){select.insertAdjacentHTML('beforeend','<option value="'+familyEsc(selected)+'">'+familyEsc(selected)+'</option>');} if(selected)select.value=selected; }
             function memberLabel(e) {
-                if (e && e.personId && familyProfile(e.personId)) return familyLabel(e.personId);
                 var names = eventMembers(e);
                 return names.length ? names.join(', ') : 'Famille';
             }
@@ -4006,41 +4010,29 @@
                 });
             }
             function familyEsc(v){return escapeHTML(String(v==null?'':v));}
-            function familyColor(p){return p&&p.color||'#568779';}
-            function familyProfile(id){return familyPeople.find(function(p){return p.id===id;});}
-            function familyLabel(id){var p=familyProfile(id);return p?p.name:'Papa';}
-            function familyChecks(hostId, selected){var host=$(hostId);if(!host)return;var children=hostId==='familyChildChoices';host.innerHTML=familyPeople.filter(function(p){return children?p.role==='child':true;}).map(function(p){return '<label class="family-check"><input type="checkbox" value="'+familyEsc(p.id)+'" '+(selected.indexOf(p.id)>=0?'checked':'')+'> '+familyEsc(p.name)+'</label>';}).join('');}
-            function familyOptions(select, selected){if(!select)return;var profiles=familyPeople.filter(function(p){return p.role==='adult';});select.innerHTML=profiles.map(function(p){return '<option value="'+familyEsc(p.id)+'" '+(selected===p.id?'selected':'')+'>'+familyEsc(p.name)+'</option>';}).join('');}
+            function familyPerson(id){return FAMILY_PEOPLE.find(function(p){return p.id===id;});}
+            function familyLabel(id){var p=familyPerson(id);return p?p.name:(id||'Famille');}
+            function familyChecks(hostId, selected){var host=$(hostId);if(!host)return;selected=selected||[];var role=hostId==='familyAdultChoices'?'adult':hostId==='familyChildChoices'?'child':null;var people=FAMILY_PEOPLE.filter(function(p){return !role||p.role===role;});var html=people.map(function(p){return '<label class="family-check"><input type="checkbox" value="'+familyEsc(p.id)+'" '+(selected.indexOf(p.id)>=0?'checked':'')+'> '+familyEsc(p.name)+'</label>';}).join('');selected.filter(function(id){return !FAMILY_PEOPLE.some(function(p){return p.id===id;});}).forEach(function(id){html+='<label class="family-check"><input type="checkbox" value="'+familyEsc(id)+'" checked> '+familyEsc(id)+'</label>';});host.innerHTML=html;}
             function familyEmpty(message){return '<div class="family-empty">'+message+'</div>';}
             function familyRenderItemActions(kind,id,editable){return '<div class="family-actions">'+(editable?'<button class="btn" type="button" data-family-action="edit-'+kind+'" data-id="'+familyEsc(id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-'+kind+'" data-id="'+familyEsc(id)+'">Supprimer</button>':'')+'</div>';}
             function renderFamily(){
-                // L’espace d’édition peut être absent (pas d’onglet Famille) : dans ce cas,
-                // les données existent toujours dans le stockage partagé, et l’accueil suffit.
-                if (!$('familyPeopleChoices')) { renderOverview(); return; }
                 buildMemberChoices();
-                if(!familyProfile(data.familyCurrentId))data.familyCurrentId='papa';
-                $('familyPeopleChoices').innerHTML=familyPeople.map(function(p){return '<label class="family-person-choice" style="--person-color:'+familyColor(p)+'"><input type="radio" name="familyCurrent" value="'+p.id+'" '+(p.id===data.familyCurrentId?'checked':'')+'><span>'+familyEsc(p.name)+'</span></label>';}).join('');
-                familyOptions($('familyHandoffForm').elements.adult,data.familyCurrentId);
-                familyChecks('familyChildChoices',[]);familyChecks('familyAssigneeChoices',[]);
-                var taskForm=$('familyTaskForm'),handoffForm=$('familyHandoffForm');
-                if(!taskForm.elements.id.value&&!taskForm.elements.due.value)taskForm.elements.due.value=iso(currentRef());
-                if(!handoffForm.elements.id.value&&!handoffForm.elements.date.value)handoffForm.elements.date.value=iso(currentRef());
-                $('familyNotes').innerHTML=data.familyNotes.length?data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);}).map(function(n){var owner=n.authorId===data.familyCurrentId;return '<article class="family-item"><div class="family-item-head"><strong>'+familyEsc(familyLabel(n.authorId))+'</strong><span class="family-meta">'+familyEsc(n.updatedAt?'Modifiée le '+new Date(n.updatedAt).toLocaleString('fr-FR'):'Publiée le '+new Date(n.createdAt).toLocaleString('fr-FR'))+'</span></div><p>'+familyEsc(n.text)+'</p>'+familyRenderItemActions('note',n.id,owner)+'</article>';}).join(''):familyEmpty('Aucune note pour l’instant. Le tableau attend son premier petit mot.');
+                familyChecks('familyAdultChoices',[]);familyChecks('familyChildChoices',[]);familyChecks('familyAssigneeChoices',[]);familyOptions($('familyNoteForm').elements.authorId,'papa');
+                $('familyNotes').innerHTML=data.familyNotes.length?data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);}).map(function(n){return '<article class="family-item"><div class="family-item-head"><strong>'+familyEsc(familyLabel(n.authorId))+'</strong><span class="family-meta">'+familyEsc(n.updatedAt?'Modifiée le '+new Date(n.updatedAt).toLocaleString('fr-FR'):'Publiée le '+new Date(n.createdAt).toLocaleString('fr-FR'))+'</span></div><p>'+familyEsc(n.text)+'</p>'+familyRenderItemActions('note',n.id,true)+'</article>';}).join(''):familyEmpty('Aucune note pour l’instant. Le tableau attend son premier petit mot.');
                 var typeLabels={depot:'Déposer',reprise:'Récupérer',trajet:'Accompagner / trajet',autre:'Autre'};
-                $('familyHandoffs').innerHTML=data.familyHandoffs.length?data.familyHandoffs.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);}).map(function(h){var hist=(h.history||[]).map(function(z){return '<div>'+familyEsc(new Date(z.at||'').toLocaleString('fr-FR'))+' · '+familyEsc(z.message||'Responsabilité mise à jour')+'</div>';}).join('');return '<article class="family-item '+(h.done?'family-done':'')+'"><div class="family-item-head"><strong>'+familyEsc(typeLabels[h.type]||'Trajet')+' · '+familyEsc(h.date)+' à '+familyEsc(h.time)+'</strong><span class="family-status">'+(h.done?'Terminé · ':'')+familyEsc(familyLabel(h.adultId))+' responsable</span></div><p>'+familyEsc(h.children.map(familyLabel).join(', ')||'Aucun enfant sélectionné')+' — '+familyEsc(h.place)+'</p>'+(hist?'<div class="family-history"><strong>Historique des changements</strong>'+hist+'</div>':'')+'<div class="family-actions"><button class="btn" type="button" data-family-action="edit-handoff" data-id="'+familyEsc(h.id)+'">Modifier</button><button class="btn" type="button" data-family-action="toggle-handoff" data-id="'+familyEsc(h.id)+'">'+(h.done?'Rouvrir':'Terminé')+'</button><button class="btn danger" type="button" data-family-action="delete-handoff" data-id="'+familyEsc(h.id)+'">Supprimer</button></div></article>';}).join(''):familyEmpty('Aucun passage prévu.');
-                $('familyTasks').innerHTML=data.familyTasks.length?data.familyTasks.slice().sort(function(a,b){return (a.status===b.status?a.due.localeCompare(b.due):a.status==='done'?1:-1);}).map(function(t){return '<article class="family-item '+(t.status==='done'?'family-done':'')+'"><div class="family-item-head"><strong>'+familyEsc(t.title)+'</strong><span class="family-status">'+(t.status==='done'?'Terminée':'À faire')+'</span></div>'+(t.description?'<p>'+familyEsc(t.description)+'</p>':'')+'<div class="family-meta">Assignée à '+familyEsc(t.assignees.map(familyLabel).join(', ')||'personne')+' · Échéance '+familyEsc(t.due)+' · Créée le '+familyEsc(t.createdAt?new Date(t.createdAt).toLocaleDateString('fr-FR'):'—')+'</div><div class="family-actions"><button class="btn" type="button" data-family-action="toggle-task" data-id="'+familyEsc(t.id)+'">'+(t.status==='done'?'Rouvrir':'Terminer')+'</button><button class="btn" type="button" data-family-action="edit-task" data-id="'+familyEsc(t.id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-task" data-id="'+familyEsc(t.id)+'">Supprimer</button></div></article>';}).join(''):familyEmpty('Rien à faire pour le moment. Ajoutez une tâche pour vous répartir le quotidien.');
-                renderOverview();
+                $('familyHandoffs').innerHTML=data.familyHandoffs.length?data.familyHandoffs.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);}).map(function(h){var hist=(h.history||[]).map(function(z){return '<div>'+familyEsc(new Date(z.at||'').toLocaleString('fr-FR'))+' · '+familyEsc(z.message||'Responsabilité mise à jour')+'</div>';}).join('');return '<article class="family-item"><div class="family-item-head"><strong>'+familyEsc(typeLabels[h.type]||'Trajet')+' · '+familyEsc(h.date)+' à '+familyEsc(h.time)+'</strong><span class="family-status">'+familyEsc(familyLabel(h.adultId))+' responsable</span></div><p>'+familyEsc(h.children.map(familyLabel).join(', ')||'Aucun enfant sélectionné')+' — '+familyEsc(h.place)+'</p>'+(hist?'<div class="family-history"><strong>Historique des changements</strong>'+hist+'</div>':'')+familyRenderItemActions('handoff',h.id,true)+'</article>';}).join(''):familyEmpty('Aucun passage prévu.');
+                $('familyTasks').innerHTML=data.familyTasks.length?data.familyTasks.slice().sort(function(a,b){return (a.status===b.status? a.due.localeCompare(b.due):a.status==='done'?1:-1);}).map(function(t){return '<article class="family-item '+(t.status==='done'?'family-done':'')+'"><div class="family-item-head"><strong>'+familyEsc(t.title)+'</strong><span class="family-status">'+(t.status==='done'?'Terminée':'À faire')+'</span></div>'+(t.description?'<p>'+familyEsc(t.description)+'</p>':'')+'<div class="family-meta">Assignée à '+familyEsc(t.assignees.map(familyLabel).join(', ')||'personne')+' · Échéance '+familyEsc(t.due)+' · Créée le '+familyEsc(t.createdAt?new Date(t.createdAt).toLocaleDateString('fr-FR'):'—')+'</div><div class="family-actions"><button class="btn" type="button" data-family-action="toggle-task" data-id="'+familyEsc(t.id)+'">'+(t.status==='done'?'Rouvrir':'Terminer')+'</button><button class="btn" type="button" data-family-action="edit-task" data-id="'+familyEsc(t.id)+'">Modifier</button><button class="btn danger" type="button" data-family-action="delete-task" data-id="'+familyEsc(t.id)+'">Supprimer</button></div></article>';}).join(''):familyEmpty('Rien à faire pour le moment. Ajoutez une tâche pour vous répartir le quotidien.');
             }
-            function familyFormReset(id,title,button){var f=$(id);f.reset();f.elements.id.value='';var b=f.querySelector('button[type=submit]');if(b)b.textContent=title;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=true;if(id==='familyHandoffForm'){familyOptions(f.elements.adult,data.familyCurrentId);f.elements.date.value=iso(currentRef());f.elements.type.value='trajet';familyChecks('familyChildChoices',[]);f.elements.place.required=false;}if(id==='familyTaskForm'){f.elements.due.value=iso(currentRef());familyChecks('familyAssigneeChoices',[]);}}
-            function familyEditForm(kind,id){var item=(kind==='note'?data.familyNotes:kind==='handoff'?data.familyHandoffs:data.familyTasks).find(function(x){return x.id===id;});if(!item)return;var f=$(kind==='note'?'familyNoteForm':kind==='handoff'?'familyHandoffForm':'familyTaskForm');f.elements.id.value=id;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=false;var submit=f.querySelector('button[type=submit]');submit.textContent='Enregistrer les modifications';if(kind==='note')f.elements.text.value=item.text;else if(kind==='task'){f.elements.title.value=item.title;f.elements.description.value=item.description;f.elements.due.value=item.due;familyChecks('familyAssigneeChoices',item.assignees);}else{familyOptions(f.elements.adult,item.adultId);f.elements.type.value=item.type;f.elements.date.value=item.date;f.elements.time.value=item.time;f.elements.place.value=item.place;f.elements.place.required=false;familyChecks('familyChildChoices',item.children);}f.scrollIntoView({behavior:'smooth',block:'center'});}
-            function familySubmit(e){var f=e.target,fd=new FormData(f),id=String(fd.get('id')||''),now=new Date().toISOString();                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text)return;var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){if(n.authorId!==data.familyCurrentId){alert('Seul le profil auteur peut modifier cette note.');return true;}n.text=text;n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:data.familyCurrentId,createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
-                if(f.id==='familyHandoffForm'){var children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(!children.length){alert('Sélectionnez au moins un enfant concerné.');return true;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=String(fd.get('adult')||''),date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyProfile(adultId)||!validISODate(date)||!time){alert('Vérifiez le responsable, la date et l’heure.');return true;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,done:false,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
+            function familyFormReset(id,title,button){var f=$(id);f.reset();f.elements.id.value='';var b=f.querySelector('button[type=submit]');if(b)b.textContent=title;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=true;if(id==='familyNoteForm'){familyOptions(f.elements.authorId,'papa');}if(id==='familyHandoffForm'){f.elements.date.value=iso(currentRef());f.elements.type.value='trajet';familyChecks('familyAdultChoices',[]);familyChecks('familyChildChoices',[]);}if(id==='familyTaskForm'){f.elements.due.value=iso(currentRef());familyChecks('familyAssigneeChoices',[]);}}
+            function familyEditForm(kind,id){var item=(kind==='note'?data.familyNotes:kind==='handoff'?data.familyHandoffs:data.familyTasks).find(function(x){return x.id===id;});if(!item)return;var f=$(kind==='note'?'familyNoteForm':kind==='handoff'?'familyHandoffForm':'familyTaskForm');f.elements.id.value=id;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=false;var submit=f.querySelector('button[type=submit]');submit.textContent='Enregistrer les modifications';if(kind==='note'){f.elements.text.value=item.text;familyOptions(f.elements.authorId,item.authorId||'papa');}else if(kind==='task'){f.elements.title.value=item.title;f.elements.description.value=item.description;f.elements.due.value=item.due;familyChecks('familyAssigneeChoices',item.assignees);}else{familyChecks('familyAdultChoices',[item.adultId]);f.elements.type.value=item.type;f.elements.date.value=item.date;f.elements.time.value=item.time;f.elements.place.value=item.place;familyChecks('familyChildChoices',item.children);}f.scrollIntoView({behavior:'smooth',block:'center'});}
+            function familySubmit(e){var f=e.target,fd=new FormData(f),id=String(fd.get('id')||''),now=new Date().toISOString();
+                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text)return;var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){n.text=text;n.authorId=familyFixedId(fd.get('authorId'));n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:familyFixedId(fd.get('authorId')),createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
+                if(f.id==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){alert('Cochez exactement un adulte responsable.');return true;}if(!children.length){alert('Cochez au moins une personne récupérée.');return true;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){alert('Vérifiez le responsable, la date, l’heure et le lieu.');return true;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
                 if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){alert('Saisissez un titre et une date d’échéance valide.');return true;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
-            function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='edit-note'&&0)return;if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&n.authorId===data.familyCurrentId&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='toggle-handoff'){var h=data.familyHandoffs.find(function(x){return x.id===id;});if(h){h.done=!h.done;save();renderFamily();renderOverview();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();}return;}}
+            function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='edit-note'&&0)return;if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();}return;}}
             function renderAll() {
                 setupMode();
                 $('todayStamp').textContent = shortDate(currentRef()) + ' · ' + activeYear();
-                renderFamily();
                 renderOverview();
                 renderMeals();
                 renderMealLibrary();
@@ -4049,6 +4041,7 @@
                 renderSavings();
                 renderSettings();
                 renderShopping();
+                renderFamily();
             }
             function showTab(name) {
                 document.querySelectorAll('.tab').forEach(function(t) {
@@ -4109,6 +4102,22 @@
                 save(); renderShopping(); return true;
             }
             function shoppingFormCategory(form) { return (form.querySelector('[name=category]').value || '').trim() || 'Autre'; }
+            function renderFamilyOverview(host) {
+                var card=node('section','card card-pad overview-family');
+                var head=node('div','card-title');head.appendChild(node('h3','','Organisation familiale'));
+                var jump=node('button','btn small','Ouvrir l’espace famille');jump.type='button';jump.dataset.homeTab='family';head.appendChild(jump);card.appendChild(head);
+                var columns=node('div','overview-family-grid');
+                var tasks=node('section','overview-family-column');tasks.appendChild(node('h4','','Tâches à réaliser'));
+                var todo=data.familyTasks.slice().sort(function(a,b){return (a.status===b.status? a.due.localeCompare(b.due):a.status==='done'?1:-1);});
+                if(todo.length){todo.forEach(function(t){var line=node('p',t.status==='done'?'is-complete':'');line.appendChild(node('strong','',t.title));line.appendChild(document.createTextNode(' · '+(t.status==='done'?'Terminée':'À faire')+' · '+(t.due?shortDate(parseDate(t.due)):'Sans échéance')+' · '+(t.assignees.map(familyLabel).join(', ')||'Personne assignée')));if(t.description)line.appendChild(node('small','overview-family-note',t.description));tasks.appendChild(line);});}else tasks.appendChild(node('p','overview-family-empty','Aucune tâche pour le moment.'));
+                var notes=node('section','overview-family-column');notes.appendChild(node('h4','','Notes'));
+                var noteList=data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);});
+                if(noteList.length)noteList.forEach(function(n){var line=node('p');line.appendChild(node('strong','',familyLabel(n.authorId)+ ' : '));line.appendChild(document.createTextNode(n.text));notes.appendChild(line);});else notes.appendChild(node('p','overview-family-empty','Aucune note partagée.'));
+                var pickups=node('section','overview-family-column');pickups.appendChild(node('h4','','Qui récupère qui, et quand'));
+                var handoffs=data.familyHandoffs.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);});
+                if(handoffs.length)handoffs.forEach(function(h){var line=node('p');line.appendChild(node('strong','',shortDate(parseDate(h.date))+(h.time?' · '+h.time:'')));line.appendChild(document.createTextNode(' — '+familyLabel(h.adultId)+' · '+({depot:'dépose',reprise:'récupère',trajet:'accompagne',autre:'trajet'}[h.type]||'trajet')+' '+(h.children.map(familyLabel).join(', ')||'personne non définie')+' · '+h.place));pickups.appendChild(line);});else pickups.appendChild(node('p','overview-family-empty','Aucun trajet planifié.'));
+                columns.appendChild(tasks);columns.appendChild(notes);columns.appendChild(pickups);card.appendChild(columns);host.appendChild(card);
+            }
             function renderOverview() {
                 var host = $('overviewContent');
                 host.textContent = '';
@@ -4161,10 +4170,9 @@
                     });
                     reminder.appendChild(upcomingList); plan.appendChild(reminder);
                 }
-                host.appendChild(todayCard);
-                appendFamilyOverview(host);
                 var wrap = node('div', 'grid overview-grid');
-                host.appendChild(wrap);
+                host.appendChild(todayCard);
+                renderFamilyOverview(host);
                 var mc = node('article', 'card card-pad overview-week');
                 var mt = node('div', 'card-title');
                 mt.appendChild(node('h3', '', 'Repas & rendez-vous de la semaine'));
@@ -4219,20 +4227,7 @@
                 });
                 budget.appendChild(metr);
                 wrap.appendChild(budget);
-            }
-            function overviewFixedOptions(filter){return familyPeople.filter(filter||function(){return true;}).map(function(person){return '<option value="'+familyEsc(person.id)+'">'+familyEsc(person.name)+'</option>';}).join('');}
-            function appendFamilyOverview(host){
-                var stack=node('div','overview-family-stack');host.appendChild(stack);
-                var taskCard=node('article','card card-pad overview-family-card'),taskHead=node('div','card-title');taskHead.appendChild(node('h3','','Tâches'));var taskList=node('div','family-overview-list');
-                var openTasks=data.familyTasks.filter(function(t){return t.status!=='done';}).slice().sort(function(a,b){return a.due.localeCompare(b.due);});
-                if(openTasks.length)openTasks.forEach(function(t){var row=node('div','family-overview-row'),check=document.createElement('input');check.type='checkbox';check.className='family-done-check';check.dataset.overviewComplete='task';check.dataset.id=t.id;check.setAttribute('aria-label','Marquer « '+t.title+' » comme terminée');row.appendChild(check);row.appendChild(node('strong','',t.title));row.appendChild(node('span','family-meta','Pour '+(t.assignees.map(familyLabel).join(', ')||'personne')+' · échéance '+(validISODate(t.due)?shortDate(parseDate(t.due)):(t.due||'—'))));if(t.description)row.appendChild(node('p','',t.description));taskList.appendChild(row);});else taskList.appendChild(node('p','family-empty','Aucune tâche à faire.'));
-                taskCard.appendChild(taskHead);taskCard.appendChild(taskList);stack.appendChild(taskCard);
-                var noteCard=node('article','card card-pad overview-family-card'),noteHead=node('div','card-title');noteHead.appendChild(node('h3','','Notes'));var noteList=node('div','family-overview-list'),notes=data.familyNotes.slice().sort(function(a,b){return (b.updatedAt||b.createdAt).localeCompare(a.updatedAt||a.createdAt);});
-                if(notes.length)notes.forEach(function(n){var row=node('div','family-overview-row');row.appendChild(node('strong','',familyLabel(n.authorId)));row.appendChild(node('p','',n.text));row.appendChild(node('span','family-meta',new Date(n.updatedAt||n.createdAt).toLocaleString('fr-FR')));noteList.appendChild(row);});else noteList.appendChild(node('p','family-empty','Aucune note pour l’instant.'));
-                noteCard.appendChild(noteHead);noteCard.appendChild(noteList);stack.appendChild(noteCard);
-                var pickupCard=node('article','card card-pad overview-family-card overview-pickups'),pickupHead=node('div','card-title');pickupHead.appendChild(node('h3','','Qui va chercher qui et quand ?'));var pickupList=node('div','family-overview-list'),pickups=data.familyHandoffs.filter(function(h){return h.type==='reprise'&&!h.done;}).slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);});
-                if(pickups.length)pickups.forEach(function(h){var row=node('div','family-overview-row pickup-row'),check=document.createElement('input'),d=parseDate(h.date),when=(d?shortDate(d):h.date)+(h.time?' · '+h.time:'');check.type='checkbox';check.className='family-done-check';check.dataset.overviewComplete='handoff';check.dataset.id=h.id;check.setAttribute('aria-label','Marquer le trajet de '+familyLabel(h.adultId)+' comme terminé');row.appendChild(check);row.appendChild(node('strong','',familyLabel(h.adultId)+' va chercher '+(h.children.map(familyLabel).join(', ')||'—')));row.appendChild(node('span','family-meta',when+(h.place?' · '+h.place:'')));pickupList.appendChild(row);});else pickupList.appendChild(node('p','family-empty','Aucun ramassage planifié.'));
-                pickupCard.appendChild(pickupHead);pickupCard.appendChild(pickupList);stack.appendChild(pickupCard);
+                host.appendChild(wrap);
             }
             function eventsForDate(date) {
                 return data.events.filter(function(e) {
@@ -4544,7 +4539,7 @@
                         chip.dataset.id = ev.id;
                         chip.setAttribute('aria-label', 'Modifier ' + ev.title + (ev.time ? ' à ' + ev.time : '') + ', ' + shortDate(d));
                         chip.appendChild(node('span', 'calendar-chip-dot'));
-                        chip.appendChild(node('span', 'calendar-chip-title', eventLabel(ev) + (ev.personId && familyProfile(ev.personId) ? ' · ' + familyLabel(ev.personId) : '')));
+                        chip.appendChild(node('span', 'calendar-chip-title', eventLabel(ev)));
                         if (ev.time) {
                             var time = node('time', '', ev.time);
                             time.setAttribute('datetime', ev.time);
@@ -4905,7 +4900,7 @@
                 }
                 return out;
             }
-            function makeEventRecord(id, date, time, title, notes, selected, personId) {
+            function makeEventRecord(id, date, time, title, notes, selected) {
                 var existing = id ? data.events.find(function(x) {
                         return x.id === id;
                     }) : null,
@@ -4920,7 +4915,6 @@
                         time: time,
                         title: title,
                         members: members,
-                        personId: familyPeople.some(function(person){return person.id===personId;}) ? personId : '',
                         notes: notes
                     });
                 delete event.person;
@@ -4933,7 +4927,6 @@
                 $('eventDeleteButton').hidden = true;
                 $('eventDeleteButton').dataset.id = '';
                 $('eventFormTitle').textContent = 'Ajouter un rendez-vous';
-                $('eventPerson').value = '';
                 setMemberChecks([]);
                 var d = currentRef();
                 $('eventDate').value = iso(d);
@@ -4948,7 +4941,6 @@
                 $('eventDate').value = e.date;
                 $('eventTime').value = e.time || '';
                 $('eventTitle').value = e.title;
-                $('eventPerson').value = familyPeople.some(function(person){return person.id===e.personId;}) ? e.personId : '';
                 $('eventRecurrence').value = e.recurrence || '';
                 $('eventRecurrence').disabled = !!e.seriesId;
                 $('eventDeleteButton').hidden = false;
@@ -5488,7 +5480,7 @@
                         checked = Array.prototype.slice.call(document.querySelectorAll('#eventMembers input[name=eventMember]:checked')).map(function(input) {
                             return input.value;
                         }),
-                        event = makeEventRecord(id, date, $('eventTime').value, title, $('eventNotes').value.trim(), checked, $('eventPerson').value),
+                        event = makeEventRecord(id, date, $('eventTime').value, title, $('eventNotes').value.trim(), checked),
                         recurrence = $('eventRecurrence').value;
                     if (id) {
                         data.events = data.events.map(function(x) {
@@ -6335,8 +6327,6 @@
             }
 
             document.addEventListener('change', function(e) {
-                if(e.target.matches('[data-overview-complete]')){var type=e.target.dataset.overviewComplete,id=e.target.dataset.id;if(type==='task'){var task=data.familyTasks.find(function(item){return item.id===id;});if(task)task.status=e.target.checked?'done':'open';}else if(type==='handoff'){var handoff=data.familyHandoffs.find(function(item){return item.id===id;});if(handoff)handoff.done=e.target.checked;}save();renderFamily();renderOverview();return;}
-                if(e.target.name==='familyCurrent'){data.familyCurrentId=e.target.value;save();renderFamily();renderOverview();return;}
                 if (e.target.id === 'financeYear') {
                     setMode(e.target.value);
                     return;
