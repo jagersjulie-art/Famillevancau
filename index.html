@@ -3329,13 +3329,13 @@
             <div class="section-head"><div><p class="eyebrow">Coordination du quotidien</p><h2 id="familyTitle">Espace famille</h2><p>Tâches, notes partagées et organisation des trajets — enregistrées sur cet appareil.</p></div></div>
             <aside class="family-roster card card-pad" aria-label="Personnes de la famille"><strong>Personnes</strong><div class="family-checks"><span class="family-check">Papa</span><span class="family-check">Maman</span><span class="family-check">Olivia</span><span class="family-check">Achille</span></div><p class="hint">La liste est fixe. Cochez les personnes concernées dans les tâches et les trajets.</p></aside>
             <section class="family-section card card-pad" aria-labelledby="familyNotesTitle"><div class="card-title"><div><h3 id="familyNotesTitle">Tableau partagé</h3><p class="hint">Petits mots visibles par toute la famille.</p></div></div><div id="familyNotes" class="family-list" aria-live="polite"></div>
-              <form id="familyNoteForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Qui écrit ?</span><select name="authorId" required></select></label><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" required rows="3" placeholder="Laisser un mot à la famille…"></textarea></label><button class="btn primary" type="submit">Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></form>
+              <form id="familyNoteForm" class="family-form" novalidate><input type="hidden" name="id"><label class="field"><span>Qui écrit ?</span><select name="authorId" required></select></label><label class="field"><span>Votre note</span><textarea name="text" maxlength="500" required rows="3" placeholder="Laisser un mot à la famille…"></textarea></label><button class="btn primary" type="submit">Publier la note</button><button class="btn" type="button" data-family-action="cancel-note" hidden>Annuler</button></form>
             </section>
             <section class="family-section card card-pad" aria-labelledby="familyHandoffsTitle"><div class="card-title"><div><h3 id="familyHandoffsTitle">Passages & trajets</h3><p class="hint">Qui accompagne les enfants, quand et où.</p></div></div><div id="familyHandoffs" class="family-list" aria-live="polite"></div>
-              <form id="familyHandoffForm" class="family-form"><input type="hidden" name="id"><fieldset class="family-children"><legend>Adulte qui accompagne (une personne)</legend><div id="familyAdultChoices" class="family-checks"></div></fieldset><fieldset class="family-children"><legend>Qui est récupéré·e ?</legend><div id="familyChildChoices" class="family-checks"></div></fieldset><label class="field"><span>Type de trajet</span><select name="type" required><option value="depot">Déposer</option><option value="reprise">Récupérer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Date</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu</span><input name="place" maxlength="120" required placeholder="Lieu du rendez-vous"></label><button class="btn primary" type="submit">Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></form>
+              <form id="familyHandoffForm" class="family-form" novalidate><input type="hidden" name="id"><fieldset class="family-children"><legend>Adulte qui accompagne (une personne)</legend><div id="familyAdultChoices" class="family-checks"></div></fieldset><fieldset class="family-children"><legend>Qui est récupéré·e ?</legend><div id="familyChildChoices" class="family-checks"></div></fieldset><label class="field"><span>Type de trajet</span><select name="type" required><option value="depot">Déposer</option><option value="reprise">Récupérer</option><option value="trajet">Accompagner / trajet</option><option value="autre">Autre</option></select></label><label class="field"><span>Date</span><input name="date" type="date" required></label><label class="field"><span>Heure</span><input name="time" type="time" required></label><label class="field"><span>Lieu</span><input name="place" maxlength="120" required placeholder="Lieu du rendez-vous"></label><button class="btn primary" type="submit">Enregistrer le trajet</button><button class="btn" type="button" data-family-action="cancel-handoff" hidden>Annuler</button></form>
             </section>
             <section class="family-section card card-pad" aria-labelledby="familyTasksTitle"><div class="card-title"><div><h3 id="familyTasksTitle">Tâches partagées</h3><p class="hint">À répartir, suivre puis cocher.</p></div></div><div id="familyTasks" class="family-list" aria-live="polite"></div>
-              <form id="familyTaskForm" class="family-form"><input type="hidden" name="id"><label class="field"><span>Titre</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles (facultatif)"></textarea></label><fieldset class="family-children"><legend>Personnes assignées</legend><div id="familyAssigneeChoices" class="family-checks"></div></fieldset><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><button class="btn primary" type="submit">Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></form>
+              <form id="familyTaskForm" class="family-form" novalidate><input type="hidden" name="id"><label class="field"><span>Titre</span><input name="title" maxlength="100" required placeholder="Ex. Préparer le sac de sport"></label><label class="field"><span>Description</span><textarea name="description" maxlength="500" rows="2" placeholder="Détails utiles (facultatif)"></textarea></label><fieldset class="family-children"><legend>Personnes assignées</legend><div id="familyAssigneeChoices" class="family-checks"></div></fieldset><label class="field"><span>À faire avant le</span><input name="due" type="date" required></label><button class="btn primary" type="submit">Ajouter la tâche</button><button class="btn" type="button" data-family-action="cancel-task" hidden>Annuler</button></form>
             </section>
             <p id="familyStorageStatus" class="hint" role="status" aria-live="polite">Données enregistrées localement.</p>
         </section>
@@ -4030,9 +4030,10 @@
             function familyFormReset(id,title,button){var f=$(id);f.reset();f.elements.id.value='';var b=f.querySelector('button[type=submit]');if(b)b.textContent=title;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=true;if(id==='familyNoteForm'){familyOptions(f.elements.authorId,'papa');}if(id==='familyHandoffForm'){f.elements.date.value=iso(currentRef());f.elements.type.value='trajet';familyChecks('familyAdultChoices',[]);familyChecks('familyChildChoices',[]);}if(id==='familyTaskForm'){f.elements.due.value=iso(currentRef());familyChecks('familyAssigneeChoices',[]);}}
             function familyEditForm(kind,id){var item=(kind==='note'?data.familyNotes:kind==='handoff'?data.familyHandoffs:data.familyTasks).find(function(x){return x.id===id;});if(!item)return;var f=$(kind==='note'?'familyNoteForm':kind==='handoff'?'familyHandoffForm':'familyTaskForm');f.elements.id.value=id;var cancel=f.querySelector('[data-family-action^="cancel-"]');if(cancel)cancel.hidden=false;var submit=f.querySelector('button[type=submit]');submit.textContent='Enregistrer les modifications';if(kind==='note'){f.elements.text.value=item.text;familyOptions(f.elements.authorId,item.authorId||'papa');}else if(kind==='task'){f.elements.title.value=item.title;f.elements.description.value=item.description;f.elements.due.value=item.due;familyChecks('familyAssigneeChoices',item.assignees);}else{familyChecks('familyAdultChoices',[item.adultId]);f.elements.type.value=item.type;f.elements.date.value=item.date;f.elements.time.value=item.time;f.elements.place.value=item.place;familyChecks('familyChildChoices',item.children);}f.scrollIntoView({behavior:'smooth',block:'center'});}
             function familySubmit(e){var f=e.target,fd=new FormData(f),id=String(fd.get('id')||''),now=new Date().toISOString();
-                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text)return;var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){n.text=text;n.authorId=familyFixedId(fd.get('authorId'));n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:familyFixedId(fd.get('authorId')),createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
-                if(f.id==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){alert('Cochez exactement un adulte responsable.');return true;}if(!children.length){alert('Cochez au moins une personne récupérée.');return true;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){alert('Vérifiez le responsable, la date, l’heure et le lieu.');return true;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
-                if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){alert('Saisissez un titre et une date d’échéance valide.');return true;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
+                if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text){setToast('Écrivez une note avant de la publier.');return false;}var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){n.text=text;n.authorId=familyFixedId(fd.get('authorId'));n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:familyFixedId(fd.get('authorId')),createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
+                if(f.id==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){setToast('Cochez exactement un adulte responsable.');return false;}if(!children.length){setToast('Cochez au moins une personne récupérée.');return false;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){setToast('Vérifiez le responsable, la date, l’heure et le lieu.');return false;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
+                if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){setToast('Saisissez un titre et une date d’échéance valide.');return false;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
+            function familySaveAttempt(form,source){if(!form||form.dataset.saveBusy==='1')return false;form.dataset.saveBusy='1';var ok=false;try{if(window.__diagLog)window.__diagLog('Clic/envoi du formulaire Famille',form.id+' · '+source);ok=familySubmit({target:form})===true;if(ok){renderOverview();setToast(form.id==='familyNoteForm'?'Note enregistrée.':form.id==='familyHandoffForm'?'Trajet enregistré.':'Tâche enregistrée.');if(window.__diagLog)window.__diagLog('Enregistrement Famille réussi',form.id);}else if(window.__diagLog)window.__diagLog('Enregistrement Famille non effectué',form.id+' · vérification des champs');}catch(err){if(window.__diagLog)window.__diagLog('Erreur lors de l’enregistrement Famille',err&&err.message||'erreur inconnue');console.error('Enregistrement Famille impossible',err);setToast('Enregistrement impossible. Vérifiez les champs et réessayez.');}finally{form.dataset.saveBusy='0';}return ok;}
             function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();renderOverview();}return;}}
             function renderAll() {
                 setupMode();
@@ -5356,6 +5357,24 @@
                     return;
                 }
             }
+            // Les sauvegardes sont déclenchées au clic (et au submit clavier), sans dépendre de la navigation native du formulaire.
+            document.addEventListener('click', function(e) {
+                var clicked=e.target&&e.target.closest?e.target.closest('button,input[type="button"],input[type="submit"],.tab,[data-home-tab],[data-fview],[data-family-action],[data-faction],[data-action]'):null;
+                if(clicked&&window.__diagLog){var clickAction=clicked.dataset.familyAction||clicked.dataset.faction||clicked.dataset.action||clicked.dataset.homeTab||clicked.dataset.fview||clicked.dataset.tab||clicked.id||'';window.__diagLog('Clic détecté',clickAction+' · '+String(clicked.textContent||clicked.value||'').trim().slice(0,100));}
+                var button=e.target&&e.target.closest?e.target.closest('button[type="submit"],input[type="submit"]'):null;
+                if(!button)return;
+                var form=button.form||button.closest('form');
+                if(!form)return;
+                if(/^family(Note|Handoff|Task)Form$/.test(form.id)){
+                    e.preventDefault();
+                    if(window.__diagLog)window.__diagLog('Clic sur Enregistrer',form.id+' · '+(button.textContent||button.value||'bouton').trim());
+                    familySaveAttempt(form,'clic');
+                }else if(form.id==='financeTxForm'){
+                    e.preventDefault();
+                    if(window.__diagLog)window.__diagLog('Clic sur Enregistrer','financeTxForm · '+(button.textContent||button.value||'bouton').trim());
+                    submitFinanceTransaction({preventDefault:function(){}},form,'clic');
+                }
+            },true);
             // Delegation évite les handlers fragiles sur chaque élément.
             document.addEventListener('keydown', function(e) {
                 var cell = e.target.closest('.calendar-day[data-action=\"calendar-add\"]');
@@ -5405,12 +5424,7 @@
             document.addEventListener('submit', function(e) {
                 if(e.target && /^family(Note|Handoff|Task)Form$/.test(e.target.id)){
                     e.preventDefault();
-                    try { familySubmit(e); renderOverview(); }
-                    catch(err) {
-                        if(window.__diagLog) window.__diagLog('Erreur lors de l’enregistrement Famille', err && err.message || 'erreur inconnue');
-                        console.error('Enregistrement Famille impossible', err);
-                        setToast('Enregistrement impossible. Vérifiez les champs et réessayez.');
-                    }
+                    familySaveAttempt(e.target,'submit clavier/navigateur');
                     return;
                 }
                 if (e.target.id === 'shoppingQuickForm') {
@@ -5919,7 +5933,7 @@
                 var editing = data.transactions.find(function(t) {
                     return t.id === editingTx;
                 });
-                return '<section class="card finance-card"><h3>Ajouter / modifier une transaction</h3><form id="financeTxForm"><input type="hidden" name="id" value="' + (editing ? financeEsc(editing.id) : '') + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input required name="date" type="date" value="' + (editing ? editing.date : activeYear() + '-' + pad(financeMonth + 1) + '-01') + '"></div><div class="field"><label>Type</label><select name="type">' + typeOpts + '</select></div><div class="field"><label>Grande catégorie</label><select name="category">' + categoryOpts + '</select></div><div class="field"><label>Petite catégorie</label><select name="subcategory">' + subOpts + '</select></div><div class="field"><label>Compte</label><input name="account" list="financeAccounts" value="' + (editing ? financeEsc(editing.account) : 'Compte à vue') + '" required><datalist id="financeAccounts">' + accounts.map(function(a) {
+                return '<section class="card finance-card"><h3>Ajouter / modifier une transaction</h3><form id="financeTxForm" novalidate><input type="hidden" name="id" value="' + (editing ? financeEsc(editing.id) : '') + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input required name="date" type="date" value="' + (editing ? editing.date : activeYear() + '-' + pad(financeMonth + 1) + '-01') + '"></div><div class="field"><label>Type</label><select name="type">' + typeOpts + '</select></div><div class="field"><label>Grande catégorie</label><select name="category">' + categoryOpts + '</select></div><div class="field"><label>Petite catégorie</label><select name="subcategory">' + subOpts + '</select></div><div class="field"><label>Compte</label><input name="account" list="financeAccounts" value="' + (editing ? financeEsc(editing.account) : 'Compte à vue') + '" required><datalist id="financeAccounts">' + accounts.map(function(a) {
                     return '<option value="' + financeEsc(a) + '">';
                 }).join('') + '</datalist></div><div class="field"><label>Montant (€)</label><input name="amount" type="number" min="0.01" step="0.01" required value="' + (editing ? editing.amount : '') + '"></div><div class="field finance-wide"><label>Libellé</label><input name="label" maxlength="120" required value="' + (editing ? financeEsc(editing.label) : '') + '" placeholder="Ex. Salaire Marc, courses…"></div></div><div class="form-actions"><button type="submit" class="btn primary">' + (editing ? 'Enregistrer les modifications' : 'Ajouter la transaction') + '</button>' + (editing ? '<button type="button" class="btn" data-faction="cancel-edit">Annuler</button>' : '') + '</div></form></section><section class="card finance-card"><h3>Historique des transactions · ' + months[financeMonth] + '</h3><div class="finance-filters">' + financeSelect('filterCat', 'Catégorie', [{
                     value: '',
@@ -6055,13 +6069,16 @@
                     }).join('') + '</div><form class="subcategory-add" data-category="' + financeEsc(c.name) + '"><input name="name" required maxlength="60" placeholder="Nouvelle sous-catégorie"><button class="btn small">＋ Ajouter</button></form></article>';
                 }).join('') + '</section>';
             }
-            function submitFinanceTransaction(e, f) {
+            function submitFinanceTransaction(e, f, source) {
                 // The first operation is always cancellation of the browser's default form navigation.
                 try { e.preventDefault(); } catch (preventError) {
                     try { if (window.__diagLog) window.__diagLog('Impossible d’annuler la navigation du formulaire', preventError); } catch (ignored) {}
                 }
+                if(f.dataset.saveBusy==='1')return false;
+                f.dataset.saveBusy='1';
                 var saved = false;
                 try {
+                    if(window.__diagLog)window.__diagLog('Tentative de sauvegarde transaction',source||'submit clavier/navigateur');
                     var fd = new FormData(f),
                         date = String(fd.get('date') || ''),
                         type = String(fd.get('type') || ''),
@@ -6069,25 +6086,30 @@
                         cat = String(fd.get('category') || ''),
                         sub = String(fd.get('subcategory') || '');
                     if (!validISODate(date)) {
+                        f.dataset.saveBusy='0';
                         if (window.__diagLog) window.__diagLog('Validation transaction échouée', 'date invalide: ' + date);
-                        alert('Saisissez une date réelle au format jj/mm/aaaa.');
+                        setToast('Saisissez une date réelle au format jj/mm/aaaa.');
                         return;
                     }
                     if (date.slice(0, 4) !== String(activeYear())) {
+                        f.dataset.saveBusy='0';
                         if (window.__diagLog) window.__diagLog('Validation transaction échouée', 'date hors de l’année active: ' + date);
-                        alert('La date doit appartenir à l’année ' + activeYear() + '.');
+                        setToast('La date doit appartenir à l’année ' + activeYear() + '.');
                         return;
                     }
                     if (!Number.isFinite(amount) || amount <= 0) {
+                        f.dataset.saveBusy='0';
                         if (window.__diagLog) window.__diagLog('Validation transaction échouée', 'montant invalide: ' + String(fd.get('amount')));
-                        alert('Saisissez un montant positif.');
+                        setToast('Saisissez un montant positif.');
                         return;
                     }
                     var selectedCategory = financeCats().find(function(c) {
                         return c.name === cat;
                     });
                     if (!selectedCategory || selectedCategory.type !== type || selectedCategory.subs.indexOf(sub) < 0) {
-                        alert('Vérifiez le type, la catégorie et la sous-catégorie de la transaction.');
+                        f.dataset.saveBusy='0';
+                        if(window.__diagLog)window.__diagLog('Validation transaction échouée','catégorie/sous-catégorie invalide');
+                        setToast('Vérifiez le type, la catégorie et la sous-catégorie de la transaction.');
                         return;
                     }
                     var rec = {
@@ -6102,8 +6124,9 @@
                         account: String(fd.get('account') || '').trim() || 'Compte à vue'
                     };
                     if (!rec.label) {
+                        f.dataset.saveBusy='0';
                         if (window.__diagLog) window.__diagLog('Validation transaction échouée', 'libellé vide');
-                        alert('Saisissez un libellé pour la transaction.');
+                        setToast('Saisissez un libellé pour la transaction.');
                         return;
                     }
                     if (window.__diagLog) window.__diagLog('Validation transaction réussie', 'date, montant et libellé valides');
@@ -6129,7 +6152,11 @@
                     renderOverview();
                     showTab('finance');
                     setToast('Transaction enregistrée.');
+                    if(window.__diagLog)window.__diagLog('Enregistrement transaction réussi',rec.label+' · '+rec.amount+' €');
+                    f.dataset.saveBusy='0';
                 } catch (err) {
+                    try{f.dataset.saveBusy='0';}catch(ignoreBusy){}
+                    if(window.__diagLog)window.__diagLog('Enregistrement transaction échoué',err&&err.message||String(err));
                     // A synchronous storage failure must not leave the form in an inconsistent page state.
                     financeView = 'transactions';
                     try {
