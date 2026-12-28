@@ -7,18 +7,18 @@
     <title>Maison commune — Organiseur familial</title>
 <style>
     :root {
-        --ink: #21352c;
-        --muted: #718077;
-        --paper: #f5f2e9;
-        --card: #fffdf8;
-        --line: #e5e1d6;
-        --green: #275d49;
-        --green2: #dfece3;
-        --orange: #c76d43;
-        --orange-pale: #f8e9dc;
+        --ink: #26392d;
+        --muted: #59685c;
+        --paper: #f6f4e8;
+        --card: #fffdf7;
+        --line: #e2dfce;
+        --green: #315f43;
+        --green2: #e1ecd9;
+        --orange: #a94f2b;
+        --orange-pale: #f8ead7;
         --red: #b42318;
-        --gold: #e7bd63;
-        --shadow: 0 12px 34px rgba(36, 55, 43, .07);
+        --gold: #e4bd50;
+        --shadow: 0 12px 34px rgba(50, 66, 40, .08);
         --serif: Georgia, 'Times New Roman', serif;
         --sans: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Helvetica Neue', sans-serif
     }
@@ -45,7 +45,7 @@
     }
 
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-        outline: 3px solid #e7bd63;
+        outline: 3px solid #9b7410;
         outline-offset:2px
     }
 
@@ -2894,7 +2894,64 @@
     @media (max-width:760px) { .shopping-layout { grid-template-columns:1fr } .shopping-catalog-list { grid-template-columns:1fr 1fr } }
     @media (max-width:440px) { .shopping-form-fields { grid-template-columns:1fr } .shopping-form-fields .btn { grid-column:auto; width:100% } .shopping-catalog-list { grid-template-columns:1fr } .shopping-intro { align-items:flex-start } }
 
-    </style>
+    
+    /* Jardin ensoleillé — finition et ergonomie transversales */
+    :root { color-scheme: light; }
+    .card, .mode-pill, .month-toolbar select { background-color: var(--card); }
+    .tab.active, .btn.primary { background-color: var(--green); border-color: var(--green); }
+    .tab.active { box-shadow: 0 5px 14px rgba(49,95,67,.18); }
+    .eyebrow { color: #98502b; }
+    .mini-day, .metric, .envelope-stats, .budget-status { background-color: #f0efdf; }
+    .overview-today { border-top: 4px solid #e4bd50; background: linear-gradient(120deg,#fffdf7 0%,#f8f5e8 100%); }
+    .overview-today-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+    .overview-today h3 { margin:0; font:500 1.45rem var(--serif); }
+    .overview-today-date { color:var(--muted); margin:3px 0 0; }
+    .home-shortcuts { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 4px; }
+    .home-shortcut { border:1px solid #d9dfce; color:var(--green); background:#f2f5e9; border-radius:999px; padding:9px 14px; min-height:44px; font-weight:750; }
+    .home-shortcut:hover { background:#e7efd9; border-color:#9eae8f; }
+    .today-plan { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+    .today-plan-block { padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.7); border:1px solid var(--line); min-width:0; }
+    .today-plan-block h4 { margin:0 0 6px; color:var(--green); font-size:.85rem; letter-spacing:.04em; text-transform:uppercase; }
+    .today-plan-block p { margin:0; overflow-wrap:anywhere; }
+    .today-plan-block .btn { margin-top:8px; }
+    .upcoming-list { display:grid; gap:7px; margin-top:8px; }
+    .upcoming-item { display:flex; align-items:flex-start; gap:9px; width:100%; border:0; border-top:1px solid var(--line); background:transparent; text-align:left; color:var(--ink); padding:9px 0 2px; }
+    .upcoming-item time { flex:none; color:var(--green); font-weight:750; min-width:88px; }
+    .upcoming-empty { color:var(--muted); font-size:.9rem; }
+    .transaction-search { max-width:260px; }
+    .transaction-search input { min-height:44px; border:1px solid var(--line); border-radius:10px; background:#fff; padding:10px 12px; color:var(--ink); width:100%; }
+    .search-status { align-self:end; color:var(--muted); font-size:.82rem; padding-bottom:10px; }
+    .envelope-form { border-color:var(--line); }
+    .envelope-form > .btn { width:auto; }
+    .finance-envelope-carry { align-items:flex-start; }
+    .finance-envelope-carry .hint[role="group"] { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    button, .btn, .tab, .home-shortcut { -webkit-tap-highlight-color:transparent; }
+    @media (max-width:650px) {
+      .shell { padding:16px 14px 36px; }
+      .hero { padding:24px 0 18px; align-items:flex-start; flex-direction:column; }
+      .hero h1 { font-size:clamp(2rem,10vw,2.8rem); }
+      .date-stamp { padding:0; }
+      .tabs { position:sticky; top:0; z-index:20; margin:0 -14px; padding:7px 14px 10px; background:rgba(246,244,232,.96); backdrop-filter:blur(12px); }
+      .tab { min-height:44px; padding:9px 13px; }
+      .pane { padding-top:19px; }
+      .section-head h2 { font-size:1.7rem; }
+      .card-pad { padding:16px; }
+      .today-plan { grid-template-columns:1fr; }
+      .home-shortcut { flex:1 1 calc(50% - 8px); }
+      .finance-top, .month-toolbar { align-items:flex-start; flex-wrap:wrap; }
+      .finance-filters { grid-template-columns:1fr !important; }
+      .transaction-search { max-width:none; }
+      .finance-table-wrap { -webkit-overflow-scrolling:touch; }
+      .envelope-entry { grid-template-columns:minmax(0,1fr) auto; }
+      .envelope-entry .btn { grid-row:2; }
+      .envelope-entry .btn.danger { grid-column:2; }
+      .envelope-head { align-items:flex-start; flex-direction:column; }
+      .form-actions { flex-wrap:wrap; }
+      .form-actions .btn { flex:1 1 auto; }
+    }
+    @media (prefers-reduced-motion:reduce) { .pane { animation:none; } *,*::before,*::after { scroll-behavior:auto !important; } }
+
+</style>
 </head>
 <body>
     <div id="errorBanner" class="error-banner" role="alert"></div>
@@ -3845,7 +3902,57 @@
             function renderOverview() {
                 var host = $('overviewContent');
                 host.textContent = '';
+                var refDay = currentRef(), todayKey = iso(refDay), todayCard = node('article', 'card card-pad overview-today');
+                var todayHead = node('div', 'overview-today-head'), todayTitle = node('div');
+                todayTitle.appendChild(node('h3', '', 'Aujourd’hui, à la maison'));
+                todayTitle.appendChild(node('p', 'overview-today-date', shortDate(refDay)));
+                todayHead.appendChild(todayTitle);
+                todayCard.appendChild(todayHead);
+                var shortcuts = node('div', 'home-shortcuts');
+                [['Repas', 'meals'], ['Agenda', 'agenda'], ['Courses', 'shopping'], ['Budget', 'finance']].forEach(function(item) {
+                    var shortcut = node('button', 'home-shortcut', item[0]);
+                    shortcut.type = 'button'; shortcut.dataset.homeTab = item[1];
+                    shortcuts.appendChild(shortcut);
+                });
+                todayCard.appendChild(shortcuts);
+                var plan = node('div', 'today-plan'), todayEventsBlock = node('section', 'today-plan-block'), mealBlock = node('section', 'today-plan-block');
+                todayEventsBlock.appendChild(node('h4', '', 'Rendez-vous du jour'));
+                var todaysEvents = eventsForDate(todayKey);
+                if (todaysEvents.length) todaysEvents.forEach(function(ev) {
+                    var line = node('p');
+                    line.appendChild(node('span', '', (ev.time ? ev.time + ' · ' : '') + (ev.recurrence ? '🔁 ' : '') + ev.title));
+                    line.appendChild(node('span', 'member-name', ' · ' + memberLabel(ev)));
+                    todayEventsBlock.appendChild(line);
+                }); else todayEventsBlock.appendChild(node('p', 'upcoming-empty', 'Rien de prévu pour le moment.'));
+                var addEvent = node('button', 'btn small', '＋ Ajouter un rendez-vous');
+                addEvent.type = 'button'; addEvent.dataset.action = 'overview-event-add'; addEvent.dataset.date = todayKey;
+                todayEventsBlock.appendChild(addEvent);
+                mealBlock.appendChild(node('h4', '', 'Repas du jour'));
+                mealBlock.appendChild(node('p', '', data.meals[todayKey] || 'À définir'));
+                var editMeal = node('button', 'btn small', data.meals[todayKey] ? 'Modifier le repas' : '＋ Ajouter un repas');
+                editMeal.type = 'button'; editMeal.dataset.action = 'overview-meal-edit'; editMeal.dataset.date = todayKey;
+                mealBlock.appendChild(editMeal);
+                plan.appendChild(todayEventsBlock); plan.appendChild(mealBlock); todayCard.appendChild(plan);
+                var upcoming = [], until = new Date(refDay); until.setDate(until.getDate() + 7);
+                for (var dayOffset = 1; dayOffset <= 7; dayOffset++) {
+                    var due = new Date(refDay); due.setDate(due.getDate() + dayOffset);
+                    eventsForDate(iso(due)).forEach(function(ev) { upcoming.push({ date:due, event:ev }); });
+                }
+                if (upcoming.length) {
+                    var reminder = node('section', 'today-plan-block');
+                    reminder.appendChild(node('h4', '', 'À venir · 7 prochains jours'));
+                    var upcomingList = node('div', 'upcoming-list');
+                    upcoming.slice(0, 5).forEach(function(item) {
+                        var link = node('button', 'upcoming-item'), time = node('time', '', shortDate(item.date));
+                        time.dateTime = iso(item.date); link.appendChild(time);
+                        link.appendChild(node('span', '', (item.event.time ? item.event.time + ' · ' : '') + (item.event.recurrence ? '🔁 ' : '') + item.event.title));
+                        link.type = 'button'; link.dataset.action = 'event-edit'; link.dataset.id = item.event.id;
+                        upcomingList.appendChild(link);
+                    });
+                    reminder.appendChild(upcomingList); plan.appendChild(reminder);
+                }
                 var wrap = node('div', 'grid overview-grid');
+                host.appendChild(todayCard);
                 var mc = node('article', 'card card-pad overview-week');
                 var mt = node('div', 'card-title');
                 mt.appendChild(node('h3', '', 'Repas & rendez-vous de la semaine'));
@@ -5018,6 +5125,11 @@
                     renderFinance();
                     return;
                 }
+                var homeTab = e.target.closest('[data-home-tab]');
+                if (homeTab) {
+                    showTab(homeTab.dataset.homeTab);
+                    return;
+                }
                 var tab = e.target.closest('.tab');
                 if (tab) {
                     showTab(tab.dataset.tab);
@@ -5253,7 +5365,6 @@
             });
             var financeView = 'dashboard',
                 carryEnvelopePromptOpen = false,
-                envelopeAmountFormOpen = '',
                 editingTx = '',
                 financeCategoryFilter = '',
                 financeAccountFilter = 'Tous les comptes',
@@ -5433,6 +5544,20 @@
                     window.__diagLog('Rendu du formulaire transaction', renderedTxForm ? 'financeTxForm présent; bouton type=submit=' + !!renderedTxButton : 'financeTxForm absent après rendu');
                 }
             }
+            document.addEventListener('input', function(e) {
+                if (e.target.id !== 'transactionSearch') return;
+                var query = e.target.value.trim().toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                var rows = Array.prototype.slice.call(document.querySelectorAll('#financeApp .finance-table tbody tr'));
+                var shown = 0;
+                rows.forEach(function(row) {
+                    var text = row.textContent.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    var match = !query || text.indexOf(query) !== -1;
+                    row.hidden = !match;
+                    if (match) shown++;
+                });
+                var status = document.getElementById('transactionSearchStatus');
+                if (status) status.textContent = query ? shown + (shown === 1 ? ' résultat' : ' résultats') : '';
+            });
             function renderFinanceDashboard(mk, d) {
                 var cats = financeCats(),
                     sum = '<div class="summary-cards finance-kpis">' + [['Revenus', d.income], ['Dépenses fixes', d.fixed], ['Dépenses variables', d.variable], ['Économies', d.savings], ['Reste', d.balance]].map(function(x) {
@@ -5529,9 +5654,9 @@
                         value: a,
                         label: a
                     };
-                })), financeAccountFilter) + '<label class="field"><span>Mois</span><select id="filterMonth">' + months.map(function(m, i) {
+                })), financeAccountFilter) + '<label class="field transaction-search"><span>Rechercher dans les résultats</span><input id="transactionSearch" type="search" placeholder="Libellé, catégorie, compte…" autocomplete="off" aria-label="Rechercher une transaction affichée"></label><label class="field"><span>Mois</span><select id="filterMonth">' + months.map(function(m, i) {
                     return '<option value="' + i + '" ' + (i === financeMonth ? 'selected' : '') + '>' + m + '</option>';
-                }).join('') + '</select></label></div>' + (tx.length ? '<div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>Date</th><th>Libellé / catégorie</th><th>Compte</th><th>Montant</th><th></th></tr></thead><tbody>' + tx.map(function(t) {
+                }).join('') + '</select></label><span id="transactionSearchStatus" class="search-status" role="status" aria-live="polite"></span></div>' + (tx.length ? '<div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>Date</th><th>Libellé / catégorie</th><th>Compte</th><th>Montant</th><th></th></tr></thead><tbody>' + tx.map(function(t) {
                     return '<tr><td>' + t.date + '</td><td><b>' + financeEsc(t.label) + '</b><small>' + financeEsc(t.category) + ' · ' + financeEsc(t.subcategory) + '</small></td><td>' + financeEsc(t.account) + '</td><td class="amount ' + (t.type === 'revenu' ? 'income' : t.type === 'economie' ? '' : 'expense') + '">' + (t.type === 'revenu' ? '+' : '−') + money(t.amount) + '</td><td><button class="btn small" data-faction="edit-tx" data-id="' + financeEsc(t.id) + '">Modifier</button> <button class="btn small danger" data-faction="delete-tx" data-id="' + financeEsc(t.id) + '">Supprimer</button></td></tr>';
                 }).join('') + '</tbody></table></div>' : '<p class="no-data">Aucune transaction selon ces critères.</p>') + '</section>';
             }
@@ -5633,7 +5758,7 @@
                         linkedSpent = linked.spent,
                         linkedAllocations = linked.allocations,
                         outs = manualOuts + linkedSpent;
-                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées manuelles <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Allocations liées <b>+' + money(linkedAllocations) + '</b></span><span>Dépenses liées <b>−' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins + linkedAllocations - outs) + '</strong></div><button type="button" class="btn primary envelope-quick-add" data-faction="toggle-envelope-amount" data-env="' + financeEsc(e.id) + '" aria-expanded="' + (envelopeAmountFormOpen === e.id) + '">＋ Ajouter un montant</button>' + (envelopeAmountFormOpen === e.id ? '<form class="envelope-amount-form" data-envelope="' + financeEsc(e.id) + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(today) + '"></div><div class="field"><label>Montant (€)</label><input type="number" name="amount" min="0.01" step="0.01" required placeholder="0,00"></div><div class="field finance-wide"><label>Note (facultatif)</label><input name="note" maxlength="120" placeholder="Ex. Solde déjà épargné"></div></div><div class="form-actions"><button class="btn primary" type="submit">Ajouter à cette enveloppe</button><button class="btn" type="button" data-faction="close-envelope-amount">Annuler</button></div></form>' : '') + '<form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
+                    return '<article class="card finance-card envelope-card"><div class="envelope-head"><h3>' + financeEsc(e.name) + '</h3><label><input type="checkbox" data-envelope-transfer="' + e.id + '" ' + (e.transferred ? 'checked' : '') + '> Transféré sur compte d’épargne</label></div><div class="envelope-stats"><span>Entrées manuelles <b>' + money(ins) + '</b></span><span>Sorties manuelles <b>' + money(manualOuts) + '</b></span><span>Allocations liées <b>+' + money(linkedAllocations) + '</b></span><span>Dépenses liées <b>−' + money(linkedSpent) + '</b></span><strong>Solde ' + money(ins + linkedAllocations - outs) + '</strong></div><form class="envelope-form" data-envelope="' + e.id + '"><div class="finance-form-grid"><div class="field"><label>Date</label><input type="date" name="date" required value="' + iso(currentRef()) + '"></div><div class="field"><label>Rentrée (€)</label><input type="number" min="0" step="0.01" name="inflow" value=""></div><div class="field"><label>Sortie (€)</label><input type="number" min="0" step="0.01" name="outflow" value=""></div><div class="field"><label>Note</label><input name="note" maxlength="120"></div></div><button class="btn primary" type="submit">Ajouter une entrée</button></form><div class="envelope-entries">' + (e.entries.slice().sort(function(a, b) {
                         return b.date.localeCompare(a.date);
                     }).map(function(x) {
                         return '<div class="envelope-entry"><span>' + x.date + ' · ' + financeEsc(x.note || 'Mouvement') + '</span><b>' + (x.inflow ? '+' : '−') + money(x.inflow || x.outflow) + '</b><button class="btn small" data-faction="edit-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Modifier</button> <button class="btn small danger" data-faction="delete-envelope-entry" data-env="' + e.id + '" data-id="' + x.id + '">Supprimer</button></div>';
@@ -5738,26 +5863,6 @@
                 }
             }
             function financeAction(action, target) {
-                if (action === 'toggle-envelope-amount') {
-                    envelopeAmountFormOpen = envelopeAmountFormOpen === target.dataset.env ? '' : target.dataset.env;
-                    renderFinance();
-                    if (envelopeAmountFormOpen) {
-                        var amountForm = Array.prototype.slice.call(document.querySelectorAll('.envelope-amount-form')).find(function(form) {
-                            return form.dataset.envelope === envelopeAmountFormOpen;
-                        });
-                        if (amountForm) {
-                            amountForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                            var amountField = amountForm.querySelector('[name="amount"]');
-                            if (amountField) amountField.focus({ preventScroll: true });
-                        }
-                    }
-                    return;
-                }
-                if (action === 'close-envelope-amount') {
-                    envelopeAmountFormOpen = '';
-                    renderFinance();
-                    return;
-                }
                 if (action === 'carry-envelopes') {
                     var targetYear = activeYear() + 1,
                         targetMode = Object.keys(modes).find(function(k) { return modes[k].year === targetYear; });
@@ -6061,23 +6166,6 @@
                     return;
                 }
                 var f = e.target;
-                if (f.classList.contains('envelope-amount-form')) {
-                    var amountData = new FormData(f),
-                        amountEnv = data.envelopes.find(function(x) { return x.id === f.dataset.envelope; }),
-                        amountDate = String(amountData.get('date') || ''),
-                        rawAmount = String(amountData.get('amount') || '').trim(),
-                        amount = rawAmount === '' ? NaN : Number(rawAmount);
-                    if (!amountEnv || !validISODate(amountDate) || !Number.isFinite(amount) || amount <= 0) {
-                        alert('Saisissez une date réelle et un montant strictement positif.');
-                        return;
-                    }
-                    amountEnv.entries.push(createEnvelopeInflowEntry(amountDate, amount, amountData.get('note')));
-                    envelopeAmountFormOpen = '';
-                    save();
-                    renderFinance();
-                    setToast('Montant ajouté à l’enveloppe.');
-                    return;
-                }
                 if (f.classList.contains('envelope-form')) {
                     e.preventDefault();
                     var env = data.envelopes.find(function(x) {
