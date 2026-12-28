@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f2e9">
+    <meta name="theme-color" content="#fff8f1">
     <title>Maison commune — Organiseur familial</title>
 <style>
     :root {
@@ -2950,6 +2950,119 @@
       .form-actions .btn { flex:1 1 auto; }
     }
     @media (prefers-reduced-motion:reduce) { .pane { animation:none; } *,*::before,*::after { scroll-behavior:auto !important; } }
+
+
+
+    /* Bonbons pastel — harmonisation générale et accueil recentré */
+    :root {
+      --ink:#40394a; --muted:#756f7d; --paper:#fff8f1; --card:#fffdfb;
+      --line:#f0dfdf; --green:#568779; --green2:#e4f2e9;
+      --orange:#ce7182; --orange-pale:#fff0e8; --red:#bc5d6b; --gold:#e8b94f;
+      --shadow:0 12px 32px rgba(97,73,88,.075);
+    }
+    body { background:radial-gradient(ellipse at 8% 2%,#ffe9ed 0,transparent 27%),radial-gradient(ellipse at 96% 12%,#fff0d8 0,transparent 25%),var(--paper); }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline-color:#c76d8a; }
+    .brand { color:#568779; }
+    .brand-mark { background:#e7a0ad;color:#fff; }
+    .mode-pill { background:#fffdfb;border-color:#f0dfdf; }
+    .hero h1,.section-head h2 { color:#41394a; }
+    .eyebrow { color:#bd687d; }
+    .date-stamp { color:#568779; }
+    .tabs { border-color:#ecdfe2; }
+    .tab { color:#746d7b; }
+    .tab:hover { background:#ffedf0;color:#534658; }
+    .tab.active { background:#d98294;color:#fff;box-shadow:0 5px 14px rgba(194,106,129,.22); }
+    .card { border-color:#f0e2e1;background:rgba(255,253,251,.94);box-shadow:var(--shadow);border-radius:20px; }
+    .btn.primary { background:#d98294;border-color:#d98294;color:#fff; }
+    .btn.primary:hover { background:#c96e83;border-color:#c96e83; }
+    .btn:not(.primary):not(.danger) { border-color:#eadcdf;color:#615766;background:#fffaf9; }
+    .btn.ghost { background:transparent; }
+    .metric,.mini-day,.envelope-stats,.budget-status { background:#fff2ed;border-color:#f1e1df; }
+    .overview-today { border-top:4px solid #e8bd69;background:linear-gradient(125deg,#fffdfb 5%,#fff1f0 100%);padding:24px; }
+    .overview-today h3 { font-size:1.65rem;color:#43394a; }
+    .overview-today-date { color:#7f7581; }
+    /* L’accueil donne la priorité au programme du jour. Les raccourcis et les vues
+       détaillées doublonnent la navigation et restent disponibles dans leurs onglets. */
+    .home-shortcuts,.overview-grid { display:none !important; }
+    .today-plan { grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px; }
+    .today-plan-block { background:rgba(255,255,255,.8);border:1px solid #f0e0e1;border-radius:16px;padding:15px; }
+    .today-plan-block h4 { color:#568779; }
+    .today-plan-block .btn { display:none; }
+    .upcoming-list { margin-top:7px; }
+    .shopping-count { background:#e6f3ec;color:#4f8173; }
+    .shopping-item:hover { background:#fff2f1;border-color:#e6bdc7; }
+    .shopping-item.is-added .shopping-check { background:#72a996;border-color:#72a996; }
+    .shopping-group h4 { color:#568779; }
+    .shell { padding-top:22px; }
+
+    /* Olivia : une vraie section de l’organiseur, sans changer ses contrôles ni ses données. */
+    #pane-olivia { background:transparent; }
+    #pane-olivia .olv-app {
+      --olv-ink:#40394a;--olv-muted:#756f7d;--olv-paper:#fffdfb;--olv-cream:#fff1dc;
+      --olv-pink:#e9a1b0;--olv-coral:#cf7485;--olv-lilac:#d8c9ee;--olv-mint:#bfe2d1;
+      --olv-gold:#e8bd69;--olv-line:#f0dfdf;--olv-shadow:0 12px 32px rgba(97,73,88,.075);--olv-round:20px;
+      width:min(100%,930px);min-height:0;margin:0 auto;padding:22px 26px 30px;
+      color:var(--ink);font-family:var(--sans);
+      background:radial-gradient(ellipse at 8% 0%,#ffe9ed 0,transparent 27%),radial-gradient(ellipse at 96% 10%,#fff0d8 0,transparent 25%),#fffdfb;
+      border:1px solid #f0e2e1;border-radius:22px;box-shadow:var(--shadow);overflow:visible;
+    }
+    #pane-olivia .olv-topline { color:#9a8792; }
+    #pane-olivia .olv-header { padding:5px 0 18px; }
+    #pane-olivia .olv-brand-mark { background:#ffe5e9; }
+    #pane-olivia .olv-brand h1 { color:#41394a;font-family:var(--serif); }
+    #pane-olivia .olv-brand small { color:var(--muted); }
+    #pane-olivia .olv-star-pill { background:#fff5df;border-color:#f2e3bd;color:#514550; }
+    #pane-olivia .olv-star-pill b { color:#d5a63e; }
+    #pane-olivia .olv-icon-btn { background:#f4eaf0;color:#665a6b; }
+    #pane-olivia .olv-tabs { background:#f7e9ee; }
+    #pane-olivia .olv-tab { color:#776b79;font-family:var(--sans); }
+    #pane-olivia .olv-tab.olv-active { background:#fffdfb;color:#514454; }
+    #pane-olivia .olv-welcome h2,#pane-olivia .olv-section-title h3 { color:#41394a; }
+    #pane-olivia .olv-eyebrow { color:#bd7184; }
+    #pane-olivia .olv-progress-card,#pane-olivia .olv-collection-intro,
+    #pane-olivia .olv-mission,#pane-olivia .olv-unicorn-card { border-color:#f0e2e1;background:#fffdfb; }
+    #pane-olivia .olv-progress-card:after { background:#fff1d7; }
+    #pane-olivia .olv-mission-icon,#pane-olivia .olv-collection-bubble { background:#ffedf0; }
+    #pane-olivia .olv-check.olv-checked { background:#77b39c;border-color:#77b39c; }
+    #pane-olivia .olv-text-btn { color:#bd687d; }
+    #pane-olivia .olv-add-btn { background:#fff2f1;border-color:#e8bdc7;color:#b76479; }
+    #pane-olivia .olv-primary-btn { background:#d98294; }
+    #pane-olivia .olv-unicorn-art { background:linear-gradient(155deg,#fff8ed,#fff0f2); }
+    #pane-olivia .olv-bottom-note { color:#968995; }
+    /* Classes d’état effectivement posées par le code Olivia. */
+    #pane-olivia .olv-tab.active { background:#fffdfb;color:#514454;box-shadow:0 3px 9px rgba(77,54,64,.08); }
+    #pane-olivia .olv-view.active { display:block; }
+    #pane-olivia .olv-view:not(.active) { display:none; }
+    #pane-olivia .olv-mission.done { background:#fffdf9;border-color:#f0e2e1; }
+    #pane-olivia .olv-mission.done .olv-mission-copy strong { text-decoration:line-through;color:#9a919a; }
+    #pane-olivia .olv-check.checked { background:#77b39c;border-color:#77b39c;color:#fff; }
+    #pane-olivia .olv-slot.filled { background:#ffdb7d;border-color:#f5c953;color:#fff;box-shadow:0 3px 9px #edc75955; }
+    #pane-olivia .olv-slot.final { background:#f9edf5;border-color:#e9d6e7;font-size:16px; }
+    #pane-olivia .olv-modal-backdrop.open { display:flex; }
+    #pane-olivia .olv-icon-choice.selected { border-color:#e995a1;background:#fff0f1;box-shadow:inset 0 0 0 1px #e995a1; }
+    #pane-olivia.olv-elf .olv-app { background:radial-gradient(ellipse at 8% 0%,#eaf5df 0,transparent 29%),radial-gradient(ellipse at 96% 10%,#fff0d8 0,transparent 25%),#fbfdf8; }
+    #pane-olivia.olv-elf .olv-tabs { background:#e7f0e0; }
+    #pane-olivia.olv-elf .olv-star-pill { background:#eef7e6;border-color:#d8e8c8; }
+    #pane-olivia.olv-elf .olv-star-pill b { color:#7a9b3f; }
+    #pane-olivia.olv-elf .olv-check.checked { background:#9cc979;border-color:#9cc979; }
+    #pane-olivia.olv-elf .olv-primary-btn { background:#7fa05a; }
+    #pane-olivia.olv-elf .olv-app .olv-add-btn { background:#f4faf0;border-color:#bcd9a2;color:#5f8537; }
+    @media(min-width:760px) {
+      .today-plan-block:nth-child(3) { grid-column:1/-1; }
+      #pane-olivia .olv-mission-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #pane-olivia .olv-unicorn-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width:650px) {
+      .overview-today { padding:17px; }
+      .today-plan { grid-template-columns:1fr; }
+      #pane-olivia .olv-app { padding:16px 15px 24px;border-radius:18px; }
+      #pane-olivia .olv-header { gap:10px;align-items:flex-start; }
+      #pane-olivia .olv-header-actions { gap:5px; }
+      #pane-olivia .olv-star-pill { padding:7px 9px; }
+    }
+    @media(min-width:520px) {
+      #pane-olivia .olv-app { min-height:0;padding:22px 26px 30px;border-radius:22px;box-shadow:var(--shadow); }
+    }
 
 </style>
 </head>
