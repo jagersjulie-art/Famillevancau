@@ -3083,6 +3083,7 @@
         <div class="field"><label for="loginEmail">Adresse e-mail</label><input id="loginEmail" type="email" required autocomplete="username"></div>
         <div class="field" style="margin-top:10px"><label for="loginPassword">Mot de passe</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
         <button class="btn primary" type="submit" style="width:100%;margin-top:16px">Se connecter</button>
+        <button class="btn" type="button" data-action="dismiss-login" style="width:100%;margin-top:8px">Continuer en mode local</button>
         <p id="loginError" role="alert" style="color:var(--red);display:none;margin-top:12px"></p>
       </form>
     </div>
@@ -3803,15 +3804,15 @@
                 authSession = session || null;
                 syncUser = authSession && authSession.user ? authSession.user : null;
                 syncAuthed = !!(authSession && authSession.access_token);
+                // Authentication is optional: never block local app use when signed out.
                 var overlay = $('loginOverlay');
-                if (overlay) { overlay.hidden = !syncAuthed; overlay.style.display = syncAuthed ? 'none' : 'flex'; }
+                if (overlay) { overlay.hidden = true; overlay.style.display = 'none'; }
                 syncUpdateIdentity();
                 if (syncAuthed && !wasAuthed) syncPull(true).then(function() { return syncPush(); });
             }
             function initCloud() {
                 if (!cloudConfigured) { syncUpdateIdentity(); return; }
-                var overlay = $('loginOverlay');
-                if (overlay) { overlay.hidden = false; overlay.style.display = 'flex'; }
+                // Load cloud sync in the background; local profile and planner features stay usable.
                 var script = document.createElement('script');
                 script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
                 script.async = true;
@@ -5022,7 +5023,8 @@
                     if (existing) { save(); renderShopping(); }
                     return;
                 }
-                if (action === 'sync-now') { syncNow(); return; }
+                if (action === 'sync-now') { if (cloudConfigured && !syncAuthed) { var login = $('loginOverlay'); if (login) { login.hidden = false; login.style.display = 'flex'; } } else syncNow(); return; }
+                if (action === 'dismiss-login') { var loginOverlay = $('loginOverlay'); if (loginOverlay) { loginOverlay.hidden = true; loginOverlay.style.display = 'none'; } return; }
                 if (action === 'storage-status') {
                     showStorageStatus();
                     return;
