@@ -3133,10 +3133,10 @@
             <button class="tab" role="tab" aria-selected="false" data-tab="agenda" aria-controls="pane-agenda">Agenda</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="finance" aria-controls="pane-finance">Comptabilité</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="savings" aria-controls="pane-savings">Épargne</button>
-            <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="family" aria-controls="pane-family">Famille</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">🛒 Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">⭐ Olivia</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
         </nav>
         <main>
             <section id="pane-overview" class="pane active" role="tabpanel">
@@ -3547,7 +3547,11 @@
                 memoryStorage[k] = v;
                 try {
                     window.localStorage.setItem(k, v);
+                    var familyStatus = $('familyStorageStatus');
+                    if (familyStatus) familyStatus.textContent = 'Données enregistrées sur cet appareil.';
                 } catch (e) {
+                    var familyStatus = $('familyStorageStatus');
+                    if (familyStatus) familyStatus.textContent = 'Stockage local indisponible : sauvegarde temporaire en mémoire seulement.';
                     setToast('Stockage local indisponible : les changements ne persisteront pas après fermeture.');
                 }
             }
@@ -4029,7 +4033,7 @@
                 if(f.id==='familyNoteForm'){var text=String(fd.get('text')||'').trim();if(!text)return;var n=id?data.familyNotes.find(function(x){return x.id===id;}):null;if(n){n.text=text;n.authorId=familyFixedId(fd.get('authorId'));n.updatedAt=now;}else data.familyNotes.push({id:uid(),text:text,authorId:familyFixedId(fd.get('authorId')),createdAt:now,updatedAt:''});save();familyFormReset('familyNoteForm','Publier la note');renderFamily();return true;}
                 if(f.id==='familyHandoffForm'){var adults=Array.prototype.map.call(f.querySelectorAll('#familyAdultChoices input:checked'),function(x){return x.value;}),children=Array.prototype.map.call(f.querySelectorAll('#familyChildChoices input:checked'),function(x){return x.value;});if(adults.length!==1){alert('Cochez exactement un adulte responsable.');return true;}if(!children.length){alert('Cochez au moins une personne récupérée.');return true;}var record=id?data.familyHandoffs.find(function(x){return x.id===id;}):null,adultId=adults[0],date=String(fd.get('date')||''),time=String(fd.get('time')||''),place=String(fd.get('place')||'').trim();if(!familyPerson(adultId)||!validISODate(date)||!time||!place){alert('Vérifiez le responsable, la date, l’heure et le lieu.');return true;}if(record){if(record.adultId!==adultId){record.history=record.history||[];record.history.push({at:now,message:'Responsable changé de '+familyLabel(record.adultId)+' à '+familyLabel(adultId)});}record.adultId=adultId;record.children=children;record.type=String(fd.get('type'));record.date=date;record.time=time;record.place=place;}else data.familyHandoffs.push({id:uid(),adultId:adultId,children:children,type:String(fd.get('type')),date:date,time:time,place:place,history:[{at:now,message:familyLabel(adultId)+' prend la responsabilité du trajet'}]});save();familyFormReset('familyHandoffForm','Enregistrer le trajet');renderFamily();return true;}
                 if(f.id==='familyTaskForm'){var title=String(fd.get('title')||'').trim(),due=String(fd.get('due')||''),assignees=Array.prototype.map.call(f.querySelectorAll('#familyAssigneeChoices input:checked'),function(x){return x.value;});if(!title||!validISODate(due)){alert('Saisissez un titre et une date d’échéance valide.');return true;}var t=id?data.familyTasks.find(function(x){return x.id===id;}):null;if(t){t.title=title;t.description=String(fd.get('description')||'').trim();t.due=due;t.assignees=assignees;}else data.familyTasks.push({id:uid(),title:title,description:String(fd.get('description')||'').trim(),assignees:assignees,due:due,status:'open',createdAt:now});save();familyFormReset('familyTaskForm','Ajouter la tâche');renderFamily();return true;}return false;}
-            function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='edit-note'&&0)return;if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();}return;}}
+            function familyAction(action,target){var id=target.dataset.id;if(action==='cancel-note'){familyFormReset('familyNoteForm','Publier la note');return;}if(action==='cancel-handoff'){familyFormReset('familyHandoffForm','Enregistrer le trajet');return;}if(action==='cancel-task'){familyFormReset('familyTaskForm','Ajouter la tâche');return;}if(action==='edit-note'||action==='edit-handoff'||action==='edit-task'){familyEditForm(action.slice(5),id);return;}if(action==='delete-note'){var n=data.familyNotes.find(function(x){return x.id===id;});if(n&&confirm('Supprimer cette note ?')){data.familyNotes=data.familyNotes.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='delete-handoff'||action==='delete-task'){if(confirm('Supprimer cet élément ?')){if(action==='delete-handoff')data.familyHandoffs=data.familyHandoffs.filter(function(x){return x.id!==id;});else data.familyTasks=data.familyTasks.filter(function(x){return x.id!==id;});save();renderFamily();renderOverview();}return;}if(action==='toggle-task'){var t=data.familyTasks.find(function(x){return x.id===id;});if(t){t.status=t.status==='done'?'open':'done';save();renderFamily();renderOverview();}return;}}
             function renderAll() {
                 setupMode();
                 $('todayStamp').textContent = shortDate(currentRef()) + ' · ' + activeYear();
@@ -5361,8 +5365,17 @@
                 }
             });
             document.addEventListener('click', function(e) {
-                var familyButton=e.target.closest('[data-family-action]');
-                if(familyButton){familyAction(familyButton.dataset.familyAction,familyButton);return;}
+                // Keep delegated controls resilient: a malformed item should not break other app actions.
+                var familyButton=e.target && e.target.closest ? e.target.closest('[data-family-action]') : null;
+                if(familyButton){
+                    try { familyAction(familyButton.dataset.familyAction,familyButton); }
+                    catch(err) {
+                        if(window.__diagLog) window.__diagLog('Erreur dans une action Famille', err && err.message || 'erreur inconnue');
+                        console.error('Action Famille impossible', err);
+                        setToast('Cette action Famille n’a pas abouti. Vos données enregistrées restent intactes.');
+                    }
+                    return;
+                }
                 var financeActionTarget = e.target.closest('[data-faction]');
                 if (financeActionTarget) {
                     financeAction(financeActionTarget.dataset.faction, financeActionTarget);
@@ -5390,7 +5403,16 @@
                 }
             });
             document.addEventListener('submit', function(e) {
-                if(/^family(Note|Handoff|Task)Form$/.test(e.target.id)){e.preventDefault();familySubmit(e);return;}
+                if(e.target && /^family(Note|Handoff|Task)Form$/.test(e.target.id)){
+                    e.preventDefault();
+                    try { familySubmit(e); renderOverview(); }
+                    catch(err) {
+                        if(window.__diagLog) window.__diagLog('Erreur lors de l’enregistrement Famille', err && err.message || 'erreur inconnue');
+                        console.error('Enregistrement Famille impossible', err);
+                        setToast('Enregistrement impossible. Vérifiez les champs et réessayez.');
+                    }
+                    return;
+                }
                 if (e.target.id === 'shoppingQuickForm') {
                     e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
                     if (shoppingAdd(quickName, shoppingFormCategory(e.target), '')) { e.target.reset(); }
