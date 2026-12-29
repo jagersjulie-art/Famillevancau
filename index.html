@@ -5684,28 +5684,6 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 }
             });
             document.addEventListener('submit', function(e) {
-                if (e.target.id === 'shoppingQuickForm') {
-                    e.preventDefault(); var quickName=e.target.querySelector('[name=product]').value.trim();
-                    if (shoppingAdd(quickName, shoppingFormCategory(e.target), '')) { e.target.reset(); }
-                    return;
-                }
-                if (e.target.id === 'shoppingCatalogForm') {
-                    e.preventDefault(); shoppingEnsure(); var catalogForm=e.target, catalogId=String(catalogForm.elements.id.value||''), catalogName=catalogForm.querySelector('[name=product]').value.trim(), catalogCategory=shoppingFormCategory(catalogForm);
-                    if (!catalogName) return;
-                    if (data.shopping.catalog.some(function(p) { return p.id !== catalogId && p.name.toLocaleLowerCase('fr') === catalogName.toLocaleLowerCase('fr'); })) { setToast('Ce produit existe déjà dans vos incontournables.'); return; }
-                    if (catalogId) {
-                        var editedProduct = data.shopping.catalog.filter(function(p) { return p.id === catalogId; })[0];
-                        if (!editedProduct) { setToast('Ce produit récurrent n’existe plus.'); handleAction('shopping-cancel-edit', null); return; }
-                        editedProduct.name = catalogName.slice(0,80); editedProduct.category = catalogCategory.slice(0,40);
-                        data.shopping.active.forEach(function(item) { if (item.catalogId === catalogId) { item.name = editedProduct.name; item.category = editedProduct.category; } });
-                        save(); renderShopping(); catalogForm.reset(); catalogForm.elements.id.value = '';
-                        catalogForm.querySelector('button[type=submit]').textContent = '＋ Enregistrer';
-                        catalogForm.querySelector('[data-action="shopping-cancel-edit"]').hidden = true;
-                        $('shoppingCatalogFormTitle').textContent = 'Créer un produit récurrent';
-                        setToast('Produit récurrent modifié.'); return;
-                    }
-                    data.shopping.catalog.push({id:uid(),name:catalogName.slice(0,80),category:catalogCategory.slice(0,40)}); save(); renderShopping(); catalogForm.reset(); setToast('Produit récurrent enregistré.'); return;
-                }
                 if (e.target.classList.contains('inline-meal')) {
                     e.preventDefault();
                     var date = e.target.dataset.date,
@@ -6809,6 +6787,39 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                         try { showErrorBanner('Ajout de transaction', err); } catch (ignored) {}
                         try { alert('Une erreur empêche l’enregistrement. Vérifiez les champs puis réessayez.'); } catch (ignored) {}
                     }
+                    return;
+                }
+                // Handle grocery forms in the same capture-phase guard that suppresses native navigation.
+                // This keeps their save path independent of later document-level bubbling listeners.
+                if (e.target && (e.target.id === 'shoppingQuickForm' || e.target.id === 'shoppingCatalogForm')) {
+                    e.preventDefault();
+                    var shoppingForm = e.target;
+                    if (shoppingForm.id === 'shoppingQuickForm') {
+                        var quickName = shoppingForm.querySelector('[name=product]').value.trim();
+                        if (shoppingAdd(quickName, shoppingFormCategory(shoppingForm))) shoppingForm.reset();
+                    } else {
+                        shoppingEnsure();
+                        var catalogId = String(shoppingForm.elements.id.value || ''), catalogName = shoppingForm.querySelector('[name=product]').value.trim(), catalogCategory = shoppingFormCategory(shoppingForm);
+                        if (!catalogName) { e.stopPropagation(); return; }
+                        if (data.shopping.catalog.some(function(p) { return p.id !== catalogId && p.name.toLocaleLowerCase('fr') === catalogName.toLocaleLowerCase('fr'); })) {
+                            setToast('Ce produit existe déjà dans vos incontournables.'); e.stopPropagation(); return;
+                        }
+                        if (catalogId) {
+                            var editedProduct = data.shopping.catalog.filter(function(p) { return p.id === catalogId; })[0];
+                            if (!editedProduct) { setToast('Ce produit récurrent n’existe plus.'); e.stopPropagation(); return; }
+                            editedProduct.name = catalogName.slice(0, 80); editedProduct.category = catalogCategory.slice(0, 40);
+                            data.shopping.active.forEach(function(item) { if (item.catalogId === catalogId) { item.name = editedProduct.name; item.category = editedProduct.category; } });
+                            save(); renderShopping(); shoppingForm.reset(); shoppingForm.elements.id.value = '';
+                            shoppingForm.querySelector('button[type=submit]').textContent = '＋ Enregistrer';
+                            shoppingForm.querySelector('[data-action="shopping-cancel-edit"]').hidden = true;
+                            $('shoppingCatalogFormTitle').textContent = 'Créer un produit récurrent';
+                            setToast('Produit récurrent modifié.');
+                        } else {
+                            data.shopping.catalog.push({id:uid(),name:catalogName.slice(0,80),category:catalogCategory.slice(0,40)});
+                            save(); renderShopping(); shoppingForm.reset(); setToast('Produit récurrent enregistré.');
+                        }
+                    }
+                    e.stopPropagation();
                     return;
                 }
                 var f = e.target;
