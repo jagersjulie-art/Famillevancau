@@ -3301,6 +3301,32 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
 .tabs .tab.active:before { background:rgba(255,255,255,.2); color:#fff; }
 .tabs .tab.active:focus-visible { outline-color:#292448; }
 
+
+/* Synthèse financière de la vue d’ensemble : comparaison signée et totaux explicites. */
+.balance-chart-card{margin:17px 0 19px;padding:clamp(18px,3vw,28px);border-top:4px solid #5444d6;background:linear-gradient(135deg,#fff 0%,#f7f8ff 70%,#f5fbf7 100%)}
+.balance-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.balance-heading h3{font:700 1.35rem var(--sans);margin:2px 0 3px}.balance-kicker{font-size:.68rem;letter-spacing:.15em;font-weight:900;color:#5348a8}.balance-stamp{width:42px;height:42px;flex:none;border-radius:14px;background:#e9e6ff;color:#4337b8;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.balance-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.balance-total{min-width:0;padding:12px;border:1px solid #e7e5f2;border-radius:14px;background:#fff;display:grid;gap:5px}.balance-total span{font-size:.78rem;line-height:1.3;color:#52536b}.balance-total strong{font-size:clamp(.95rem,1.8vw,1.2rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.income-total{border-top:3px solid #176B45}.expense-total{border-top:3px solid #B23A48}.savings-total{border-top:3px solid #5743B5}.remainder-total{border-top:3px solid #176B45}.remainder-total.is-negative{border-top-color:#B42318;background:#fff7f7;color:#8f1c14}.remainder-total.is-even{border-top-color:#5c5a70}
+.balance-bars{display:grid;gap:11px;margin:14px 0 10px}.balance-bar-row{display:grid;grid-template-columns:minmax(130px,.6fr) minmax(120px,1.7fr) minmax(85px,.55fr);align-items:center;gap:10px;font-size:.84rem}.balance-bar-row>span{font-weight:750}.balance-bar-row>b{text-align:right;font-size:.82rem;font-variant-numeric:tabular-nums}.balance-track{height:17px;border-radius:999px;background:#eeedf4;overflow:hidden;display:flex}.balance-income-fill{display:block;max-width:100%;height:100%;background:#176B45;border-radius:999px 0 0 999px}.balance-segment{display:block;height:100%;flex:none}.balance-segment.fixed{background:#B23A48}.balance-segment.variable{background:#C24700}.balance-segment.savings{background:#5743B5}.balance-equation{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:15px 0 2px;padding:11px 13px;border-radius:12px;background:#eaf4ee;color:#174e35}.balance-equation strong{font-weight:850}.balance-equation span{font-size:.9rem}.balance-chart-card.is-negative .balance-equation{background:#fff0f0;color:#8f1c14}.balance-chart-svg{display:block;width:100%;height:auto;max-height:76px;margin:2px 0 0}.balance-axis-label{font:700 8px var(--sans);fill:#52536b}.balance-legend{list-style:none;display:flex;flex-wrap:wrap;gap:7px 17px;margin:2px 0 0;padding:0;color:#404156;font-size:.8rem}.balance-legend li{display:flex;align-items:center;gap:6px}.balance-legend i{width:11px;height:11px;border-radius:3px;flex:none}.balance-legend .legend-income{background:#176B45}.balance-legend .legend-fixed{background:#B23A48}.balance-legend .legend-variable{background:#C24700}.balance-legend .legend-savings{background:#5743B5}.balance-method{margin:13px 0 0;padding-top:10px;border-top:1px solid #e7e5f2;color:#52536b;font-size:.82rem;line-height:1.5}
+@media(max-width:760px){.balance-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.balance-bar-row{grid-template-columns:minmax(100px,.75fr) minmax(80px,1.4fr) minmax(76px,.6fr);gap:7px}.balance-bar-row,.balance-bar-row>b{font-size:.76rem}.balance-axis-label{font-size:7px}}
+@media(max-width:390px){.balance-totals{gap:7px}.balance-total{padding:9px}.balance-bar-row{grid-template-columns:85px minmax(52px,1fr) 70px;font-size:.7rem}.balance-chart-card{padding:15px}}
+
+
+    .tab[data-tab="personal"]:before { content:"♙"; color:#53766a; background:#e6f2ec }
+    #pane-personal[hidden], .personal-dialog-backdrop[hidden] { display:none !important }
+    .personal-dialog-backdrop { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:rgba(31,39,34,.46); backdrop-filter:blur(5px) }
+    .personal-dialog { position:relative; width:min(100%,520px); border:1px solid var(--line); border-radius:22px; padding:clamp(24px,5vw,38px); background:#fffdf8; box-shadow:0 24px 80px rgba(23,36,28,.24) }
+    .personal-dialog h2 { margin:0 0 10px; font-family:var(--serif); font-size:clamp(1.7rem,3vw,2.2rem); font-weight:500 }
+    .personal-dialog .personal-copy { color:var(--muted); line-height:1.6 }
+    .personal-dialog-close { position:absolute; top:14px; right:16px; width:38px; height:38px; border:0; border-radius:50%; background:#f0efe9; font-size:25px; line-height:1; cursor:pointer }
+    .personal-error { min-height:1.4em; margin:12px 0 0; color:var(--red); font-weight:700 }
+    .personal-security-note { margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.84rem; line-height:1.55 }
+    .personal-form { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px }
+    .personal-form input { flex:1 1 220px; min-height:46px; border:1px solid var(--line); border-radius:12px; padding:10px 13px; font:inherit; background:#fff }
+    .personal-card { max-width:680px; border:1px solid var(--line); border-radius:20px; padding:clamp(22px,4vw,36px); background:rgba(255,255,255,.88); box-shadow:0 12px 32px rgba(39,66,53,.07) }
+    .personal-kicker { margin:0 0 8px; color:var(--green); font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase }
+    .personal-card h2 { margin:0 0 12px; font-family:var(--serif); font-size:clamp(1.7rem,3vw,2.3rem); font-weight:500 }
+    .personal-card .personal-copy { color:var(--muted); line-height:1.65; max-width:58ch }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
 </style>
 </head>
 <body>
@@ -3350,6 +3376,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
             <button class="tab" role="tab" aria-selected="false" data-tab="shopping" aria-controls="pane-shopping">Liste de courses</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="olivia" aria-controls="pane-olivia">Olivia</button>
             <button class="tab" role="tab" aria-selected="false" data-tab="settings" aria-controls="pane-settings">Paramètres</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="personal" aria-controls="pane-personal">Mon espace</button>
         </nav>
         <main>
             <section id="pane-overview" class="pane active" role="tabpanel">
@@ -3594,7 +3621,32 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
     <div class="olv-mission-list" id="olv-missionList"></div><button class="olv-add-btn" id="olv-addMissionBtn">＋ Ajouter une mission</button><div class="olv-bottom-note" id="olv-bottomNote">Tu es merveilleux·se, avec ou sans étoiles. <span>♡</span></div>
   </section>
   <section class="olv-view" id="olv-collectionView"><div class="olv-section-title" style="margin-top:4px"><div><h3 id="olv-collectTitle">Ma collection d’étoiles</h3><p id="olv-collectSub">Chaque étoile a sa petite histoire.</p></div><span style="font-size:22px" id="olv-collectEmoji">☁️</span></div><div class="olv-collection-intro"><div class="olv-collection-bubble" id="olv-collectBubble">🌟</div><div><strong id="olv-collectionCount">0 étoile dans ta collection</strong><p id="olv-collectIntro">Complète cinq missions pour faire apparaître une nouvelle étoile magique !</p></div></div><div class="olv-unicorn-grid" id="olv-unicornGrid"></div></section>
+
+            <section id="pane-personal" class="pane" role="tabpanel" aria-labelledby="personalTabLabel" hidden>
+                <div class="personal-card">
+                    <p class="personal-kicker">Mon espace</p>
+                    <h2>Votre espace personnel</h2>
+                    <p class="personal-copy">Cet espace est prêt pour du contenu futur.</p>
+                    <button class="btn" id="personalLockButton" type="button">Verrouiller</button>
+                </div>
+            </section>
 </main>
+<div class="personal-dialog-backdrop" id="personalAccessDialog" hidden>
+  <section class="personal-dialog" role="dialog" aria-modal="true" aria-labelledby="personalDialogTitle" aria-describedby="personalDialogHint">
+    <button class="personal-dialog-close" id="personalDialogClose" type="button" aria-label="Fermer">×</button>
+    <p class="personal-kicker">Espace personnel</p>
+    <h2 id="personalDialogTitle">Accès réservé</h2>
+    <p class="personal-copy" id="personalDialogHint">Entrez le code d’accès pour ouvrir cet espace.</p>
+    <form class="personal-form" id="personalAccessForm">
+      <label for="personalAccessCode" class="sr-only">Code d’accès</label>
+      <input id="personalAccessCode" name="code" type="password" autocomplete="current-password" placeholder="Code d’accès" required>
+      <button class="btn primary" type="submit">Déverrouiller</button>
+    </form>
+    <p class="personal-error" id="personalAccessError" role="alert" aria-live="polite"></p>
+    <p class="personal-security-note">Note : ce verrouillage côté navigateur est une simple commodité, pas une vraie sécurité. Le code est consultable dans le code source de ce fichier HTML.</p>
+  </section>
+</div>
+
 <div class="olv-modal-backdrop" id="olv-modalBackdrop" role="presentation"><section class="olv-dialog" id="olv-dialog" role="olv-dialog" aria-modal="true" aria-labelledby="olv-dialogTitle"></section></div>
 <section class="olv-print-view" id="olv-printView" aria-label="Page à colorier"><div class="olv-print-sheet"><h1 id="olv-printTitle">Mon étoile à colorier</h1><p>Un peu de couleur, beaucoup de magie ✦</p><div class="olv-print-art" id="olv-printArt"></div><div class="olv-print-actions"><button id="olv-printBtn">Imprimer ma page</button><button class="olv-secondary-btn" id="olv-closePrintBtn">Retour</button></div></div></section>
 </div></section>
@@ -6034,7 +6086,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 root.innerHTML = html;
                 var overviewExpenseChart = $('overviewExpenseChart');
                 if (overviewExpenseChart)
-                    overviewExpenseChart.innerHTML = renderFinanceExpenseChart(mk);
+                    overviewExpenseChart.innerHTML = renderOverviewFinanceBalanceChart(mk, d) + renderFinanceExpenseChart(mk);
                 if (financeView === 'transactions') {
                     var txForm = $('financeTxForm');
                     if (txForm) txForm.addEventListener('submit', function(e) {
@@ -6063,9 +6115,59 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 var status = document.getElementById('transactionSearchStatus');
                 if (status) status.textContent = query ? shown + (shown === 1 ? ' résultat' : ' résultats') : '';
             });
+            function renderOverviewFinanceBalanceChart(mk, d) {
+                // Reuse financeTotals() so overview balance follows the accounting rules used in the finance dashboard.
+                var income = d.income,
+                    fixed = d.fixed,
+                    variable = d.variable,
+                    savings = d.savings,
+                    expenses = fixed + variable,
+                    outflows = expenses + savings,
+                    balance = d.balance,
+                    scale = Math.max(income, outflows, 0.01),
+                    incomePct = Math.max(0, income / scale * 100),
+                    fixedPct = Math.max(0, fixed / scale * 100),
+                    variablePct = Math.max(0, variable / scale * 100),
+                    savingsPct = Math.max(0, savings / scale * 100),
+                    positive = balance > 0.005,
+                    negative = balance < -0.005,
+                    zeroX = 150,
+                    halfWidth = 135,
+                    balanceWidth = Math.min(halfWidth, Math.abs(balance) / scale * halfWidth),
+                    balanceX = negative ? zeroX - balanceWidth : zeroX,
+                    balanceColor = negative ? '#B42318' : '#176B45',
+                    monthLabel = months[financeMonth] + ' ' + activeYear(),
+                    balanceMessage = positive
+                        ? 'Il reste ' + money(balance) + ' après les dépenses et les économies.'
+                        : negative
+                            ? 'Solde négatif : les sorties dépassent les revenus de ' + money(Math.abs(balance)) + '.'
+                            : 'Les revenus et les sorties sont à l’équilibre.';
+                var svg = '<svg class="balance-chart-svg" viewBox="0 0 300 64" role="img" aria-label="Solde restant : ' + financeEsc(money(balance)) + '. Zéro au centre; ' + (negative ? 'solde négatif, les sorties dépassent les revenus de ' + financeEsc(money(Math.abs(balance))) : positive ? 'solde positif, il reste ' + financeEsc(money(balance)) : 'revenus et sorties équilibrés') + '.">' +
+                    '<line x1="15" y1="32" x2="285" y2="32" stroke="#e4e2ec" stroke-width="12" stroke-linecap="round"/>' +
+                    '<line x1="150" y1="8" x2="150" y2="56" stroke="#5c5a70" stroke-width="2"/>' +
+                    (Math.abs(balance) > 0.005 ? '<rect x="' + balanceX.toFixed(2) + '" y="22" width="' + balanceWidth.toFixed(2) + '" height="20" rx="7" fill="' + balanceColor + '"/>' : '<circle cx="150" cy="32" r="5" fill="#5c5a70"/>') +
+                    '<text x="15" y="62" text-anchor="start" class="balance-axis-label">Sorties &gt; revenus</text><text x="285" y="62" text-anchor="end" class="balance-axis-label">Revenus &gt; sorties</text></svg>';
+                var outflowSegments = '';
+                if (fixedPct > 0) outflowSegments += '<i class="balance-segment fixed" style="width:' + fixedPct.toFixed(4) + '%"></i>';
+                if (variablePct > 0) outflowSegments += '<i class="balance-segment variable" style="width:' + variablePct.toFixed(4) + '%"></i>';
+                if (savingsPct > 0) outflowSegments += '<i class="balance-segment savings" style="width:' + savingsPct.toFixed(4) + '%"></i>';
+                var description = 'Le reste est calculé selon la comptabilité du foyer : revenus moins dépenses fixes, dépenses variables et économies mises de côté. Les économies sont affichées séparément des achats et factures; elles diminuent le reste, sans être confondues avec une transaction de type dépense.';
+                return '<section class="card finance-card balance-chart-card ' + (negative ? 'is-negative' : '') + '" aria-labelledby="overviewBalanceTitle" aria-describedby="overviewBalanceDescription"><div class="balance-heading"><div><span class="balance-kicker">SYNTHÈSE DU MOIS</span><h3 id="overviewBalanceTitle">Revenus, sorties et reste</h3><p class="hint">' + financeEsc(monthLabel) + ' · d’après les transactions enregistrées</p></div><span class="balance-stamp" aria-hidden="true">€</span></div>' +
+                    '<div class="balance-totals" aria-label="Totaux du mois">' +
+                    '<div class="balance-total income-total"><span>Revenus reçus</span><strong>' + financeEsc(money(income)) + '</strong></div>' +
+                    '<div class="balance-total expense-total"><span>Dépenses (fixes + variables)</span><strong>' + financeEsc(money(expenses)) + '</strong></div>' +
+                    '<div class="balance-total savings-total"><span>Économies mises de côté</span><strong>' + financeEsc(money(savings)) + '</strong></div>' +
+                    '<div class="balance-total remainder-total ' + (negative ? 'is-negative' : positive ? 'is-positive' : 'is-even') + '"><span>Reste</span><strong>' + financeEsc(money(balance)) + '</strong></div>' +
+                    '</div><div class="balance-bars" role="group" aria-label="Comparaison des revenus et des sorties">' +
+                    '<div class="balance-bar-row"><span>Revenus</span><div class="balance-track" role="img" aria-label="Revenus reçus : ' + financeEsc(money(income)) + '"><i class="balance-income-fill" style="width:' + incomePct.toFixed(4) + '%"></i></div><b>' + financeEsc(money(income)) + '</b></div>' +
+                    '<div class="balance-bar-row"><span>Sorties totales</span><div class="balance-track balance-outflow-track" role="img" aria-label="Sorties : dépenses ' + financeEsc(money(expenses)) + ' et économies ' + financeEsc(money(savings)) + '">' + outflowSegments + '</div><b>' + financeEsc(money(outflows)) + '</b></div>' +
+                    '</div><div class="balance-equation"><strong>' + (negative ? 'Solde négatif' : positive ? 'Disponible après les sorties' : 'À l’équilibre') + '</strong><span>' + financeEsc(balanceMessage) + '</span></div>' + svg +
+                    '<ul class="balance-legend" aria-label="Légende des barres"><li><i class="legend-income"></i> Revenus</li><li><i class="legend-fixed"></i> Dépenses fixes</li><li><i class="legend-variable"></i> Dépenses variables</li><li><i class="legend-savings"></i> Économies (séparées des dépenses)</li></ul>' +
+                    '<p id="overviewBalanceDescription" class="balance-method">' + financeEsc(description) + '</p></section>';
+            }
             function renderFinanceExpenseChart(mk) {
                 var spentByCategory = {};
-                data.transactions.filter(function(t) { return t.month === mk && t.type === 'depense'; }).forEach(function(t) {
+                data.transactions.filter(function(t) { return t.month === mk && t.type === 'depense' && t.category !== 'Économies'; }).forEach(function(t) {
                     var name = t.category || 'Autres';
                     spentByCategory[name] = (spentByCategory[name] || 0) + (Number(t.amount) || 0);
                 });
@@ -6891,6 +6993,99 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+
+<script>
+/* CONFIGURATION DE L’ESPACE PERSONNEL — À PERSONNALISER :
+   Modifiez PERSONAL_TAB_LABEL pour le libellé de l’onglet et remplacez PERSONAL_ACCESS_CODE par votre code. Le code est visible dans le source : commodité, pas sécurité réelle.
+*/
+(function () {
+    'use strict';
+    const PERSONAL_TAB_LABEL = 'Maman'; // Libellé de l’onglet — modifiable.
+    const PERSONAL_ACCESS_CODE = '3007'; // Code d’accès configuré.
+    let personalUnlocked = false; // Mémoire vive uniquement; réinitialisée à chaque rechargement.
+    const tab = document.querySelector('.tab[data-tab="personal"]');
+    const pane = document.getElementById('pane-personal');
+    const dialog = document.getElementById('personalAccessDialog');
+    const form = document.getElementById('personalAccessForm');
+    const input = document.getElementById('personalAccessCode');
+    const error = document.getElementById('personalAccessError');
+    const lockButton = document.getElementById('personalLockButton');
+    const closeButton = document.getElementById('personalDialogClose');
+    if (!tab || !pane || !dialog || !form) return;
+    tab.textContent = PERSONAL_TAB_LABEL;
+    tab.id = 'personalTabLabel';
+    pane.setAttribute('aria-labelledby', tab.id);
+
+    function activatePersonal() {
+        document.querySelectorAll('.tab').forEach(function (item) {
+            const active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.pane').forEach(function (item) { item.classList.toggle('active', item === pane); });
+        pane.hidden = false;
+    }
+    function openDialog() {
+        error.textContent = '';
+        input.value = '';
+        pane.hidden = true;
+        pane.classList.remove('active');
+        dialog.hidden = false;
+        input.focus();
+    }
+    function closeDialog() { dialog.hidden = true; tab.focus(); }
+
+    // Intercept the app's delegated tab handler in both locked and unlocked states.
+    // Explicit activation after unlock also restores the pane's hidden state reliably.
+    tab.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (personalUnlocked) activatePersonal();
+        else openDialog();
+    }, true);
+    closeButton.addEventListener('click', closeDialog);
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) closeDialog(); });
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        if (input.value === PERSONAL_ACCESS_CODE) {
+            personalUnlocked = true;
+            error.textContent = '';
+            input.value = '';
+            dialog.hidden = true;
+            activatePersonal();
+            if (lockButton) lockButton.focus();
+        } else {
+            personalUnlocked = false;
+            pane.hidden = true;
+            pane.classList.remove('active');
+            dialog.hidden = false;
+            error.textContent = 'Code incorrect. Veuillez réessayer.';
+            input.select();
+        }
+    });
+    if (lockButton) lockButton.addEventListener('click', function () {
+        personalUnlocked = false;
+        pane.hidden = true;
+        pane.classList.remove('active');
+        dialog.hidden = true;
+        error.textContent = '';
+        tab.classList.remove('active');
+        tab.setAttribute('aria-selected', 'false');
+        const overviewTab = document.querySelector('.tab[data-tab="overview"]');
+        const overviewPane = document.getElementById('pane-overview');
+        if (overviewTab && overviewPane) {
+            overviewTab.classList.add('active'); overviewTab.setAttribute('aria-selected', 'true');
+            document.querySelectorAll('.pane').forEach(function (item) { item.classList.toggle('active', item === overviewPane); });
+        }
+    });
+    pane.hidden = true;
+    pane.classList.remove('active');
+    dialog.hidden = true; // Fail closed after every page load.
+})();
+</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
