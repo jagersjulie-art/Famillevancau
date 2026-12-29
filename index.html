@@ -7036,19 +7036,16 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
     }
     function closeDialog() { dialog.hidden = true; tab.focus(); }
 
-    // Intercept navigation at the document capture phase, before the app's delegated
-    // document-bubble handler. Delegation also survives tab-node replacement and
-    // clicks on any nested tab content.
-    document.addEventListener('click', function (event) {
-        const clicked = event.target && event.target.closest
-            ? event.target.closest('.tab[data-tab="personal"]') : null;
-        if (!clicked) return;
+    // Bind to the actual navigation button. Handling the click at its source makes
+    // the lock independent of the app's document-level delegated navigation (and of
+    // other document capture listeners). Stop bubbling so the generic showTab handler
+    // cannot reveal this pane before the access code has been accepted.
+    tab.addEventListener('click', function (event) {
         event.preventDefault();
         event.stopPropagation();
-        event.stopImmediatePropagation();
         if (personalUnlocked) activatePersonal();
         else openDialog();
-    }, true);
+    });
     closeButton.addEventListener('click', closeDialog);
     dialog.addEventListener('click', function (event) { if (event.target === dialog) closeDialog(); });
     form.addEventListener('submit', function (event) {
