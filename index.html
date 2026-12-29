@@ -7036,10 +7036,15 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
     }
     function closeDialog() { dialog.hidden = true; tab.focus(); }
 
-    // Intercept the app's delegated tab handler in both locked and unlocked states.
-    // Explicit activation after unlock also restores the pane's hidden state reliably.
-    tab.addEventListener('click', function (event) {
+    // Intercept navigation at the document capture phase, before the app's delegated
+    // document-bubble handler. Delegation also survives tab-node replacement and
+    // clicks on any nested tab content.
+    document.addEventListener('click', function (event) {
+        const clicked = event.target && event.target.closest
+            ? event.target.closest('.tab[data-tab="personal"]') : null;
+        if (!clicked) return;
         event.preventDefault();
+        event.stopPropagation();
         event.stopImmediatePropagation();
         if (personalUnlocked) activatePersonal();
         else openDialog();
