@@ -4018,6 +4018,49 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 if (window.__diagLog) window.__diagLog('Sauvegarde locale effectuée', 'stockage local mis à jour');
                 syncPush();
             }
+            // Maman's private budget is additive to the shared family snapshot. Read its
+            // dedicated key verbatim (when structurally valid); never mix it into either
+            // planner mode or remove it when older cloud snapshots do not contain it.
+            var MAMAN_FINANCE_KEY = 'maison-commune:maman-finances:v1';
+            function mamanFinanceRead(value) {
+                try {
+                    var parsed = typeof value === 'string' ? JSON.parse(value) : value;
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+                        !Array.isArray(parsed.envelopes) || !Array.isArray(parsed.transactions)) return null;
+                    return JSON.parse(JSON.stringify(parsed));
+                } catch (_) { return null; }
+            }
+            function mamanFinanceLocal() { return mamanFinanceRead(storageGet(MAMAN_FINANCE_KEY)); }
+            function mamanFinanceMergeRows(localRows, remoteRows, transactions) {
+                var merged = Array.isArray(localRows) ? localRows.slice() : [];
+                (Array.isArray(remoteRows) ? remoteRows : []).forEach(function(remoteRow) {
+                    if (!remoteRow || typeof remoteRow !== 'object' || typeof remoteRow.id !== 'string') {
+                        merged.push(remoteRow); return;
+                    }
+                    var at = merged.findIndex(function(row) { return row && typeof row === 'object' && row.id === remoteRow.id; });
+                    if (at < 0) { merged.push(remoteRow); return; }
+                    var localRow = merged[at], localRank = 0, remoteRank = 0;
+                    if (transactions) {
+                        localRank = Number(localRow.createdAt) || Date.parse(localRow.updatedAt || '') || 0;
+                        remoteRank = Number(remoteRow.createdAt) || Date.parse(remoteRow.updatedAt || '') || 0;
+                    }
+                    // Keep distinct IDs from both devices. For a collision, the newer
+                    // transaction wins; ties and envelope edits follow the established
+                    // cloud-wins restore rule.
+                    if (remoteRank >= localRank) merged[at] = remoteRow;
+                });
+                return merged;
+            }
+            function mamanFinanceMerge(localValue, remoteValue) {
+                var local = mamanFinanceRead(localValue), remote = mamanFinanceRead(remoteValue);
+                if (!local) return remote;
+                if (!remote) return local;
+                var out = Object.assign({}, local, remote);
+                out.version = 1;
+                out.envelopes = mamanFinanceMergeRows(local.envelopes, remote.envelopes, false);
+                out.transactions = mamanFinanceMergeRows(local.transactions, remote.transactions, true);
+                return out;
+            }
             function syncSnapshot() {
                 var out = {};
                 Object.keys(modes).forEach(function(k) {
@@ -4028,6 +4071,8 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                         catch (_) { out[k] = fresh(); }
                     }
                 });
+                var mamanFinance = mamanFinanceLocal();
+                if (mamanFinance) out.maman_finances = mamanFinance;
                 if (typeof window.__oliviaGetSyncData === 'function') out.etoiles_olivia = window.__oliviaGetSyncData();
                 return out;
             }
@@ -4102,6 +4147,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                         var remote = rows[0], remoteContent = remote.contenu;
                         var remoteText = syncCanonical(remoteContent), localText = syncCanonical(syncSnapshot());
                         var changedSince = remote.maj && remote.maj !== lastSyncMaj;
+                        var applyRemoteSnapshot = !!(force || changedSince);
                         if (remoteContent && typeof remoteContent === 'object' && !Array.isArray(remoteContent) &&
                             (Object.prototype.hasOwnProperty.call(remoteContent, 'test') || Object.prototype.hasOwnProperty.call(remoteContent, 'final')) &&
                             remoteText !== localText && (force || changedSince)) {
@@ -4114,8 +4160,30 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                             data = normalize(remoteContent); storageSet(key(), JSON.stringify(data)); renderAll();
                             setToast('Données récupérées depuis le cloud.');
                         }
-                        if (remoteContent && typeof remoteContent === 'object' && !Array.isArray(remoteContent) && Object.prototype.hasOwnProperty.call(remoteContent, 'etoiles_olivia') && typeof window.__oliviaApplySyncData === 'function') {
-                            window.__oliviaApplySyncData(remoteContent.etoiles_olivia);
+                        if (remoteContent && typeof remoteContent === 'object' && !Array.isArray(remoteContent)) {
+                            var localMaman = mamanFinanceLocal();
+                            if (applyRemoteSnapshot && Object.prototype.hasOwnProperty.call(remoteContent, 'maman_finances')) {
+                                var remoteMaman = mamanFinanceRead(remoteContent.maman_finances);
+                                if (remoteMaman) {
+                                    var mergedMaman = mamanFinanceMerge(localMaman, remoteMaman);
+                                    if (mergedMaman) {
+                                        storageSet(MAMAN_FINANCE_KEY, JSON.stringify(mergedMaman));
+                                        if (typeof window.__maisonMamanApplySyncData === 'function') window.__maisonMamanApplySyncData(mergedMaman);
+                                        // Push a union back so records unique to either device survive restore.
+                                        if (syncCanonical(mergedMaman) !== syncCanonical(remoteMaman)) syncPending = true;
+                                    }
+                                } else if (localMaman) {
+                                    // Reject malformed remote finance data without replacing valid local data.
+                                    syncPending = true;
+                                }
+                            } else if (applyRemoteSnapshot && localMaman && !Object.prototype.hasOwnProperty.call(remoteContent, 'maman_finances')) {
+                                // Older cloud payload: preserve the local budget and add it on the
+                                // follow-up push rather than treating absence as a deletion.
+                                syncPending = true;
+                            }
+                            if (Object.prototype.hasOwnProperty.call(remoteContent, 'etoiles_olivia') && typeof window.__oliviaApplySyncData === 'function') {
+                                window.__oliviaApplySyncData(remoteContent.etoiles_olivia);
+                            }
                         }
                         lastSyncMaj = remote.maj || new Date().toISOString(); syncError = false;
                         syncSetStatus('Connecté — dernière synchronisation : ' + syncTimeLabel(lastSyncMaj), false);
@@ -7055,7 +7123,7 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
  const defaults=[{id:'env-emergency',name:'Imprévus',target:0},{id:'env-holidays',name:'Vacances',target:0},{id:'env-projects',name:'Projets',target:0}];
  let state=load(), formType='expense'; monthInput.value=month;
  function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return{version:1,envelopes:defaults,transactions:[]};const x=JSON.parse(raw);if(!x||!Array.isArray(x.envelopes)||!Array.isArray(x.transactions))throw Error('format');return{version:1,envelopes:x.envelopes.filter(e=>e&&typeof e.id==='string'&&typeof e.name==='string'&&Number.isFinite(+e.target)),transactions:x.transactions.filter(t=>t&&typeof t.id==='string'&&Number.isFinite(+t.amount)&&typeof t.date==='string')}}catch(e){return{version:1,envelopes:defaults,transactions:[],loadError:true}}}
- function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,envelopes:state.envelopes,transactions:state.transactions}));$('mamStorageStatus').textContent='Enregistré sur cet appareil.';return true}catch(e){$('mamStorageStatus').textContent='Enregistrement indisponible : vérifiez le stockage du navigateur.';return false}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,envelopes:state.envelopes,transactions:state.transactions}));$('mamStorageStatus').textContent='Enregistré sur cet appareil.';if(typeof window.__maisonMamanFinanceSyncPush==='function')window.__maisonMamanFinanceSyncPush();return true}catch(e){$('mamStorageStatus').textContent='Enregistrement indisponible : vérifiez le stockage du navigateur.';return false}}
  function cents(v){return Math.round((Number(v)+Number.EPSILON)*100)} function fmt(c){return euro.format((c||0)/100)} function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function envBalance(id){return state.transactions.reduce((sum,t)=>t.envelopeId===id?(t.type==='saving_add'?sum+cents(t.amount):t.type==='saving_remove'?sum-cents(t.amount):sum):sum,0)}
  function render(){const selected=monthInput.value||month;const rows=state.transactions.filter(t=>t.date.startsWith(selected)).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);const inc=rows.filter(t=>t.type==='income').reduce((a,t)=>a+cents(t.amount),0),out=rows.filter(t=>t.type==='expense').reduce((a,t)=>a+cents(t.amount),0),savings=state.envelopes.reduce((a,e)=>a+envBalance(e.id),0);
@@ -7073,6 +7141,8 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
  transferForm.elements.date.value=today;transferForm.addEventListener('submit',ev=>{ev.preventDefault();const d=transferForm.elements.direction.value,id=transferForm.elements.envelope.value,amount=validAmount(transferForm.elements.amount.value),date=transferForm.elements.date.value,description=transferForm.elements.description.value.trim(),env=state.envelopes.find(x=>x.id===id),err=$('mamTransferError');if(!env||!amount||!validDate(date)){err.textContent='Choisissez une enveloppe et vérifiez le montant et la date.';return}if(d==='remove'&&cents(amount)>envBalance(id)){err.textContent='Le montant dépasse le solde disponible dans cette enveloppe.';return}state.transactions.push({id:newId(),type:d==='add'?'saving_add':'saving_remove',description:description||(d==='add'?'Versement épargne':'Reprise épargne'),amount,date,envelopeId:id,createdAt:Date.now()});save();transferForm.reset();transferForm.elements.date.value=today;err.textContent='';render()});
  $('mamEnvelopeList').addEventListener('click',ev=>{const adj=ev.target.closest('[data-mam-adjust]'),del=ev.target.closest('[data-mam-delete-env]');if(adj){transferForm.elements.envelope.value=adj.dataset.mamAdjust;transferForm.elements.direction.value=adj.dataset.direction;transferForm.querySelector('summary');transferForm.closest('details').open=true;transferForm.elements.amount.focus();return}if(del){const id=del.dataset.mamDeleteEnv,e=state.envelopes.find(x=>x.id===id);if(!e)return;if(envBalance(id)!==0||state.transactions.some(t=>t.envelopeId===id)){alert('Cette enveloppe a un solde ou un historique. Reprenez les fonds et conservez-la pour préserver le suivi.');return}if(confirm('Supprimer l’enveloppe « '+e.name+' » ?')){state.envelopes=state.envelopes.filter(x=>x.id!==id);save();render()}}});
  $('mamTransactions').addEventListener('click',ev=>{const b=ev.target.closest('[data-mam-delete-tx]');if(!b)return;const t=state.transactions.find(x=>x.id===b.dataset.mamDeleteTx);if(!t)return;if(t.type==='saving_add'||t.type==='saving_remove'){alert('Les mouvements d’épargne sont conservés pour assurer le calcul fiable des soldes.');return}if(confirm('Supprimer le mouvement « '+t.description+' » ?')){state.transactions=state.transactions.filter(x=>x.id!==t.id);save();render()}});
+ window.__maisonMamanApplySyncData=function(restored){if(!restored||!Array.isArray(restored.envelopes)||!Array.isArray(restored.transactions))return false;state={version:1,envelopes:restored.envelopes.filter(e=>e&&typeof e.id==='string'&&typeof e.name==='string'&&Number.isFinite(+e.target)),transactions:restored.transactions.filter(t=>t&&typeof t.id==='string'&&Number.isFinite(+t.amount)&&typeof t.date==='string')};render();return true};
+ window.__maisonMamanFinanceSyncPush=function(){return typeof window.__maisonOliviaSyncPush==='function'?window.__maisonOliviaSyncPush():Promise.resolve()};
  monthInput.addEventListener('change',render);window.addEventListener('storage',ev=>{if(ev.key===KEY){state=load();render()}});render();
 })();
 </script>
@@ -7172,6 +7242,7 @@ olvSyncCollection();try{localStorage.setItem(olvKEY,JSON.stringify(olvState))}ca
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
