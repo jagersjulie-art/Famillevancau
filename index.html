@@ -3360,9 +3360,16 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 <span class="brand-mark" aria-hidden="true">✳</span>
                  Maison commune
             </div>
-            <div id="modeBadge" class="mode-pill">
-                <span class="mode-dot"></span>
-                <span>TEST 2026</span>
+            <div class="year-controls" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+                <label for="globalYearSwitch" style="font-size:.82rem;font-weight:750;color:var(--muted)">Année affichée</label>
+                <select id="globalYearSwitch" aria-label="Choisir l’année de l’organiseur" style="min-height:42px;border:1px solid var(--line);border-radius:999px;padding:8px 34px 8px 14px;background:var(--card);color:var(--ink);font:inherit;font-weight:800">
+                    <option value="test">TEST 2026</option>
+                    <option value="final">DÉFINITIF 2027</option>
+                </select>
+                <div id="modeBadge" class="mode-pill" aria-live="polite">
+                    <span class="mode-dot"></span>
+                    <span>TEST 2026</span>
+                </div>
             </div>
         </div>
         <header class="hero">
@@ -3537,6 +3544,28 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                         <h3>Mode de l’organiseur</h3>
                         <p>Les données de test et de l’année définitive sont conservées séparément.</p>
                         <div id="modeChoices" class="mode-choice"></div>
+                    </article>
+                    <article class="settings-card card" id="yearTransferCard">
+                        <h3>Transfert entre années</h3>
+                        <p>Copiez des éléments de 2026 vers 2027, ou inversement, sans changer d’application. Les originaux restent dans leur année ; les éléments déjà présents dans la destination sont ignorés pour éviter les doublons. Les dates sont adaptées à l’année d’arrivée.</p>
+                        <div class="form-grid" style="margin:14px 0">
+                            <div class="field"><label for="transferFrom">Copier depuis</label><select id="transferFrom"><option value="test">TEST 2026</option><option value="final">DÉFINITIF 2027</option></select></div>
+                            <div class="field"><label for="transferTo">Copier vers</label><select id="transferTo"><option value="final">DÉFINITIF 2027</option><option value="test">TEST 2026</option></select></div>
+                        </div>
+                        <fieldset class="field" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px">
+                            <legend>Éléments à copier</legend>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px">
+                                <label><input type="checkbox" data-transfer-group="meals" checked> Repas planifiés</label>
+                                <label><input type="checkbox" data-transfer-group="events" checked> Rendez-vous de l’agenda</label>
+                                <label><input type="checkbox" data-transfer-group="finance" checked> Transactions et budgets mensuels</label>
+                                <label><input type="checkbox" data-transfer-group="savings" checked> Comptes et mouvements d’épargne enfants</label>
+                                <label><input type="checkbox" data-transfer-group="envelopes" checked> Enveloppes et mouvements</label>
+                                <label><input type="checkbox" data-transfer-group="family" checked> Trajets et tâches datés</label>
+                                <label><input type="checkbox" data-transfer-group="shopping" checked> Liste et catalogue de courses</label>
+                            </div>
+                        </fieldset>
+                        <button class="btn primary" type="button" data-action="transfer-years">Copier les éléments sélectionnés</button>
+                        <p id="yearTransferStatus" class="hint" role="status" aria-live="polite" style="margin-top:12px">Choisissez les éléments à reprendre. Aucune donnée source ne sera supprimée.</p>
                     </article>
                     <article class="settings-card card">
                         <h3>Synchronisation entre appareils</h3>
@@ -3807,7 +3836,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                     label: 'DÉFINITIF 2027'
                 }
             };
-            var mode = 'test',
+            var mode = 'final',
                 data = null,
                 weekAnchor = null,
                 agendaMonth = 0,
@@ -4354,6 +4383,8 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 var badge = $('modeBadge');
                 badge.classList.toggle('def', mode === 'final');
                 badge.querySelector('span:last-child').textContent = modes[mode].label;
+                var yearSwitch = $('globalYearSwitch');
+                if (yearSwitch) yearSwitch.value = mode;
             }
             function shortDate(d) {
                 return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()].toLowerCase();
@@ -5217,6 +5248,8 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                     host.appendChild(b);
                 });
                 syncUpdateIdentity();
+                var transferFrom = $('transferFrom'), transferTo = $('transferTo');
+                if (transferFrom && transferTo) { transferFrom.value = mode; transferTo.value = mode === 'test' ? 'final' : 'test'; }
             }
             function buildMemberChoices() {
                 var host = $('eventMembers');
@@ -5351,6 +5384,139 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 } catch (e) {
                     throw e;
                 }
+            }
+            function transferDate(value, sourceYear, targetYear) {
+                if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number(value.slice(0, 4)) !== sourceYear) return value;
+                var month = Number(value.slice(5, 7)), day = Number(value.slice(8, 10));
+                var last = new Date(targetYear, month, 0).getDate();
+                return String(targetYear) + '-' + String(month).padStart(2, '0') + '-' + String(Math.min(day, last)).padStart(2, '0');
+            }
+            function transferYears(from, to, groups) {
+                if (!modes[from] || !modes[to] || from === to) throw new Error('Choisissez deux années différentes.');
+                var sourceYear = modes[from].year, targetYear = modes[to].year;
+                var sourceRaw = storageGet('maison-commune-' + from + '-v1');
+                if (!sourceRaw) throw new Error('Aucune donnée enregistrée dans l’année source.');
+                var source = normalize(JSON.parse(sourceRaw));
+                var targetRaw = storageGet('maison-commune-' + to + '-v1');
+                var target = targetRaw ? normalize(JSON.parse(targetRaw)) : fresh();
+                var counts = {}, changed = false;
+                function count(name, n) { if (n) { counts[name] = (counts[name] || 0) + n; changed = true; } }
+                function clone(value) { return JSON.parse(JSON.stringify(value)); }
+                function shifted(value) { var copy = clone(value); if (copy && copy.date) copy.date = transferDate(copy.date, sourceYear, targetYear); return copy; }
+                function hasBy(list, predicate) { return list.some(predicate); }
+                if (groups.meals) {
+                    Object.keys(source.meals || {}).forEach(function(date) {
+                        if (Number(date.slice(0, 4)) !== sourceYear) return;
+                        var next = transferDate(date, sourceYear, targetYear);
+                        if (Object.prototype.hasOwnProperty.call(target.meals, next)) return;
+                        target.meals[next] = source.meals[date]; count('Repas', 1);
+                    });
+                    // Bibliothèque de recettes associée aux repas copiés : ne remplace jamais une fiche existante.
+                    var mealNames = Object.keys(target.meals).map(function(k) { return String(target.meals[k] || '').trim().toLocaleLowerCase('fr'); });
+                    Object.keys(source.mealDetails || {}).forEach(function(name) {
+                        if (mealNames.indexOf(String(name).trim().toLocaleLowerCase('fr')) >= 0 && !Object.prototype.hasOwnProperty.call(target.mealDetails, name)) target.mealDetails[name] = clone(source.mealDetails[name]);
+                    });
+                    (source.favorites || []).forEach(function(name) { if (mealNames.indexOf(String(name).trim().toLocaleLowerCase('fr')) >= 0 && target.favorites.indexOf(name) < 0) target.favorites.push(name); });
+                }
+                if (groups.events) {
+                    source.events.forEach(function(item) {
+                        if (Number(item.date.slice(0, 4)) !== sourceYear) return;
+                        var nextDate = transferDate(item.date, sourceYear, targetYear);
+                        if (hasBy(target.events, function(x) { return x.date === nextDate && x.title === item.title && (x.time || '') === (item.time || ''); })) return;
+                        var copy = shifted(item); copy.id = uid();
+                        if (copy.seriesId) copy.seriesId = 'serie-' + copy.seriesId + '-' + targetYear;
+                        target.events.push(copy); count('Rendez-vous', 1);
+                    });
+                }
+                if (groups.finance) {
+                    source.transactions.forEach(function(item) {
+                        if (Number((item.date || item.month || '').slice(0, 4)) !== sourceYear) return;
+                        var copy = clone(item);
+                        copy.date = transferDate(item.date || item.month + '-01', sourceYear, targetYear);
+                        copy.month = copy.date.slice(0, 7);
+                        if (hasBy(target.transactions, function(x) { return x.date === copy.date && x.type === copy.type && Number(x.amount) === Number(copy.amount) && x.category === copy.category && x.subcategory === copy.subcategory && x.label === copy.label && x.account === copy.account; })) return;
+                        copy.id = uid(); target.transactions.push(copy); count('Transactions', 1);
+                    });
+                    (source.categories || []).forEach(function(category) {
+                        var existingCategory = target.categories.find(function(x) { return x.name.toLocaleLowerCase('fr') === category.name.toLocaleLowerCase('fr'); });
+                        if (!existingCategory) { target.categories.push(clone(category)); count('Catégories financières', 1); }
+                        else (category.subs || []).forEach(function(sub) { if (existingCategory.subs.indexOf(sub) < 0) { existingCategory.subs.push(sub); count('Sous-catégories financières', 1); } });
+                    });
+                    Object.keys(source.budgetTemplates || {}).forEach(function(key) {
+                        if (!Object.prototype.hasOwnProperty.call(target.budgetTemplates, key)) { target.budgetTemplates[key] = clone(source.budgetTemplates[key]); count('Modèles de budget', 1); }
+                    });
+                    ['budgets', 'monthlyBudgets'].forEach(function(field) {
+                        Object.keys(source[field] || {}).forEach(function(key) {
+                            if (!key.startsWith(String(sourceYear) + '-')) return;
+                            var newKey = String(targetYear) + key.slice(4), src = source[field][key];
+                            if (!target[field][newKey]) target[field][newKey] = {};
+                            Object.keys(src || {}).forEach(function(category) {
+                                if (!Object.prototype.hasOwnProperty.call(target[field][newKey], category)) { target[field][newKey][category] = clone(src[category]); count('Lignes de budget', 1); }
+                            });
+                        });
+                    });
+                }
+                if (groups.savings) {
+                    source.savingsAccounts.forEach(function(account) {
+                        var existing = target.savingsAccounts.find(function(x) { return x.name.toLocaleLowerCase('fr') === account.name.toLocaleLowerCase('fr'); });
+                        if (!existing) { existing = { id: uid(), name: account.name, openingBalance: Number(account.openingBalance) || 0, movements: [] }; target.savingsAccounts.push(existing); count('Comptes d’épargne', 1); }
+                        (account.movements || []).forEach(function(movement) {
+                            if (Number((movement.date || '').slice(0, 4)) !== sourceYear) return;
+                            var date = transferDate(movement.date, sourceYear, targetYear);
+                            if (hasBy(existing.movements, function(x) { return x.date === date && Number(x.inflow) === Number(movement.inflow) && Number(x.outflow) === Number(movement.outflow) && x.note === movement.note; })) return;
+                            var copy = clone(movement); copy.id = uid(); copy.date = date; existing.movements.push(copy); count('Mouvements d’épargne', 1);
+                        });
+                    });
+                }
+                if (groups.envelopes) {
+                    source.envelopes.forEach(function(env) {
+                        var existing = target.envelopes.find(function(x) { return x.name.toLocaleLowerCase('fr') === env.name.toLocaleLowerCase('fr'); });
+                        if (!existing) { existing = { id: uid(), name: env.name, transferred: !!env.transferred, entries: [] }; target.envelopes.push(existing); count('Enveloppes', 1); }
+                        (env.entries || []).forEach(function(entry) {
+                            if (Number((entry.date || '').slice(0, 4)) !== sourceYear) return;
+                            var date = transferDate(entry.date, sourceYear, targetYear);
+                            if (hasBy(existing.entries, function(x) { return x.date === date && Number(x.inflow) === Number(entry.inflow) && Number(x.outflow) === Number(entry.outflow) && x.note === entry.note; })) return;
+                            var copy = clone(entry); copy.id = uid(); copy.date = date; existing.entries.push(copy); count('Mouvements d’enveloppe', 1);
+                        });
+                    });
+                }
+                if (groups.family) {
+                    source.familyHandoffs.forEach(function(item) {
+                        if (Number(item.date.slice(0, 4)) !== sourceYear) return;
+                        var date = transferDate(item.date, sourceYear, targetYear);
+                        if (hasBy(target.familyHandoffs, function(x) { return x.date === date && x.time === item.time && x.place === item.place && x.adultId === item.adultId; })) return;
+                        var copy = clone(item); copy.id = uid(); copy.date = date;
+                        (copy.history || []).forEach(function(h) { if (h.at) h.at = transferDate(h.at.slice(0, 10), sourceYear, targetYear) + h.at.slice(10); });
+                        target.familyHandoffs.push(copy); count('Trajets familiaux', 1);
+                    });
+                    source.familyTasks.forEach(function(item) {
+                        if (Number((item.due || '').slice(0, 4)) !== sourceYear) return;
+                        var due = transferDate(item.due, sourceYear, targetYear);
+                        if (hasBy(target.familyTasks, function(x) { return x.due === due && x.title === item.title; })) return;
+                        var copy = clone(item); copy.id = uid(); copy.due = due; target.familyTasks.push(copy); count('Tâches familiales', 1);
+                    });
+                }
+                if (groups.shopping) {
+                    var catalogIds = {};
+                    source.shopping.catalog.forEach(function(item) {
+                        var existing = target.shopping.catalog.find(function(x) { return x.name.toLocaleLowerCase('fr') === item.name.toLocaleLowerCase('fr'); });
+                        if (existing) catalogIds[item.id] = existing.id;
+                        else { var copy = clone(item); copy.id = uid(); catalogIds[item.id] = copy.id; target.shopping.catalog.push(copy); count('Produits du catalogue', 1); }
+                    });
+                    source.shopping.active.forEach(function(item) {
+                        if (target.shopping.active.some(function(x) { return x.name.toLocaleLowerCase('fr') === item.name.toLocaleLowerCase('fr'); })) return;
+                        var copy = clone(item); copy.id = uid(); if (copy.catalogId && catalogIds[copy.catalogId]) copy.catalogId = catalogIds[copy.catalogId]; target.shopping.active.push(copy); count('Articles de la liste', 1);
+                    });
+                }
+                if (!changed) return { counts: counts, saved: false, target: target };
+                var serialized = JSON.stringify(target), destinationKey = 'maison-commune-' + to + '-v1';
+                try { window.localStorage.setItem(destinationKey, serialized); }
+                catch (_) { throw new Error('Stockage local indisponible ou plein ; aucune copie n’a été enregistrée. Libérez de l’espace et réessayez.'); }
+                if (window.localStorage.getItem(destinationKey) !== serialized) throw new Error('Le stockage de destination n’a pas confirmé la copie.');
+                memoryStorage[destinationKey] = serialized;
+                if (mode === to) { data = target; renderAll(); }
+                syncPush();
+                return { counts: counts, saved: true, target: target };
             }
             function exportData() {
                 var payload = {
@@ -5714,6 +5880,22 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 }
                 if (action === 'mode-select') {
                     setMode(target.dataset.mode);
+                    return;
+                }
+                if (action === 'transfer-years') {
+                    var from = $('transferFrom').value, to = $('transferTo').value;
+                    var selected = {};
+                    document.querySelectorAll('[data-transfer-group]').forEach(function(box) { selected[box.dataset.transferGroup] = box.checked; });
+                    var status = $('yearTransferStatus');
+                    if (from === to) { status.textContent = 'Choisissez deux années différentes.'; return; }
+                    if (!Object.keys(selected).some(function(k) { return selected[k]; })) { status.textContent = 'Cochez au moins une catégorie à copier.'; return; }
+                    if (!confirm('Copier les éléments sélectionnés de ' + modes[from].label + ' vers ' + modes[to].label + ' ? Les données existantes ne seront pas remplacées et la source restera intacte.')) return;
+                    try {
+                        var result = transferYears(from, to, selected);
+                        var summary = Object.keys(result.counts).map(function(k) { return k + ' : ' + result.counts[k]; });
+                        status.textContent = result.saved ? (summary.length ? 'Copie terminée — ' + summary.join(' · ') + '. Les originaux sont conservés.' : 'Aucun nouvel élément copié : la destination contient déjà ces données.') : 'Aucun nouvel élément copié : la destination contient déjà ces données.';
+                        if (result.saved) setToast('Copie vers ' + modes[to].label + ' terminée.');
+                    } catch (err) { status.textContent = 'Copie non effectuée : ' + (err && err.message ? err.message : 'erreur de stockage'); }
                     return;
                 }
                 if (action === 'export') {
@@ -6797,6 +6979,18 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
             }
 
             document.addEventListener('change', function(e) {
+                if (e.target.id === 'globalYearSwitch') {
+                    setMode(e.target.value);
+                    return;
+                }
+                if (e.target.id === 'transferFrom') {
+                    $('transferTo').value = e.target.value === 'test' ? 'final' : 'test';
+                    return;
+                }
+                if (e.target.id === 'transferTo') {
+                    if (e.target.value === $('transferFrom').value) $('transferFrom').value = e.target.value === 'test' ? 'final' : 'test';
+                    return;
+                }
                 if (e.target.id === 'financeYear') {
                     setMode(e.target.value);
                     return;
