@@ -5387,6 +5387,9 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
             }
             function transferDate(value, sourceYear, targetYear) {
                 if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number(value.slice(0, 4)) !== sourceYear) return value;
+                var parts = value.split('-').map(Number), check = new Date(0);
+                check.setUTCHours(0, 0, 0, 0); check.setUTCFullYear(parts[0], parts[1] - 1, parts[2]);
+                if (check.getUTCFullYear() !== parts[0] || check.getUTCMonth() !== parts[1] - 1 || check.getUTCDate() !== parts[2]) return value;
                 var month = Number(value.slice(5, 7)), day = Number(value.slice(8, 10));
                 var last = new Date(targetYear, month, 0).getDate();
                 return String(targetYear) + '-' + String(month).padStart(2, '0') + '-' + String(Math.min(day, last)).padStart(2, '0');
@@ -7199,7 +7202,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 }
             }, true);
 
-            mode = 'test';
+            mode = 'final';
             data = load();
             financeEnsure();
             weekAnchor = firstSaturday(currentRef());
