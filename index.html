@@ -6506,6 +6506,16 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
                 var month = data.monthlyBudgets[mk] || {};
                 if (Object.prototype.hasOwnProperty.call(month, key))
                     return Number(month[key]);
+                // Budget carry-forward is derived at read time: the latest earlier
+                // monthly amount in this year applies until a month sets its own.
+                // This keeps stored values intact and never replaces later entries.
+                var year = Number(mk.slice(0, 4));
+                var monthIndex = Number(mk.slice(5, 7)) - 1;
+                for (var i = monthIndex - 1; i >= 0; i--) {
+                    var previous = data.monthlyBudgets[monthKey(year, i)] || {};
+                    if (Object.prototype.hasOwnProperty.call(previous, key))
+                        return Number(previous[key]);
+                }
                 if (Object.prototype.hasOwnProperty.call(data.budgetTemplates, key))
                     return Number(data.budgetTemplates[key]);
                 return null;
@@ -6565,7 +6575,7 @@ main{grid-column:2;grid-row:3;min-width:0}.pane{padding-top:22px}.footer{grid-co
             }
             function renderFinanceBudget(mk) {
                 var cats = financeCats(),
-                    html = '<section class="card finance-card"><h3>Budget réutilisable</h3><p>Le budget type s’applique aux mois sans montant spécifique. Toute modification ci-dessous est enregistrée pour le mois affiché et remplace le type pour cette catégorie.</p><p class="hint">Après avoir renseigné les montants de ce mois, enregistrez-les comme budget type pour les réutiliser les mois sans budget spécifique.</p><button type="button" class="btn" data-faction="save-template">Enregistrer ce mois comme budget type</button></section><section class="card finance-card"><h3>Budget prévu vs réel · ' + months[financeMonth] + ' ' + activeYear() + '</h3><div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>Catégorie / sous-catégorie</th><th>Prévu (€)</th><th>Réel (€)</th><th>Écart</th></tr></thead><tbody>' + cats.map(function(c) {
+                    html = '<section class="card finance-card"><h3>Budget réutilisable</h3><p>Un montant saisi dans un mois est repris automatiquement par les mois suivants, jusqu’à un montant différent. Les montants déjà définis pour un mois ultérieur restent inchangés. Le budget type sert de valeur par défaut avant le premier montant mensuel.</p><p class="hint">Vous pouvez aussi enregistrer ce mois comme budget type pour les catégories renseignées.</p><button type="button" class="btn" data-faction="save-template">Enregistrer ce mois comme budget type</button></section><section class="card finance-card"><h3>Budget prévu vs réel · ' + months[financeMonth] + ' ' + activeYear() + '</h3><div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>Catégorie / sous-catégorie</th><th>Prévu (€)</th><th>Réel (€)</th><th>Écart</th></tr></thead><tbody>' + cats.map(function(c) {
                         return '<tr class="category-row"><td colspan="4"><b>' + financeEsc(c.name) + '</b></td></tr>' + c.subs.map(function(s) {
                             var p = budgetValue(mk, c.name, s),
                                 a = financeActual(mk, c.name, s),
